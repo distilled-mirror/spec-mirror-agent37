@@ -18,7 +18,7 @@ Billing is prepaid. You top up one workspace wallet in the dashboard, and everyt
 
 ## How the balance works
 
-* **\$5 free to start.** Add a card from the billing page (nothing is charged) and your workspace gets a one-time \$5 credit, enough to run your first instance around the clock for about a month, or a mostly-idle [auto-sleep](https://www.agent37.com/docs/agents-api/instance-auto-sleep.md) instance for many months. The credit is granted once per account and once per card, and only to a workspace that has not topped up yet; a workspace created by [`POST /v1/signup`](https://www.agent37.com/docs/agents-api/signup) never receives it. Until your first real top-up, the workspace runs up to 32 GB of memory at once (eight of the smallest instance, or one of the largest), of any template or type, VMs included. Your first top-up raises that to 40 GB; once your top-ups total \$50 the limit rises to 200 GB, at \$250 to 800 GB, and at \$1,000 to 3,200 GB. See [Memory limit](#memory-limit).
+* **\$5 free to start.** Add a card from the billing page (nothing is charged) and your workspace gets a one-time \$5 credit, enough to run your first instance around the clock for about a month, or a mostly-idle [auto-sleep](https://www.agent37.com/docs/agents-api/instance-auto-sleep.md) instance for many months. The credit is granted once per account and once per card, and only to a workspace that has not topped up yet; a workspace created by [`POST /v1/signup`](https://www.agent37.com/docs/agents-api/signup) never receives it. Until your first real top-up, the workspace runs up to 32 GB of memory at once (eight of the smallest instance, or one of the largest), of any template or type, VMs included. Your first top-up raises that to 40 GB; once your top-ups total \$50 the limit rises to 200 GB, and at \$250 to 1,000 GB. The [\$500 a month plan](#monthly-plan) raises it to 3,200 GB. See [Memory limit](#memory-limit).
 * **Top up in the dashboard, or from the API.** Add funds at [dashboard/cloud/billing](https://www.agent37.com/dashboard/cloud/billing), or call [`POST /v1/billing/top-up`](#fund-the-wallet-from-the-api). Top-ups are \$5 to \$10,000 each, paid through Stripe.
 * **Automatic top-up is on by default.** A top-up saves its card and turns on a refill rule (buy the same amount again once the balance drops below half of it) so the wallet refills itself; switch it off as you pay, or adjust it any time. See [Automatic top-up](#automatic-top-up).
 * **Instances draw it down.** Compute is metered per minute: time an instance spends running bills its full rate, time spent stopped or sleeping bills its disk alone. See [Per-minute metering](#per-minute-metering).
@@ -38,16 +38,27 @@ How much a workspace can run at once depends only on how much it has topped up. 
 | Free (before your first top-up) | 32 GB | 8 | 1 |
 | Topped up at least once (any amount) | 40 GB | 10 | 1 |
 | Top-ups total \$50 or more | 200 GB | 50 | 6 |
-| Top-ups total \$250 or more | 800 GB | 200 | 25 |
-| Top-ups total \$1,000 or more | 3,200 GB | 800 | 100 |
+| Top-ups total \$250 or more | 1,000 GB | 250 | 31 |
+| On the [\$500 a month plan](#monthly-plan) | 3,200 GB | 800 | 100 |
 
 Sizes mix freely: a workspace at 200 GB can run thirty 4 GB instances and five 16 GB ones at once.
 
-The limit rises on its own: your first top-up lifts the workspace to 40 GB, \$50 in total top-ups makes it 200 GB, \$250 makes it 800 GB, and \$1,000 makes it 3,200 GB, with nothing to request or configure. Top-ups add up over the life of the workspace, and the limit never goes back down. Need more than 3,200 GB at once? Email [vishnu@agent37.com](mailto:vishnu@agent37.com) or use the chat bubble in the dashboard.
+The limit rises on its own: your first top-up lifts the workspace to 40 GB, \$50 in total top-ups makes it 200 GB, and \$250 makes it 1,000 GB, with nothing to request or configure. Top-ups add up over the life of the workspace, and a limit earned by top-ups never goes back down. Past 1,000 GB, the [monthly plan](#monthly-plan) runs 3,200 GB at once. Need more than 3,200 GB at once? Use the chat bubble in the dashboard.
 
-The limit counts only awake instances. Sleeping and stopped ones never count, so you can keep as many as you like, each billing its disk alone; with one instance per end user and [auto-sleep](https://www.agent37.com/docs/agents-api/instance-auto-sleep.md), you can serve any number of users as long as the ones awake at once fit in your limit. A create, a [start](https://www.agent37.com/docs/agents-api/instances/start.md), or a [resize](https://www.agent37.com/docs/agents-api/instances/resize.md) that would take the running memory past the limit returns `409 instance_limit_reached`. A request to a sleeping instance's URL is still served past the limit, and the instance goes back to sleep right after, with `instance_limit_reached` in its `status_reason`; the exception is a sleeper that has to boot fresh (moved to cold storage, or its host has no room), whose URL answers `409 instance_limit_reached` instead.
+The limit counts only awake instances. Sleeping and stopped ones never count, so you can keep as many as you like, each billing its disk alone; with one instance per end user and [auto-sleep](https://www.agent37.com/docs/agents-api/instance-auto-sleep.md), you can serve any number of users as long as the ones awake at once fit in your limit. A create, a [start](https://www.agent37.com/docs/agents-api/instances/start.md), or a [resize](https://www.agent37.com/docs/agents-api/instances/resize.md) that would take the running memory past the limit returns `409 instance_limit_reached`. A request to a sleeping instance's URL is still served past the limit, and the instance goes back to sleep right after, with `instance_limit_reached` in its `status_reason`; the exception is a sleeper that cannot wake in place (moved to cold storage, or its host has no room), whose URL answers `409 instance_limit_reached` instead.
 
 The limit is on what runs at once and asks nothing of your balance: each instance simply [meters its own compute](#per-minute-metering) from the wallet, with no extra reserve for running several.
+
+### Monthly plan
+
+The \$500 a month plan raises the memory limit to 3,200 GB for as long as it is paid. A workspace admin subscribes from the [Billing page](https://www.agent37.com/dashboard/cloud/billing), at any tier.
+
+* **The \$500 is credit.** Each payment adds \$500 to the wallet, and usage is taken from that credit before the rest of your balance.
+* **It renews on the day you subscribed.** What is left of that month's \$500 expires at each renewal. Money you topped up never expires.
+* **Cancel any time** from the same page. The plan runs to the end of the month you paid for and is not charged again. When it ends, the limit goes back to what it was before the plan and any plan credit left expires.
+* **Nothing running is stopped** when the plan ends. The lower limit applies to the next create, start or resize.
+
+If a renewal payment fails, the workspace keeps the 3,200 GB limit while the card is retried, and the plan ends if the card cannot be charged. A workspace whose top-ups had already earned 3,200 GB keeps that limit without the plan.
 
 ### Performance accounts
 
@@ -180,11 +191,11 @@ What the wallet holds, in dollars. Negative while a workspace is past due.
 
 **tier** `integer`
 
-`0` before the first top-up, then `1`, `2`, `3`, or `4` as total top-ups pass the thresholds in [Memory limit](#memory-limit).
+`0` before the first top-up, then `1`, `2`, or `3` as total top-ups pass the thresholds in [Memory limit](#memory-limit). `4` while the [monthly plan](#monthly-plan) is paid.
 
 **memory\_limit\_gb** `integer`
 
-The memory, in GB, the workspace may have running at once: `40`, `200`, `800`, or `3200` by tier, unless a limit was set for the workspace. `32` on the free tier.
+The memory, in GB, the workspace may have running at once: `40`, `200`, `1000`, or `3200` by tier, unless a limit was set for the workspace. `32` on the free tier.
 
 **instance\_limit** `integer`
 

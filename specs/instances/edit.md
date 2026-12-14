@@ -131,6 +131,10 @@ Turn [auto-sleep](https://www.agent37.com/docs/agents-api/instance-auto-sleep.md
 
 The new idle timeout: an integer from `300` to `259200` seconds.
 
+**auto\_wake** `boolean`
+
+Whether a request to one of the instance's URLs, or an SSH connection, wakes it from sleep. `false` keeps a sleeping instance asleep until you call `start`, `exec`, `update`, or `restart`. Takes effect within about a minute, with no restart. See [Decide what wakes an instance](https://www.agent37.com/docs/agents-api/instance-auto-sleep.md#decide-what-wakes-an-instance).
+
 **auto\_delete\_seconds** `integer | null`
 
 Delete the instance once it has stayed asleep or stopped for this many seconds: an integer from `3600` to `31536000`, or `null` to turn it off. See [Auto-delete](https://www.agent37.com/docs/agents-api/instance-auto-delete.md).
@@ -147,7 +151,7 @@ The response contains the full [instance object](https://www.agent37.com/docs/ag
 
 `PATCH /v1/instances/{id}` edits the instance's `name` and `metadata` after creation, plus its [auto-sleep](https://www.agent37.com/docs/agents-api/instance-auto-sleep.md) and [auto-delete](https://www.agent37.com/docs/agents-api/instance-auto-delete.md) settings and its [network access](https://www.agent37.com/docs/agents-api/instance-network.md). These are the same fields you can set at create, and they are the only things this call changes: it never touches the running container. It returns `200` with the full instance object, the same shape as `GET`.
 
-The patch is partial: only the keys you send change, the rest are left alone. Send a string to set a label field, or `null` (or `""`) to clear it. You must send at least one of `name`, `metadata`, `env`, `auto_sleep`, `idle_timeout_seconds`, `auto_delete_seconds`, or `network`; an empty body returns `400 invalid_request`.
+The patch is partial: only the keys you send change, the rest are left alone. Send a string to set a label field, or `null` (or `""`) to clear it. You must send at least one of `name`, `metadata`, `env`, `auto_sleep`, `auto_wake`, `idle_timeout_seconds`, `auto_delete_seconds`, or `network`; an empty body returns `400 invalid_request`.
 
 Edits never bill and never recreate the container, and they work in any state except `deleted`. Unknown, deleted, or other-workspace ids return `404 not_found`.
 

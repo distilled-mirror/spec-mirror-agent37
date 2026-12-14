@@ -316,13 +316,14 @@ console.log(await res.json());
 
 ## Sleeping instances wake on request
 
-An [auto-sleep](https://www.agent37.com/docs/agents-api/instance-auto-sleep.md) instance that has gone to sleep keeps every one of its URLs. A request to any of them wakes it transparently: the edge holds the request while the instance restores, then forwards it. Restoring the checkpoint takes a few seconds. When the wake has to rebuild the instance instead (it was moved to another host, pulled back from cold storage, or the restore failed), it boots fresh: processes and in-memory state from before the sleep are gone, files on disk are kept. No status polling, no retry logic; the response you get is the response to the request you sent. No response headers arrive until the wake completes, so give the client a first-byte timeout of at least three minutes.
+An [auto-sleep](https://www.agent37.com/docs/agents-api/instance-auto-sleep.md) instance that has gone to sleep keeps every one of its URLs. A request to any of them wakes it transparently: the edge holds the request while the instance restores, then forwards it. Restoring the checkpoint takes a few seconds, and processes carry on where they stopped. On the rare occasion a wake boots fresh instead, processes and in-memory state from before the sleep are gone, files on disk are kept, and the instance's [`status_reason`](https://www.agent37.com/docs/agents-api/instances/object) reads `memory_not_restored`. No status polling, no retry logic; the response you get is the response to the request you sent. No response headers arrive until the wake completes, so give the client a first-byte timeout of at least three minutes.
 
 A wake can be refused or fail, and those answers use the same flat error shape as the other [transport errors](https://www.agent37.com/docs/agents-api/errors.md#transport-errors):
 
 | Code | HTTP | When |
 | - | - | - |
 | `instance_suspended` | 402 | The workspace balance is negative and the instance is suspended. No wake is attempted; top up and retry. See [Billing](https://www.agent37.com/docs/agents-api/billing.md#past-due-and-suspension). |
+| `auto_wake_disabled` | 409 | The instance's [`auto_wake`](https://www.agent37.com/docs/agents-api/instance-auto-sleep#decide-what-wakes-an-instance) is `false`. No wake is attempted; wake it with `start`, `exec`, `update`, or `restart`. |
 | `wake_timeout` | 503 | The wake did not complete within about 3 minutes. The instance keeps waking in the background; retry. |
 | `wake_failed` | 503 | The wake failed. The instance stays `sleeping` and the next request tries again. |
 

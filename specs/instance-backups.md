@@ -14,7 +14,7 @@ agent:
 
 > Understand backup retention and restore an instance's data.
 
-Every instance's data (`/home/node`) is backed up nightly into seven rotating slots, so the last seven nights are available as restore points. You can also take a backup on demand, into a separate slot that only your next on-demand backup replaces. A new instance has none until its first nightly pass, so take one on demand if you need a restore point before then. Backups and restores are free. To turn off automatic backups for your account, email [support@agent37.com](mailto:support@agent37.com): nothing is then copied unless you ask, and a deleted instance's backups are erased within an hour.
+Every instance's data (`/home/node`) is backed up nightly into seven rotating slots, so the last seven nights are available as restore points. You can also take a backup on demand, into a separate slot that only your next on-demand backup replaces. A new instance gets its first nightly backup after its first day, so take one on demand if you need a restore point before then. Backups and restores are free. To turn off automatic backups for your account, email [support@agent37.com](mailto:support@agent37.com): nothing is then copied unless you ask, and a deleted instance's backups are erased within an hour.
 
 > [card] [Create a backup](https://www.agent37.com/docs/agents-api/instances/create-backup.md)
 >

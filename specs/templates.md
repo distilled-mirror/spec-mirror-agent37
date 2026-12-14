@@ -988,8 +988,8 @@ A workspace template registered from a registry reference echoes that reference 
   "created": 1752460800,
   "updated": 1752547200,
   "revisions": [
-    { "revision": 2, "image_digest": "sha256:9b2e...c41f", "created": 1752547200, "snapshot_id": null, "size_bytes": null },
-    { "revision": 1, "image_digest": "sha256:41d8...77aa", "created": 1752460800, "snapshot_id": null, "size_bytes": null }
+    { "revision": 2, "image_digest": "sha256:9b2e...c41f", "created": 1752547200, "snapshot_id": null, "size_bytes": null, "mode": null },
+    { "revision": 1, "image_digest": "sha256:41d8...77aa", "created": 1752460800, "snapshot_id": null, "size_bytes": null, "mode": null }
   ]
 }
 ```
@@ -1006,6 +1006,10 @@ The name you pass as `template` when creating an instance.
 
 On workspace templates: `ready`, or `saving` or `failed` for a template that is a [snapshot of an instance](https://www.agent37.com/docs/agents-api/instances/snapshot.md). A template built from an image always reads `ready`.
 
+**mode** `string`
+
+Only on a template that is a [snapshot of an instance](https://www.agent37.com/docs/agents-api/instances/snapshot.md): `full` when it holds that instance's running programs beside its files, `filesystem` when it holds its files alone. See [Keep running programs](https://www.agent37.com/docs/agents-api/instances/snapshot.md#keep-running-programs).
+
 **agents** `string[]`
 
 The agents the template installs: `["hermes"]` on `agent37-hermes`, `["claude-code"]` on `agent37-claude-code`, `["codex"]` on `agent37-codex`, `["grok"]` on `agent37-grok`, `["opencode"]` on `agent37-opencode`, `["pi"]` on `agent37-pi`, and `[]` on `agent37-base` and `agent37-n8n`, which run no agent. Workspace templates report `[]`, because the platform does not inspect what your image installs.
@@ -1016,7 +1020,7 @@ The platform-controlled workspace image revision. It starts at `1` and increment
 
 **revisions** `array`
 
-Every published release of a workspace template, newest first: `{ "revision": 2, "image_digest": "sha256:...", "created": 1752547200, "snapshot_id": null, "size_bytes": null }`. A revision that is a [snapshot of an instance](https://www.agent37.com/docs/agents-api/instances/snapshot.md) carries its `snapshot_id` and `size_bytes`, the size its storage is charged on; both are `null` on a revision built from an image. [Pin one](#pin-a-template-version) with `name@<revision>` on instance create or update. Returned on `GET /v1/templates/{name}` only; absent from the list endpoint and from system templates. Templates that predate release history list only the revisions published since.
+Every published release of a workspace template, newest first: `{ "revision": 2, "image_digest": "sha256:...", "created": 1752547200, "snapshot_id": null, "size_bytes": null, "mode": null }`. A revision that is a [snapshot of an instance](https://www.agent37.com/docs/agents-api/instances/snapshot.md) carries its `snapshot_id`, its `size_bytes`, the size its storage is charged on, and its `mode` (`full` or `filesystem`); all three are `null` on a revision built from an image. [Pin one](#pin-a-template-version) with `name@<revision>` on instance create or update. Returned on `GET /v1/templates/{name}` only; absent from the list endpoint and from system templates. Templates that predate release history list only the revisions published since.
 
 **image\_ref** `string`
 

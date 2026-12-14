@@ -37,6 +37,7 @@ Create, get, edit, and fork return an instance object. List wraps these objects 
   "name": null,
   "metadata": null,
   "auto_sleep": false,
+  "auto_wake": true,
   "idle_timeout_seconds": 900,
   "auto_delete_seconds": null,
   "network": "allow-all",
@@ -57,7 +58,7 @@ The lifecycle state. `running` means the instance's computer is up; poll `GET /v
 
 **status\_reason** `object | null`
 
-Why the most recent lifecycle operation failed, as `{ code, message, detail?, operation, at }`, or `null` when there is no failure reason. `detail`, when present, carries the raw failure output, including the tail of your container's console log when the container exited or never opened its port; use it to see your own application's startup error. The failing request's own `502` already carries the same `message` and `detail` (see [errors](https://www.agent37.com/docs/agents-api/errors.md)), so this field is for reading the reason later, not for discovering it. `at` is an epoch-second timestamp. It also reads `instance_limit_reached` on a sleeping instance that a request woke past your [memory limit](https://www.agent37.com/docs/agents-api/billing.md#memory-limit), which went back to sleep. On a sleeping instance whose memory a [sleep](https://www.agent37.com/docs/agents-api/instances/sleep.md) could not save, it reads `memory_not_saved` until the instance wakes.
+Why the most recent lifecycle operation failed, as `{ code, message, detail?, operation, at }`, or `null` when there is no failure reason. `detail`, when present, carries the raw failure output, including the tail of your container's console log when the container exited or never opened its port; use it to see your own application's startup error. The failing request's own `502` already carries the same `message` and `detail` (see [errors](https://www.agent37.com/docs/agents-api/errors.md)), so this field is for reading the reason later, not for discovering it. `at` is an epoch-second timestamp. It also reads `instance_limit_reached` on a sleeping instance that a request woke past your [memory limit](https://www.agent37.com/docs/agents-api/billing.md#memory-limit), which went back to sleep. On a sleeping instance whose memory a [sleep](https://www.agent37.com/docs/agents-api/instances/sleep.md) could not save, it reads `memory_not_saved` until the instance wakes. On a `running` instance, `memory_not_restored` (with `operation: "wake"`) means its last wake from sleep booted fresh: the memory from before the sleep was not restored, so the programs that were running have stopped, and its files are kept. A wake that kept its programs leaves the field `null`, and so does a [restart](https://www.agent37.com/docs/agents-api/instances/restart.md) of a sleeping instance, which boots fresh because you asked it to. The same code with `operation: "fork"` or `"create"` is on a copy that was asked to carry its source's running programs (`"mode": "full"` on a [fork](https://www.agent37.com/docs/agents-api/instances/fork.md#keep-running-programs) or a [snapshot](https://www.agent37.com/docs/agents-api/instances/snapshot.md#keep-running-programs)) and started from the copied files instead. The next lifecycle call clears it.
 
 **template** `string`
 
@@ -119,6 +120,10 @@ Whether the instance sleeps on idle. Set at create or by `PATCH`. See [Auto-slee
 
 How long the instance must be idle before it sleeps, in seconds. Defaults to `900`.
 
+**auto\_wake** `boolean`
+
+Whether a request to one of the instance's URLs, or an SSH connection, wakes it from sleep. `true` unless you set it to `false` at create or by `PATCH`. See [Decide what wakes an instance](https://www.agent37.com/docs/agents-api/instance-auto-sleep.md#decide-what-wakes-an-instance).
+
 **auto\_delete\_seconds** `integer | null`
 
 How long the instance may stay asleep or stopped before it is deleted, in seconds. `null` means it is kept until you delete it. See [Auto-delete](https://www.agent37.com/docs/agents-api/instance-auto-delete.md).
@@ -129,7 +134,7 @@ Where the instance can connect: `"allow-all"`, `"deny-all"`, or `{ "allow": [...
 
 **slept\_at** `integer | null`
 
-Present only while `status` is `sleeping` or `waking`: when the instance fell asleep, in epoch seconds. It does not signal that the checkpoint has finished: `status` flips to `sleeping` before the checkpoint is written, and during the write this field can be `null` or still carry an earlier timestamp. Instances moved to cold storage are rebuilt on wake (see [Auto-sleep](https://www.agent37.com/docs/agents-api/instance-auto-sleep.md)).
+Present only while `status` is `sleeping` or `waking`: when the instance fell asleep, in epoch seconds. It does not signal that the checkpoint has finished: `status` flips to `sleeping` before the checkpoint is written, and during the write this field can be `null` or still carry an earlier timestamp.
 
 **past\_due** `boolean`
 
@@ -150,7 +155,7 @@ Creation time in epoch seconds.
 | `starting` | A start is in progress. |
 | `restarting` | A restart is in progress. |
 | `updating` | An update, resize, or [restore](https://www.agent37.com/docs/agents-api/instances/restore.md) is in progress. |
-| `sleeping` | Checkpointed on idle ([auto-sleep](https://www.agent37.com/docs/agents-api/instance-auto-sleep.md)), or force-slept for non-payment (with `past_due: true`). Any request to its URLs, an explicit `start`, an `exec`, or an `update` wakes it; while the checkpoint is still being written, `stop`, `start`, `exec`, and `update` return `409 try_again`. A sleeper moved to cold storage can be woken or deleted but not stopped. Bills disk only. |
+| `sleeping` | Checkpointed on idle ([auto-sleep](https://www.agent37.com/docs/agents-api/instance-auto-sleep.md)), or force-slept for non-payment (with `past_due: true`). Any request to its URLs (unless [`auto_wake`](https://www.agent37.com/docs/agents-api/instance-auto-sleep#decide-what-wakes-an-instance) is `false`), an explicit `start`, an `exec`, or an `update` wakes it, and a `restart` boots it fresh; while the checkpoint is still being written, `stop`, `start`, `restart`, `exec`, and `update` return `409 try_again`. A sleeper moved to cold storage can be woken or deleted but not stopped. Bills disk only. |
 | `waking` | A wake is in progress. Every `start`, `exec`, or `update` wake shows it, as does a URL wake that has to move the instance to another host or pull it back from cold storage. The held request completes when it finishes. Bills disk only. |
 | `failed` | A create or lifecycle action failed. |
 | `deleting` | A delete is in progress. |

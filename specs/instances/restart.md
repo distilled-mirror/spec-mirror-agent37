@@ -12,7 +12,7 @@ agent:
 
 # Restart an instance
 
-> Restart an instance using its current image and files.
+> Restart a running instance, or boot a sleeping one fresh, on its current image and files.
 
 ```bash curl wrap theme={null}
 curl -X POST \
@@ -66,7 +66,22 @@ The instance id, returned when you create an instance.
 
 ## Behavior and errors
 
-`POST /v1/instances/{id}/restart` recreates the container from the image already on the host (no download) and returns it to `running`. Use it to recover a wedged agent or pick up changed settings. Same image, same data. On `agent37-hermes` it is also how a [Hermes profile](https://github.com/NousResearch/hermes-agent) switch takes effect: run `hermes profile use <name>` in the instance (over [exec](https://www.agent37.com/docs/agents-api/exec.md) or the terminal), then restart; the instance boots its gateway, dashboard, and chat API in that profile's home, and `hermes profile use default` plus a restart switches back. The instance must be `running`; use `start` to bring a `stopped` one back up. Concurrent restarts of the same instance do not stack: one proceeds and the rest return `409 try_again`. A restart that fails returns `502 provisioning_failed` and leaves the instance `running` when its container is still up or its host could not be reached, with the reason in `status_reason`, so you can simply retry; it reads `failed` only when the container is confirmed down.
+`POST /v1/instances/{id}/restart` recreates the container from the image already on the host (no download) and returns it to `running`. Use it to recover a wedged agent or pick up changed settings. Same image, same data. On `agent37-hermes` it is also how a [Hermes profile](https://github.com/NousResearch/hermes-agent) switch takes effect: run `hermes profile use <name>` in the instance (over [exec](https://www.agent37.com/docs/agents-api/exec.md) or the terminal), then restart; the instance boots its gateway, dashboard, and chat API in that profile's home, and `hermes profile use default` plus a restart switches back. The instance must be `running` or `sleeping`; use `start` to bring a `stopped` one back up. Concurrent restarts of the same instance do not stack: one proceeds and the rest return `409 try_again`. A restart that fails returns `502 provisioning_failed` and leaves the instance `running` when its container is still up or its host could not be reached, with the reason in `status_reason`, so you can simply retry; it reads `failed` only when the container is confirmed down.
+
+## Restart a sleeping instance
+
+Restart takes a `sleeping` instance in one call, with no wake first: the memory saved at its sleep is dropped and the instance boots fresh, with its files kept, and reads `running`. Use it when you want a clean boot instead of the programs that were running before the sleep, for example to pick up an edited [`env`](https://www.agent37.com/docs/agents-api/instances/edit). It works on a sleeper that was moved to cold storage too, and on one whose [`auto_wake`](https://www.agent37.com/docs/agents-api/instance-auto-sleep#decide-what-wakes-an-instance) is `false`.
+
+It answers to the same checks as a [start](https://www.agent37.com/docs/agents-api/instances/start.md):
+
+| Response | When |
+| - | - |
+| `409 try_again` | The sleep checkpoint is still being written, for tens of seconds on a large instance. Retry with backoff. |
+| `402 insufficient_balance` | The instance is `past_due`. Top up the workspace wallet first. |
+| `409 instance_limit_reached` | Booting it would take the workspace past its [memory limit](https://www.agent37.com/docs/agents-api/billing.md#memory-limit). Stop or sleep another instance first. |
+| `409 capacity_unavailable` | Its host has no room for it and no other host does either. Nothing changes; retry shortly. |
+
+Because you asked for the fresh boot, the instance's `status_reason` stays `null` afterwards. It reads `memory_not_restored` only after a wake that was meant to bring the programs back and could not.
 
 See [Instance lifecycle](https://www.agent37.com/docs/agents-api/instance-lifecycle.md) for disk persistence and boot hooks. Retrieve the [instance object](https://www.agent37.com/docs/agents-api/instances/get.md) for its full representation.
 

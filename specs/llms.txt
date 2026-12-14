@@ -59,7 +59,7 @@
 - [Stop an instance](https://www.agent37.com/docs/agents-api/instances/stop.md): Pause an instance while keeping its files. A stopped instance bills disk only.
 - [Start an instance](https://www.agent37.com/docs/agents-api/instances/start.md): Start a stopped instance or wake a sleeping one.
 - [Sleep an instance](https://www.agent37.com/docs/agents-api/instances/sleep.md): Put an instance to sleep now. It keeps its memory, bills disk only, and wakes on the next request.
-- [Restart an instance](https://www.agent37.com/docs/agents-api/instances/restart.md): Restart an instance using its current image and files.
+- [Restart an instance](https://www.agent37.com/docs/agents-api/instances/restart.md): Restart a running instance, or boot a sleeping one fresh, on its current image and files.
 - [Update an instance](https://www.agent37.com/docs/agents-api/instances/update.md): Apply a template image while preserving the data on the instance's disk.
 - [Resize an instance](https://www.agent37.com/docs/agents-api/instances/resize.md): Change an instance's CPU, memory, or disk while keeping its id and URLs.
 - [Fork an instance](https://www.agent37.com/docs/agents-api/instances/fork.md): Copy an instance into an independent instance with its own id, URLs, budget, and billing.

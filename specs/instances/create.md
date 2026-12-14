@@ -222,6 +222,10 @@ Opt the instance into [auto-sleep](https://www.agent37.com/docs/agents-api/insta
 
 How long the instance must be idle before it sleeps, in seconds. An integer from `300` to `259200` (five minutes to three days). Only meaningful with `auto_sleep: true`.
 
+**auto\_wake** `boolean` (default: true)
+
+Whether a request to one of the instance's URLs, or an SSH connection, wakes it from sleep. Set `false` to keep a sleeping instance asleep until you call `start`, `exec`, `update`, or `restart`: a request to one of its URLs then returns `409 auto_wake_disabled`. See [Decide what wakes an instance](https://www.agent37.com/docs/agents-api/instance-auto-sleep.md#decide-what-wakes-an-instance).
+
 **auto\_delete\_seconds** `integer | null` (default: null)
 
 Delete the instance once it has stayed asleep or stopped for this many seconds. An integer from `3600` to `31536000` (one hour to one year); `null` keeps it until you delete it. See [Auto-delete](https://www.agent37.com/docs/agents-api/instance-auto-delete.md).
@@ -263,7 +267,7 @@ A template name. `agent37-base` (a plain Linux sandbox with Node, Python, git, b
 | Error | When |
 | - | - |
 | `402 insufficient_balance` | Create when the wallet holds less than one day of the instance's running rate, or start of a past-due instance while the balance is negative. |
-| `409 instance_limit_reached` | Create when this instance's memory does not fit beside what the workspace already has awake under its [memory limit](https://www.agent37.com/docs/agents-api/billing.md#memory-limit): 40 GB at once once topped up, 200 GB once top-ups total \$50, 800 GB once they total \$250, 3,200 GB once they total \$1,000, and 32 GB on the free credit, counting awake instances only. Email [vishnu@agent37.com](mailto:vishnu@agent37.com) to raise it further. |
+| `409 instance_limit_reached` | Create when this instance's memory does not fit beside what the workspace already has awake under its [memory limit](https://www.agent37.com/docs/agents-api/billing.md#memory-limit): 40 GB at once once topped up, 200 GB once top-ups total \$50, 1,000 GB once they total \$250, 3,200 GB on the [\$500 a month plan](https://www.agent37.com/docs/agents-api/billing.md#monthly-plan), and 32 GB on the free credit, counting awake instances only. Use the chat bubble in the dashboard to raise it further. |
 | `503 no_capacity` | Create when no host in the requested `region` has capacity for the requested shape and type right now. There is no fallback to another region. |
 | `409 capacity_unavailable` | Start or resize when no host in the fleet can fit the instance right now; the platform first tries to move it to a host with room. |
 

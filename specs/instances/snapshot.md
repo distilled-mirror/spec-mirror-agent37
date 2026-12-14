@@ -72,6 +72,7 @@ console.log(await response.json());
   "revision": 1,
   "image_digest": "sha256:9b2e...c41f",
   "agents": [],
+  "mode": "filesystem",
   "description": "Repos cloned, dependencies installed",
   "default_port": null,
   "entrypoint": null,
@@ -101,11 +102,15 @@ The name of the template the snapshot is saved as: 2 to 63 characters, lowercase
 
 A note for your own reference.
 
+**mode** `string` (default: filesystem)
+
+What the snapshot saves: `filesystem` for the instance's files, or `full` for its files and the programs it is running. `full` is for `vm` and `performance` instances; on a `default` instance it returns `400`. See [Keep running programs](#keep-running-programs).
+
 ## Response and behavior
 
 The response is a [template object](https://www.agent37.com/docs/agents-api/templates.md#the-template-object). A snapshot is a template: it is listed with your other templates, and you start instances from it by name.
 
-`POST /v1/instances/{id}/snapshot` saves everything on the instance's disk, wherever it was written: the data disk and every package and file changed outside it. The call returns in seconds whatever the disk holds, and the instance keeps running throughout. Like a [fork](https://www.agent37.com/docs/agents-api/instances/fork.md), it copies files and not memory, so running processes are not carried over.
+`POST /v1/instances/{id}/snapshot` saves everything on the instance's disk, wherever it was written: the data disk and every package and file changed outside it. The call returns in seconds whatever the disk holds, and the instance keeps running throughout. Like a [fork](https://www.agent37.com/docs/agents-api/instances/fork.md), it copies files and not memory unless you ask otherwise, so running processes are not carried over.
 
 The source must be `running`, `stopped`, or `sleeping`.
 
@@ -129,6 +134,37 @@ Each new instance holds the snapshot's files on a disk of its own, so nothing on
 
 A request that names a different `type` or `region`, or a smaller `disk`, returns `400`.
 
+### Keep running programs
+
+A snapshot of a [VM instance](https://www.agent37.com/docs/agents-api/vm-instances.md) (`type` `vm` or `performance`) can hold the programs it is running beside its files. Send `"mode": "full"`:
+
+```bash curl wrap theme={null}
+curl -X POST \
+  https://api.agent37.com/v1/instances/ab12cd34ef/snapshot \
+  -H "Authorization: Bearer sk_live_..." \
+  -H "Content-Type: application/json" \
+  -d '{ "name": "my-running-setup", "mode": "full" }'
+```
+
+Every instance you create from it then starts with those programs already running, carrying on from the moment of the snapshot with everything they held in memory. Two instances started from one snapshot each carry on by themselves.
+
+The instance pauses while its memory is saved, then runs on. A VM that has slept and woken at least once pauses for under a second. One that has not pauses longer the first time, up to about 2 seconds per GB of its `memory`.
+
+| `mode` | The snapshot saves | Works on |
+| - | - | - |
+| `filesystem` | The instance's files. Instances started from it boot fresh. This is what you get when you leave `mode` out | Every instance |
+| `full` | The instance's files and its running programs | `vm` and `performance` instances |
+
+Any other value returns `400 invalid_request`, and so does `"mode": "full"` on a `default` instance.
+
+The template's `mode` says what was saved. It reads `filesystem` after you asked for `full` when the instance was stopped, since a stopped instance has no running programs, and for a VM created before this was released until it has been [restarted](https://www.agent37.com/docs/agents-api/instances/restart.md) once.
+
+A create carries the programs only at the size they were saved on: the snapshot's own `cpu`, `memory`, and `disk`, which is what you get when the body names no `resources`. A create that asks for another size boots fresh from the files.
+
+A create that should have carried the programs and could not still lands `running`, started from the saved files. Its [`status_reason`](https://www.agent37.com/docs/agents-api/instances/object) then reads `memory_not_restored` with `operation: "create"`. An instance that carried them reads `status_reason: null`, and so does one created at another size.
+
+A program carried into a new instance keeps the environment it was started with in the saved one, that instance's `AGENT37_*` variables included. Anything you start afterwards gets the new instance's own.
+
 ### `saving` and `ready`
 
 A new snapshot reads `"status": "saving"`. You can create instances from it straight away. `GET /v1/templates/{name}` reads `ready` a little later, sooner for a small disk and after a few minutes for a large one.
@@ -143,7 +179,7 @@ Snapshot under the same name again and the template moves to the next revision. 
 
 A snapshot can be as large as the instance's disk. The 15 GB limit on template images does not apply to it.
 
-Storage is \$0.08 per GB per month on what the instance's disk held when the snapshot was taken, from the moment it is taken until you delete the template. Taking one requires a balance in your [wallet](https://www.agent37.com/docs/agents-api/billing.md).
+Storage is \$0.08 per GB per month on what the instance's disk held when the snapshot was taken, from the moment it is taken until you delete the template. A `full` snapshot's saved memory is counted with its files, at the same rate. Taking one requires a balance in your [wallet](https://www.agent37.com/docs/agents-api/billing.md).
 
 `GET /v1/templates/{name}` returns each revision's `size_bytes`, the size the charge is on, and its `snapshot_id`. In [`GET /v1/usage`](https://www.agent37.com/docs/agents-api/billing#read-workspace-usage) the charge is counted under compute, in a row of its own in `instances` whose `id` is that `snapshot_id`.
 
@@ -159,6 +195,7 @@ Storage is \$0.08 per GB per month on what the instance's disk held when the sna
 | Use it to | Start many instances from one setup, now and later | Copy one instance once |
 | The source afterwards | Can be deleted | Can be deleted once the fork is `running` |
 | Keeps the source's `env`, name, and metadata | No, set them on create | Yes |
+| Can keep running programs (`"mode": "full"`, VM instances) | Yes, in every instance started from it | Yes |
 
 ## What cannot be snapshotted
 
@@ -171,7 +208,7 @@ A template that holds a snapshot stays private: it cannot be [shared with other 
 
 | Status | Code | When |
 | - | - | - |
-| `400` | `invalid_request` | The name is not a valid template name, the instance is not `running`, `stopped`, or `sleeping`, or its template cannot be snapshotted |
+| `400` | `invalid_request` | The name is not a valid template name, the instance is not `running`, `stopped`, or `sleeping`, or its template cannot be snapshotted. Also a `mode` that is not `full` or `filesystem`, or `full` on a `default` instance |
 | `402` | `insufficient_balance` | The wallet is empty |
 | `409` | `try_again` | The instance is starting, stopping, restoring, or being updated. Retry in a few seconds |
 | `409` | `invalid_request` | The instance is parked in cold storage, or was deleted while it was being saved |

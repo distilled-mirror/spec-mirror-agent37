@@ -313,7 +313,7 @@ Deleting stops routing under the domain within seconds and releases its DNS host
 ## Rules and limits
 
 * **Paid workspaces only.** Registering a domain requires total top-ups of \$50; below that, `POST /v1/domains` returns `403 tier_limit`.
-* **Up to 10 domains per workspace**, at no charge. Registering an eleventh returns `400 invalid_request`; a bad hostname or a domain under `agent37.app` or `agent37.com` (reserved) returns `400` too.
+* **Up to 5 domains per workspace**, at no charge. Registering a sixth returns `400 invalid_request`; a bad hostname or a domain under `agent37.app` or `agent37.com` (reserved) returns `400` too.
 * **Dedicated domains only.** The whole domain's DNS is delegated to us, so it cannot carry your website, mail, or other records. Register a domain just for this.
 * Traffic on a custom domain is ordinary instance traffic: same billing, and a request [wakes a sleeping instance](https://www.agent37.com/docs/agents-api/urls.md#sleeping-instances-wake-on-request) the same way.
 * Reads, verifies, and deletes are uniform: a domain registered by another workspace returns the same `404` as one that does not exist.

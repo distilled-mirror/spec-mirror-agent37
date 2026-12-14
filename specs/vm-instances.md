@@ -23,6 +23,8 @@ Reach for it when your workload needs the kernel itself:
 * **Docker, Compose, and buildx.** Build and run containers, including Docker-in-Docker workloads
   and containers that need privileged mode or their own networks.
 * **Kubernetes.** k3s runs with its node Ready and pod networking working.
+* **systemd.** An image whose entrypoint is systemd boots it as PID 1, and your units start
+  with the machine; see [Run systemd](#run-systemd).
 * **Databases.** Postgres, MySQL, Redis, anything with its own storage engine.
 * **Android emulators.** `/dev/kvm` is present inside the machine, so an AVD boots with hardware
   acceleration instead of crawling. The `agent37-android` template has one installed and
@@ -63,9 +65,9 @@ Two things to know first:
   root is an overlay, and pulling an image onto one fails. Point Docker at `$HOME` with
   `dockerd --data-root "$HOME/docker"` (or `/etc/docker/daemon.json`), and k3s with
   `--data-dir "$HOME/k3s"`. `agent37-ubuntu` already does this.
-* **Your entrypoint is PID 1, and there is no init system.** An image whose entrypoint *is*
-  systemd is not supported, the same as on Docker. Run your processes from your entrypoint, or
-  install them and start them over [SSH](https://www.agent37.com/docs/agents-api/ssh.md).
+* **Your entrypoint is PID 1.** Make it systemd and you get a full init system; see
+  [Run systemd](#run-systemd). With any other entrypoint there is none: run your processes
+  from the entrypoint, or install them and start them over [SSH](https://www.agent37.com/docs/agents-api/ssh.md).
 
 ## Run Docker inside the VM
 
@@ -86,6 +88,47 @@ reach it at `https://{id}-{port}.agent37.app` with your workspace key.
 Docker-in-Docker also works: a privileged `docker:dind` container can run its own daemon.
 Bind its `/var/lib/docker` to a directory under `$HOME`, just as the outer daemon keeps its
 data at `$HOME/docker`. The default gVisor instance type cannot run a Docker daemon.
+
+## Run systemd
+
+Make systemd your image's entrypoint and the VM boots it as PID 1, the way a server you
+installed yourself does. On Debian and Ubuntu that entrypoint is `/sbin/init`:
+
+```dockerfile Dockerfile theme={null}
+FROM ubuntu:24.04
+RUN apt-get update && apt-get install -y systemd systemd-sysv kmod
+ENTRYPOINT ["/sbin/init"]
+```
+
+Register it as a [custom image](https://www.agent37.com/docs/agents-api/custom-image.md) and create it with `"type": "vm"`.
+Nothing of ours is installed into your image. Keep `kmod` in the list: the machine carries its
+kernel's modules, and one of systemd's own boot units fails without it, which leaves
+`systemctl is-system-running` reading `degraded`.
+
+* **Units start at boot.** Enable a service in the Dockerfile (`RUN systemctl enable my.service`)
+  and systemd starts it on every boot.
+* **`systemctl` and `journalctl` work** over [exec](https://www.agent37.com/docs/agents-api/exec.md) and [SSH](https://www.agent37.com/docs/agents-api/ssh.md),
+  and systemd's boot messages land in the instance [logs](https://www.agent37.com/docs/agents-api/logs.md).
+* **A sleep and wake keeps every service running** where it was, like any other program.
+* **`stop` shuts systemd down cleanly**, so your units get their stop commands. A
+  `systemctl poweroff` inside the machine ends it and it boots again, the same as any
+  entrypoint that exits. To keep it off, call `stop`.
+* **Give units their own environment.** The instance's `env` reaches commands you run with
+  exec. systemd does not hand it to units: use `Environment=` or `EnvironmentFile=`.
+* **Leave `eth0` to us.** The machine's address is set before systemd starts. A
+  `systemd-networkd` or NetworkManager rule that takes over `eth0` (DHCP on `e*`, for
+  example) drops the address and the machine loses its network. As Ubuntu ships, nothing
+  touches it.
+
+To run Docker as a systemd service, keep its data on your billed disk, here with `$HOME` at
+`/root` (Docker's firewall rules load kernel modules, which the `kmod` above covers):
+
+```json /etc/docker/daemon.json theme={null}
+{
+  "data-root": "/root/docker",
+  "features": { "containerd-snapshotter": false }
+}
+```
 
 ## Getting in
 
@@ -171,7 +214,10 @@ Everything else on this reference behaves identically: [public ports](https://ww
 [domains](https://www.agent37.com/docs/agents-api/domains.md), [SSH keys](https://www.agent37.com/docs/agents-api/ssh.md), [logs](https://www.agent37.com/docs/agents-api/logs.md),
 [metrics](https://www.agent37.com/docs/agents-api/metrics.md), [exec](https://www.agent37.com/docs/agents-api/exec.md), and
 [fork](https://www.agent37.com/docs/agents-api/instances/fork.md), which copies the machine's files onto a second machine of
-its own and leaves this one running. [Crons](https://www.agent37.com/docs/agents-api/crons.md) post a
+its own and leaves this one running. A fork or a [snapshot](https://www.agent37.com/docs/agents-api/instances/snapshot.md) of a
+VM can also carry the programs it is running: send `"mode": "full"`
+([fork](https://www.agent37.com/docs/agents-api/instances/fork.md#keep-running-programs),
+[snapshot](https://www.agent37.com/docs/agents-api/instances/snapshot.md#keep-running-programs)). [Crons](https://www.agent37.com/docs/agents-api/crons.md) post a
 prompt to an agent's chat API, so they need a template that serves one: `agent37-ubuntu` does not
 and refuses them, while your own image takes them like any other instance.
 
