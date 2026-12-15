@@ -125,7 +125,7 @@ The monthly price is the rate; the wallet is metered per minute (the monthly pri
 {
   "error": {
     "code": "insufficient_balance",
-    "message": "This instance costs $0.0065 per hour, metered per minute; creating it requires at least one day of balance ($0.1552). Add balance to your workspace and try again."
+    "message": "Not enough balance: this instance needs at least $0.1552 in the wallet. Add credit with a card (POST /v1/billing/top-up) and try again."
   }
 }
 ```

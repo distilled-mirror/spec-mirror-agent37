@@ -28,7 +28,7 @@ Errors from `https://api.agent37.com/v1/*` always carry `code` and `message`, pl
 {
   "error": {
     "code": "insufficient_balance",
-    "message": "This instance costs $0.0068 per hour, metered per minute; creating it requires at least one day of balance ($0.1624). Add balance to your workspace and try again."
+    "message": "Not enough balance: this instance needs at least $0.1624 in the wallet. Add credit with a card (POST /v1/billing/top-up) and try again."
   }
 }
 ```
