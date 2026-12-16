@@ -16,7 +16,7 @@ agent:
 
 `GET /v1/instances/{id}/logs` returns a snapshot of the container's own output, everything the entrypoint and the agent printed to stdout and stderr, plus a compact health readout. It is how you debug an instance that crashed after booting, or your own [custom image](https://www.agent37.com/docs/agents-api/custom-image.md) that will not come up.
 
-Call it on `https://sandbox.agent37.app`, with the same `sk_live_` key sent as the `X-Agent37-Key` header, the same way you call [chat](https://www.agent37.com/docs/agents-api/chat.md) and [files](https://www.agent37.com/docs/agents-api/files.md) on your instance URL. The request goes to the machine that holds the log file, so it answers much faster than it used to. The original address, `https://api.agent37.com/v1/instances/{id}/logs` with `Authorization: Bearer`, keeps working and returns the same logs, so existing code needs no change; it forwards to the address above. A request turned away there before it reaches the machine (a bad key, an instance that is not yours) gets a flat [transport error](https://www.agent37.com/docs/agents-api/errors.md#transport-errors) such as `{"error": "not_found"}` instead of the `{"error": {"code": ...}}` envelope. If your workspace has a [custom domain](https://www.agent37.com/docs/agents-api/domains.md), `https://sandbox.{yourdomain}` serves the same endpoint. Reading logs never wakes a [sleeping](https://www.agent37.com/docs/agents-api/instance-auto-sleep.md) instance.
+Call it on `https://sandbox.agent37.app`, with the same `sk_live_` key sent as the `X-Agent37-Key` header, the same way you call [chat](https://www.agent37.com/docs/agents-api/chat.md) and [files](https://www.agent37.com/docs/agents-api/files.md) on your instance URL. A request turned away before it reaches the machine (a bad key, an instance that is not yours) gets a flat [transport error](https://www.agent37.com/docs/agents-api/errors.md#transport-errors) such as `{"error": "not_found"}` instead of the `{"error": {"code": ...}}` envelope. If your workspace has a [custom domain](https://www.agent37.com/docs/agents-api/domains.md), `https://sandbox.{yourdomain}` serves the same endpoint. Reading logs never wakes a [sleeping](https://www.agent37.com/docs/agents-api/instance-auto-sleep.md) instance.
 
 Unlike [exec](https://www.agent37.com/docs/agents-api/exec.md), which needs a `running` container, logs works in **any** state: `running`, `sleeping`, `stopped`, or `failed`. That is the point. When a container will not stay up, exec has nothing to attach to, but its logs are still there. The one gap is an instance that slept so long it was parked off its host: its logs read empty until a wake brings it back.
 
@@ -70,7 +70,7 @@ Per-dimension pressure (`memory`, `cpu`, `disk`, and `overall`, each `healthy`, 
 
 When the snapshot was taken, in epoch seconds.
 
-Unknown, deleted, or other-workspace ids return `404 not_found`. If the platform cannot reach the instance's host, you get `502 provisioning_failed`.
+Unknown, deleted, or other-workspace ids return `404 not_found`. If the platform cannot reach the instance's host, you get `502 upstream_unreachable`.
 
 ## Example
 

@@ -12,14 +12,14 @@ agent:
 
 # Managed services
 
-> Use Agent37's LLM router at OpenRouter cost with no markup, Brave Search over HTTP, and Composio and Perflo over MCP. One instance token spends workspace credit within its budget.
+> Use Agent37's LLM router at OpenRouter cost with no markup, Brave Search over HTTP, and Composio and Perflo over MCP. One instance token spends workspace credit within its budget, and the LLM router also takes your API key from anywhere.
 
 Agent37 provides four managed services for stock templates and custom images. You do not need
 your own provider keys or accounts.
 
 > [!NOTE]
 >
-> These managed services are intended only for agents and applications running inside Agent37-hosted instances. Requests from outside this hosting environment may be denied.
+> Brave Search, Composio, and Perflo are for agents and applications running inside Agent37 instances, on the instance token. The LLM router also takes your workspace API key from anywhere: see [Call the router from outside an instance](#call-the-router-from-outside-an-instance).
 
 | Service | Interface | Endpoint |
 | - | - | - |
@@ -100,8 +100,9 @@ Agent37 markup**. Choose any supported paid model from its catalog; you do not n
 OpenRouter account or API key. The cost draws on the same workspace wallet as the other services.
 
 Set an OpenAI-compatible client's base URL to `$AGENT37_LLM_PROXY_URL` and its API key to
-`$AGENT37_MANAGED_TOKEN`. The router exposes `GET /llm/v1/models` and
-`POST /llm/v1/chat/completions`. It is a plain HTTP API, not an MCP server.
+`$AGENT37_MANAGED_TOKEN`. The router exposes `GET /llm/v1/models`,
+`POST /llm/v1/chat/completions`, and `POST /llm/v1/responses`. It is a plain HTTP API, not an
+MCP server.
 
 List the available models:
 
@@ -119,13 +120,56 @@ curl -sS "$AGENT37_LLM_PROXY_URL/chat/completions" \
   -d '{ "model": "default", "messages": [{"role":"user","content":"hello"}] }'
 ```
 
+Or use the Responses format, which every model on the router answers:
+
+```bash theme={null}
+curl -sS "$AGENT37_LLM_PROXY_URL/responses" \
+  -H "Authorization: Bearer $AGENT37_MANAGED_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{ "model": "default", "input": "hello" }'
+```
+
 `"default"` is a fast, low-cost model we pick and keep current. To choose another model, replace
 `"default"` with an exact `data[].id` from the model list, using its OpenRouter `provider/model`
-name. Listing models is free. Set `"stream": true` for streaming completions. Free models and
-models without tool support are rejected, because agents need tools.
+name. Listing models is free. Set `"stream": true` for streaming in either format. Free models
+and models without tool support are rejected, because agents need tools. Each Responses call
+stands alone: send the whole conversation in `input`, since `previous_response_id` is not
+supported.
 
 This model list belongs to the router. The [Agent API model list](https://www.agent37.com/docs/agents-api/models.md) on your
 instance's URL describes the models configured in that instance's agent harness.
+
+### Call the router from outside an instance
+
+The router also takes your workspace API key, so a program running anywhere can use it: your own
+backend, a CI job, or a coding agent on another machine. Set the base URL to
+`https://api.agent37.com/llm/v1` and the API key to your `sk_live_...` key, from the
+[dashboard](https://www.agent37.com/dashboard/cloud/api-keys).
+
+```bash theme={null}
+curl -sS https://api.agent37.com/llm/v1/responses \
+  -H "Authorization: Bearer $AGENT37_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{ "model": "openai/gpt-6.2-sol", "input": "hello" }'
+```
+
+The cost comes out of the workspace [wallet](https://www.agent37.com/docs/agents-api/billing.md) at the same no-markup rate.
+No instance budget applies on a key, so the wallet balance is the limit, and an empty wallet
+returns `402`. A key's [IP allowlist](https://www.agent37.com/docs/agents-api/concepts.md#two-planes-one-key) applies here too.
+
+To run the Codex CLI on the router, add a model provider to `~/.codex/config.toml` and export
+your key as `AGENT37_API_KEY`:
+
+```toml title="~/.codex/config.toml" theme={null}
+model = "openai/gpt-6.2-sol"
+model_provider = "agent37"
+
+[model_providers.agent37]
+name = "Agent37"
+base_url = "https://api.agent37.com/llm/v1"
+env_key = "AGENT37_API_KEY"
+wire_api = "responses"
+```
 
 ## Web search
 

@@ -214,10 +214,9 @@ Everything else on this reference behaves identically: [public ports](https://ww
 [domains](https://www.agent37.com/docs/agents-api/domains.md), [SSH keys](https://www.agent37.com/docs/agents-api/ssh.md), [logs](https://www.agent37.com/docs/agents-api/logs.md),
 [metrics](https://www.agent37.com/docs/agents-api/metrics.md), [exec](https://www.agent37.com/docs/agents-api/exec.md), and
 [fork](https://www.agent37.com/docs/agents-api/instances/fork.md), which copies the machine's files onto a second machine of
-its own and leaves this one running. A fork or a [snapshot](https://www.agent37.com/docs/agents-api/instances/snapshot.md) of a
-VM can also carry the programs it is running: send `"mode": "full"`
-([fork](https://www.agent37.com/docs/agents-api/instances/fork.md#keep-running-programs),
-[snapshot](https://www.agent37.com/docs/agents-api/instances/snapshot.md#keep-running-programs)). [Crons](https://www.agent37.com/docs/agents-api/crons.md) post a
+its own and leaves this one running. A
+[snapshot](https://www.agent37.com/docs/agents-api/instances/snapshot.md#keep-running-programs) of a VM can also hold the
+programs it is running: send `"mode": "full"`. [Crons](https://www.agent37.com/docs/agents-api/crons.md) post a
 prompt to an agent's chat API, so they need a template that serves one: `agent37-ubuntu` does not
 and refuses them, while your own image takes them like any other instance.
 

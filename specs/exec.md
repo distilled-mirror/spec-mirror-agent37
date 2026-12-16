@@ -81,7 +81,7 @@ The command runs through `sh -c` as the image's default user (or as `root`, with
 
 ## Where to call it
 
-Call exec on `https://sandbox.agent37.app`, with the same `sk_live_` key sent as the `X-Agent37-Key` header, the same way you call [chat](https://www.agent37.com/docs/agents-api/chat.md) and [files](https://www.agent37.com/docs/agents-api/files.md) on your instance URL. The request goes to the machine your instance runs on, so a command typically answers in a couple of hundred milliseconds instead of a couple of seconds.
+Call exec on `https://sandbox.agent37.app`, with the same `sk_live_` key sent as the `X-Agent37-Key` header, the same way you call [chat](https://www.agent37.com/docs/agents-api/chat.md) and [files](https://www.agent37.com/docs/agents-api/files.md) on your instance URL. The request goes to the machine your instance runs on, so a command typically answers in a couple of hundred milliseconds.
 
 ```bash curl wrap theme={null}
 curl -X POST https://sandbox.agent37.app/v1/instances/ab12cd34ef/exec \
@@ -90,9 +90,9 @@ curl -X POST https://sandbox.agent37.app/v1/instances/ab12cd34ef/exec \
   -d '{ "command": "node --version" }'
 ```
 
-The original address, `https://api.agent37.com/v1/instances/{id}/exec` with `Authorization: Bearer`, keeps working and returns the same result, so existing code needs no change. It forwards your call to the address above, which costs it a hop, so new code should use `sandbox.agent37.app`. One thing differs there: a request turned away before it reaches the instance (a bad key, an instance that is not yours, a failed wake) gets a flat [transport error](https://www.agent37.com/docs/agents-api/errors.md#transport-errors) such as `{"error": "not_found"}` instead of the `{"error": {"code": ...}}` envelope, so check whether `error` is a string before reading `code`. If your workspace has a [custom domain](https://www.agent37.com/docs/agents-api/domains.md), `https://sandbox.{yourdomain}` serves the same endpoint.
+A request turned away before it reaches the instance (a bad key, an instance that is not yours, a failed wake) gets a flat [transport error](https://www.agent37.com/docs/agents-api/errors.md#transport-errors) such as `{"error": "not_found"}` instead of the `{"error": {"code": ...}}` envelope, so check whether `error` is a string before reading `code`. If your workspace has a [custom domain](https://www.agent37.com/docs/agents-api/domains.md), `https://sandbox.{yourdomain}` serves the same endpoint.
 
-A [signed URL](https://www.agent37.com/docs/agents-api/urls.md) cannot authorize exec: it is API-key-only, on both addresses.
+A [signed URL](https://www.agent37.com/docs/agents-api/urls.md) cannot authorize exec: it is API-key-only.
 
 ## Request
 
@@ -110,11 +110,11 @@ Pass `true` to start the command and get an answer right away, for a server or a
 
 **name** `string`
 
-A label for this run, 1 to 128 characters, that makes a resend safe. If your connection drops before the answer arrives, send the identical request again with the same `name`: you get that run's result, waiting for it if it is still running, and the command does not run a second time. A name is remembered while its command runs and for 5 minutes after it finishes; the same name with a different command in that time returns `400 invalid_request`. Leave it out and every call runs. Calls to `api.agent37.com` do this for you.
+A label for this run, 1 to 128 characters, that makes a resend safe. If your connection drops before the answer arrives, send the identical request again with the same `name`: you get that run's result, waiting for it if it is still running, and the command does not run a second time. A name is remembered while its command runs and for 5 minutes after it finishes; the same name with a different command in that time returns `400 invalid_request`. Leave it out and every call runs.
 
 > [!NOTE]
 >
-> A `running` instance runs the command right away. A `sleeping` instance is woken first, the same way a request to one of its URLs or an explicit [start](https://www.agent37.com/docs/agents-api/instances/start.md) wakes it. The command runs after the wake completes. On the rare occasion the wake boots fresh, files on disk are kept, processes and in-memory state are not. See [Auto-sleep](https://www.agent37.com/docs/agents-api/instance-auto-sleep.md). The wake can fail the way a start can: `409 try_again` means a sleep checkpoint was being written (tens of seconds on a large instance, retry with backoff), `502 provisioning_failed` means the wake failed, `409 capacity_unavailable` means the wake found no host with room, and `402 insufficient_balance` means the instance is suspended for non-payment. Those are the codes on `api.agent37.com`; on `sandbox.agent37.app` a wake that fails answers `503 wake_failed` or `503 wake_timeout`, both safe to retry, and a suspended instance answers `402 instance_suspended`. Exec does not wait for a wake another request started: an instance that is already `waking` returns `400 invalid_request`, as does any other status that is not `running` or `sleeping` (a deleted instance returns `404 not_found`). If the platform cannot reach the instance at all, you get `502 provisioning_failed`. Every exec counts as [activity](https://www.agent37.com/docs/agents-api/instance-auto-sleep.md), so an instance you drive only through exec stays up while commands keep coming. One instance runs up to 48 commands at a time; past that you get `503 try_again`, which is safe to retry with backoff because the refused command never started. A `503 try_again` also appears for up to a minute after an instance changes hosts, which a resize can do: retry and it resolves itself.
+> A `running` instance runs the command right away. A `sleeping` instance is woken first, the same way a request to one of its URLs or an explicit [start](https://www.agent37.com/docs/agents-api/instances/start.md) wakes it. The command runs after the wake completes. On the rare occasion the wake boots fresh, files on disk are kept, processes and in-memory state are not. See [Auto-sleep](https://www.agent37.com/docs/agents-api/instance-auto-sleep.md). A wake that fails answers `503 wake_failed` or `503 wake_timeout`, both safe to retry, and an instance suspended for non-payment answers `402 instance_suspended`. An instance another request is already waking joins that wake. `409 try_again` means the instance was going to sleep as the command arrived: retry with backoff. A `stopped` instance returns `400 invalid_request`, so [start](https://www.agent37.com/docs/agents-api/instances/start.md) it first, and a deleted or `failed` one returns `404 not_found`. If the platform cannot reach the instance's host, you get `502 upstream_unreachable`. Every exec counts as [activity](https://www.agent37.com/docs/agents-api/instance-auto-sleep.md), so an instance you drive only through exec stays up while commands keep coming. One instance runs up to 48 commands at a time; past that you get `503 try_again`, which is safe to retry with backoff because the refused command never started. A `503 try_again` also appears for up to a minute after an instance changes hosts, which a resize can do: retry and it resolves itself.
 
 ## Response
 
@@ -148,7 +148,7 @@ The process ID of the command inside the instance. Use it from a later exec: `ki
 
 > [!NOTE]
 >
-> `exit_code` values 125, 126, and 127 may come from the container runtime rather than your command, for example 127 when the binary is not found. On `sandbox.agent37.app` the call waits up to 15 minutes (900 seconds) for the command, then answers `504 try_again`; on `api.agent37.com` it waits 13 minutes (780 seconds), a wake from sleep included, then fails with `502 provisioning_failed`. The command itself is not stopped by either: it keeps running inside the instance, so a blind retry starts a second copy. For longer jobs, pass `"background": true` with the output sent to a file, `./job.sh > job.log 2>&1`, and poll with a second exec. A command you put in the background yourself with `&` holds the call open until it exits, unless its output is redirected.
+> `exit_code` values 125, 126, and 127 may come from the container runtime rather than your command, for example 127 when the binary is not found. The call waits up to 15 minutes (900 seconds) for the command, then answers `504 try_again`. The command itself is not stopped: it keeps running inside the instance, so a blind retry starts a second copy. For longer jobs, pass `"background": true` with the output sent to a file, `./job.sh > job.log 2>&1`, and poll with a second exec. A command you put in the background yourself with `&` holds the call open until it exits, unless its output is redirected.
 
 > [!WARNING]
 >

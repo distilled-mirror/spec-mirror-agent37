@@ -110,7 +110,7 @@ What the snapshot saves: `filesystem` for the instance's files, or `full` for it
 
 The response is a [template object](https://www.agent37.com/docs/agents-api/templates.md#the-template-object). A snapshot is a template: it is listed with your other templates, and you start instances from it by name.
 
-`POST /v1/instances/{id}/snapshot` saves everything on the instance's disk, wherever it was written: the data disk and every package and file changed outside it. The call returns in seconds whatever the disk holds, and the instance keeps running throughout. Like a [fork](https://www.agent37.com/docs/agents-api/instances/fork.md), it copies files and not memory unless you ask otherwise, so running processes are not carried over.
+`POST /v1/instances/{id}/snapshot` saves everything on the instance's disk, wherever it was written: the data disk and every package and file changed outside it. The call returns in seconds whatever the disk holds, and the instance keeps running throughout. It copies files and not memory unless you ask otherwise, so running processes are not carried over.
 
 The source must be `running`, `stopped`, or `sleeping`.
 
