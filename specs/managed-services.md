@@ -169,7 +169,18 @@ name = "Agent37"
 base_url = "https://api.agent37.com/llm/v1"
 env_key = "AGENT37_API_KEY"
 wire_api = "responses"
+supports_websockets = true
 ```
+
+`supports_websockets = true` keeps one connection open for the session, and Codex sends only what
+is new on each turn instead of the whole conversation. Turns start faster, and a long session with
+many screenshots has no request size to outgrow. It works with `openai/` models; leave the line out
+to run any other model.
+
+The same connection is open to any client: `wss://api.agent37.com/llm/v1/responses` speaks OpenAI's
+[WebSocket mode](https://developers.openai.com/api/docs/guides/websocket-mode) for the Responses
+API, with your key as the bearer token. A plain request carries up to 4.5 MB and answers `413` past
+that.
 
 ## Web search
 
