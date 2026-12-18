@@ -91,7 +91,7 @@ The instance id, returned when you create an instance.
 
 **cpu** `integer`
 
-Target vCPUs: up to 4, or 8 with 64 GB of memory on a VM or Performance instance. Send a valid CPU and memory shape; omitted values keep their current value. Unlike create, resize does not adjust a shape for you: a pair that is not a shape returns `400` with the valid ones listed.
+Target vCPUs: up to 4, or 8 with 64 GB of memory on a VM or Performance instance. A VM also takes 2 with 8 GB and 8 with 32 GB. Send a valid CPU and memory shape; omitted values keep their current value. Unlike create, resize does not adjust a shape for you: a pair that is not a shape returns `400` with the valid ones listed.
 
 **memory** `integer`
 

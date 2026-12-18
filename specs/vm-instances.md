@@ -153,16 +153,18 @@ workspace's keys, or a [public port](https://www.agent37.com/docs/agents-api/pub
 
 ## Sizing and price
 
-The same four [shapes](https://www.agent37.com/docs/agents-api/instance-sizing.md) plus 8 vCPU / 64 GB, and compute meters at 2.5x the default rate:
+The same four [shapes](https://www.agent37.com/docs/agents-api/instance-sizing.md) plus 2 vCPU / 8 GB, 8 vCPU / 32 GB and 8 vCPU / 64 GB, and compute meters at 2.5x the default rate:
 a VM's RAM is reserved for it alone and its vCPUs are its own. Disk is unchanged at \$0.08 per GB
 per month.
 
 | cpu | memory | Allowed disk | Disk used for this price | Monthly price |
 | - | - | - | - | - |
 | 2 | 4 GB | 2-60 GB | 4 GB | \$11.32 |
+| 2 | 8 GB | 2-100 GB | 6 GB | \$18.48 |
 | 4 | 8 GB | 2-100 GB | 6 GB | \$22.48 |
 | 4 | 16 GB | 2-100 GB | 12 GB | \$36.96 |
 | 4 | 32 GB | 2-100 GB | 24 GB | \$65.92 |
+| 8 | 32 GB | 2-100 GB | 24 GB | \$73.92 |
 | 8 | 64 GB | 2-100 GB | 48 GB | \$131.84 |
 
 The wallet needs a day of the VM's compute at create, which the \$5 starter credit covers for every size.

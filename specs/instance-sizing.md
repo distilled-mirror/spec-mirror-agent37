@@ -27,7 +27,7 @@ These four shapes stop at 4 vCPU. A create that asks for more cores keeps the me
 asked for and comes back with that shape's cores, at the price above, so a request for `{ "cpu": 16, "memory": 32 }`
 provisions 4 vCPU / 32 GB. The `resources` in the response is always what the instance actually has.
 
-A [VM instance](https://www.agent37.com/docs/agents-api/vm-instances.md) takes the same four shapes, and its compute is 2.5x the default rate. A VM or `performance` instance takes 2-60 GB of disk on the 2 vCPU / 4 GB shape and 2-100 GB on every larger one, and has one larger shape: 8 vCPU / 64 GB RAM, with 48 GB of disk unless you choose another.
+A [VM instance](https://www.agent37.com/docs/agents-api/vm-instances.md) takes the same four shapes, and its compute is 2.5x the default rate. A VM or `performance` instance takes 2-60 GB of disk on the 2 vCPU / 4 GB shape and 2-100 GB on every larger one, and can also be 8 vCPU / 64 GB RAM, with 48 GB of disk unless you choose another. A VM can also be 2 vCPU / 8 GB or 8 vCPU / 32 GB ([prices](https://www.agent37.com/docs/agents-api/vm-instances.md#sizing-and-price)).
 
 With `resources` omitted, `agent37-ubuntu` uses 2 vCPU / 4 GB RAM / 12 GB disk and
 `agent37-android` uses 4 vCPU / 8 GB RAM / 12 GB disk. These two templates require

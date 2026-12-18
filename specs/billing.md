@@ -87,7 +87,7 @@ Applied to the shapes at their default disk:
 | 4 vCPU / 16 GB RAM / 2-40 GB disk | \$15.36 |
 | 4 vCPU / 32 GB RAM / 2-80 GB disk | \$27.52 |
 
-Every template offers the same four shapes, and 2 vCPU / 4 GB is the smallest. A VM or Performance instance can also be 8 vCPU / 64 GB RAM. Disk is any whole number of GB within the shape's range and defaults to 4, 6, 12, or 24 GB by shape; every GB bills at \$0.08 per month. See [Instances](https://www.agent37.com/docs/agents-api/instances.md) for how to pick a shape with `resources` on create.
+Every template offers the same four shapes, and 2 vCPU / 4 GB is the smallest. A VM or Performance instance can also be 8 vCPU / 64 GB RAM, and a VM 2 vCPU / 8 GB or 8 vCPU / 32 GB. Disk is any whole number of GB within the shape's range and defaults to 4, 6, 12, or 24 GB by shape; every GB bills at \$0.08 per month. See [Instances](https://www.agent37.com/docs/agents-api/instances.md) for how to pick a shape with `resources` on create.
 
 ### Default and Performance instances
 
