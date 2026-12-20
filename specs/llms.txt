@@ -5,7 +5,6 @@
 - [For coding agents](https://www.agent37.com/docs/for-agents.md): Give your coding agent the documentation and a starting task.
 - [Core concepts](https://www.agent37.com/docs/agents-api/concepts.md): Persistent sandboxes for code, services, and agents: instances, templates, networking, and APIs.
 - [Build a custom image](https://www.agent37.com/docs/agents-api/custom-image.md): Write a Dockerfile, build the image on Agent37's infrastructure or import it from a registry, and run instances from the pinned template.
-- [Move your Docker containers to Agent37](https://www.agent37.com/docs/agents-api/migrate-from-docker.md): Your Dockerfile becomes a template, each container becomes an instance that can sleep when idle, and the servers go away.
 - [VM instances](https://www.agent37.com/docs/agents-api/vm-instances.md): Run Docker, Kubernetes, databases, and Android emulators on a full virtual machine.
 - [Mount an S3 bucket](https://www.agent37.com/docs/agents-api/mount-s3.md): Share files across instances, and keep them after an instance is deleted, by mounting your own S3 bucket as a folder.
 - [Static outbound IP](https://www.agent37.com/docs/agents-api/static-ip.md): Give an instance a fixed outbound IP address, so a database, API or firewall that only accepts known addresses lets it in.
@@ -18,6 +17,12 @@
 - [Auto-delete](https://www.agent37.com/docs/agents-api/instance-auto-delete.md): Delete an instance on its own once it has stayed asleep or stopped for a set time.
 - [Network access](https://www.agent37.com/docs/agents-api/instance-network.md): Cut an instance off from the internet, or let it reach only the domains and addresses you list.
 - [Backups](https://www.agent37.com/docs/agents-api/instance-backups.md): Understand backup retention and restore an instance's data.
+- [Move your Docker containers to Agent37](https://www.agent37.com/docs/agents-api/migrate-from-docker.md): Your Dockerfile becomes a template, each container becomes an instance that can sleep when idle, and the servers go away.
+- [Migrate from Daytona to Agent37](https://www.agent37.com/docs/agents-api/migrate-from-daytona.md): Move Linux sandboxes from Daytona v2 or v0 to Agent37, cut compute spend by 90 to 96 percent, and keep persistent disks, memory sleep, SSH, and preview URLs.
+- [Migrate from E2B to Agent37](https://www.agent37.com/docs/agents-api/migrate-from-e2b.md): Move sandboxes from E2B to Agent37, cut usage spend by 90 to 96 percent, remove the 150 dollar Pro fee and 24-hour session cap, and keep memory-preserving sleep.
+- [Migrate from Modal Sandboxes to Agent37](https://www.agent37.com/docs/agents-api/migrate-from-modal.md): Move persistent Linux CPU sandboxes off Modal's 3x sandbox multiplier and 24-hour cap to Agent37, cutting CPU sandbox spend by 93 to 97 percent.
+- [Migrate from Vercel Sandbox to Agent37](https://www.agent37.com/docs/agents-api/migrate-from-vercel-sandbox.md): Move sandboxes from Vercel Sandbox to Agent37, cut compute spend by 85 to 98 percent even at low CPU use, and keep ENTRYPOINT, memory sleep, SSH, and signed URLs.
+- [Migrate from Cloudflare Sandbox to Agent37](https://www.agent37.com/docs/agents-api/migrate-from-cloudflare-sandbox.md): Move off Cloudflare Sandbox SDK 0.x or Durable Object container wrappers to Agent37, simplify your control plane, and cut compute spend by 67 to 96 percent.
 - [Send your first agent message](https://www.agent37.com/docs/agents-api/agent-quickstart.md): Use the Agent API included in the Hermes template to start a conversation.
 - [Host Claude Code](https://www.agent37.com/docs/agents-api/claude-code.md): Run Anthropic's Claude Code on its own always-on instance, signed in to your own Anthropic account.
 - [Host Codex](https://www.agent37.com/docs/agents-api/codex.md): Run OpenAI's Codex on its own always-on instance, signed in to your own OpenAI account.
