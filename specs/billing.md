@@ -327,7 +327,7 @@ Everything spent in the window, in USD millionths.
 
 **by\_integration** `object`
 
-`compute`, `llm`, `brave`, `composio`, and `perflo`, each with `cost_micros`. `compute` also carries `awake_minutes`, and `llm` carries `calls`, `input_tokens`, and `output_tokens`. `perflo` is [paid tools](https://www.agent37.com/docs/agents-api/managed-services.md#paid-tools).
+`compute`, `llm`, `brave`, `composio`, and `perflo`, each with `cost_micros`. `compute` also carries `cpu_micros`, `memory_micros`, `disk_micros`, and `awake_minutes`, and `llm` carries `calls`, `input_tokens`, and `output_tokens`. `perflo` is [paid tools](https://www.agent37.com/docs/agents-api/managed-services.md#paid-tools).
 
 **by\_model** `array`
 
@@ -335,7 +335,7 @@ One entry per model called in the window, highest spend first: `model` (the id a
 
 **days** `array`
 
-One entry per UTC day in the window, oldest first: `date`, `total_micros`, `compute_micros`, `llm_micros`, `brave_micros`, `composio_micros`, `perflo_micros`, `llm_calls`, `input_tokens`, `output_tokens`, `awake_minutes`. Days with no spend are present with zeros. `awake_minutes` is the minutes billed at the running rate; sleeping and stopped time is not counted. It is recorded from 2026-11-08, so earlier days report `0`.
+One entry per UTC day in the window, oldest first: `date`, `total_micros`, `compute_micros`, `cpu_micros`, `memory_micros`, `disk_micros`, `llm_micros`, `brave_micros`, `composio_micros`, `perflo_micros`, `llm_calls`, `input_tokens`, `output_tokens`, `awake_minutes`. Days with no spend are present with zeros. `awake_minutes` is the minutes billed at the running rate; sleeping and stopped time is not counted. It is recorded from 2026-11-08, so earlier days report `0`. `cpu_micros`, `memory_micros`, and `disk_micros` are what compute paid for and add up to `compute_micros`; a stopped or sleeping instance pays for disk alone. They are recorded from 2026-11-09, so earlier days report `0` for all three.
 
 **instances** `array | null`
 
@@ -344,8 +344,8 @@ One entry per instance that spent anything in the window, highest total first, w
 ```bash curl wrap theme={null}
 curl -X GET \
   https://api.agent37.com/v1/usage \
-  --url-query "from=2026-08-11" \
-  --url-query "to=2026-09-09" \
+  --url-query "from=2026-11-10" \
+  --url-query "to=2026-12-09" \
   -H "Authorization: Bearer sk_live_..."
 ```
 
@@ -358,8 +358,8 @@ response = requests.get(
         "Authorization": "Bearer sk_live_..."
     },
     params={
-        "from": "2026-08-11",
-        "to": "2026-09-09"
+        "from": "2026-11-10",
+        "to": "2026-12-09"
     },
 )
 response.raise_for_status()
@@ -368,8 +368,8 @@ print(response.json())
 
 ```javascript Node wrap theme={null}
 const query = new URLSearchParams({
-  "from": "2026-08-11",
-  "to": "2026-09-09"
+  "from": "2026-11-10",
+  "to": "2026-12-09"
 });
 
 const response = await fetch(
@@ -389,11 +389,11 @@ console.log(await response.json());
 
 ```json response wrap theme={null}
 {
-  "from": "2026-08-11",
-  "to": "2026-09-09",
+  "from": "2026-11-10",
+  "to": "2026-12-09",
   "total_micros": 4898130000,
   "by_integration": {
-    "compute": { "cost_micros": 2100000000, "awake_minutes": 152340 },
+    "compute": { "cost_micros": 2100000000, "cpu_micros": 600000000, "memory_micros": 900000000, "disk_micros": 600000000, "awake_minutes": 152340 },
     "llm": { "cost_micros": 2588130000, "calls": 410212, "input_tokens": 23400000000, "output_tokens": 610000000 },
     "brave": { "cost_micros": 110000000 },
     "composio": { "cost_micros": 60000000 },
@@ -405,9 +405,12 @@ console.log(await response.json());
   ],
   "days": [
     {
-      "date": "2026-08-11",
+      "date": "2026-11-10",
       "total_micros": 152400000,
       "compute_micros": 70000000,
+      "cpu_micros": 20000000,
+      "memory_micros": 30000000,
+      "disk_micros": 20000000,
       "llm_micros": 76200000,
       "brave_micros": 3500000,
       "composio_micros": 1500000,
@@ -423,6 +426,9 @@ console.log(await response.json());
       "id": "ab12cd34ef",
       "total_micros": 312400000,
       "compute_micros": 21000000,
+      "cpu_micros": 6000000,
+      "memory_micros": 9000000,
+      "disk_micros": 6000000,
       "llm_micros": 291400000,
       "brave_micros": 0,
       "composio_micros": 0,

@@ -43,7 +43,7 @@ These endpoints are provided by the gateway in agent templates. A custom image o
 | - | - |
 | Conversations | [Send a message](https://www.agent37.com/docs/agents-api/chat.md), [streaming](https://www.agent37.com/docs/agents-api/streaming.md), [sessions](https://www.agent37.com/docs/agents-api/sessions.md) |
 | Agent environment | [Models](https://www.agent37.com/docs/agents-api/models.md), [files](https://www.agent37.com/docs/agents-api/files.md), [health and version](https://www.agent37.com/docs/agents-api/health.md) |
-| Browser and desktop | [Hermes desktop protocol](https://www.agent37.com/docs/agents-api/hermes-desktop.md) |
+| Browser and desktop | [Hermes with a desktop](https://www.agent37.com/docs/agents-api/desktop.md) |
 
 ## Authentication and shared reference
 

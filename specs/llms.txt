@@ -96,7 +96,6 @@
 - [Members](https://www.agent37.com/docs/agents-api/members.md): Invite, list, and remove the people who share a workspace, its wallet, and its instances.
 - [Send feedback](https://www.agent37.com/docs/agents-api/feedback.md): Tell the Agent37 team about a bug, a missing feature, or a gap in these docs, straight from your agent.
 - [Errors](https://www.agent37.com/docs/agents-api/errors.md): Stable, machine-readable error codes on both planes: branch on the code, show the message.
-- [Connect Hermes Desktop](https://www.agent37.com/docs/agents-api/hermes-desktop.md): Point the Hermes Desktop app at an instance over SSH.
 - [Python SDK](https://www.agent37.com/docs/python-sdk.md): A one-file Python client that creates sandboxes and runs commands in them.
 
 

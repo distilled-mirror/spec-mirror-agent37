@@ -35,14 +35,14 @@ My key is in AGENT37_API_KEY.
 
 The agent serves a messaging API on port `9119` inside the instance, on the loopback interface only. Nothing on the public internet can reach it, which is the point: credentials go in over your own authenticated backend, never over a URL a user could find.
 
-Every call has the same shape. Fetch the agent's session token out of its own UI, then call the API with it:
+Every call has the same shape. Read the agent's session token from its file, then call the API with it:
 
 ```bash curl theme={null}
 curl -X POST https://sandbox.agent37.app/v1/instances/ab12cd34ef/exec \
   -H "X-Agent37-Key: sk_live_..." \
   -H "Content-Type: application/json" \
   -d '{
-    "command": "token=$(curl -sS http://127.0.0.1:9119/ | grep -o '\''__HERMES_SESSION_TOKEN__=\"[^\"]*\"'\'' | head -1 | cut -d'\''\"'\'' -f2); curl -sS -H \"X-Hermes-Session-Token: $token\" http://127.0.0.1:9119/api/messaging/platforms"
+    "command": "token=$(cat ~/.local/state/hermes/gateway-locks/host-serve.token); curl -sS -H \"X-Hermes-Session-Token: $token\" http://127.0.0.1:9119/api/messaging/platforms"
   }'
 ```
 

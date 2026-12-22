@@ -290,7 +290,7 @@ With the `~/.ssh/config` block in place, the instance is an ordinary SSH host to
 
 VS Code installs its remote server into the instance on the first connect, so that connect is the slow one and later ones come up fast. Any editor that speaks plain SSH works the same way.
 
-The Hermes Desktop app rides the same access: its **Connect via SSH** mode starts Hermes on the instance and tunnels it back to the app. [Connect Hermes Desktop](https://www.agent37.com/docs/agents-api/hermes-desktop.md) walks through it.
+The Hermes Desktop app rides the same access: its **Connect via SSH** mode starts Hermes on the instance and tunnels it back to the app. [Our Hermes Desktop guide](https://www.agent37.com/blog/hermes-agent-desktop-app#how-do-you-connect-hermes-desktop-to-an-agent-hosted-on-agent37) walks through it.
 
 ## Revoke
 

@@ -30,7 +30,6 @@
     "grok",
     "grok-bot",
     "health",
-    "hermes-desktop",
     "hermes-webhooks",
     "imessage",
     "instance-auto-delete",
