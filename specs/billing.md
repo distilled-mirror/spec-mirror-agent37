@@ -12,7 +12,7 @@ agent:
 
 # Billing
 
-> Prepaid and managed in the dashboard: one workspace wallet funds compute and managed usage.
+> Rates, the prepaid wallet, and volume discounts: with a minimum monthly spend, disk goes as low as $0.02 per GB per month and CPU and RAM rates are negotiable.
 
 Billing is prepaid. You top up one workspace wallet in the dashboard, and everything draws from it: instance compute and managed usage.
 
@@ -78,6 +78,8 @@ Compute is priced from the instance's `resources`:
 | RAM | \$0.70 per GB per month |
 | Disk | \$0.08 per GB per month |
 
+These are default rates. With a minimum monthly spend, disk goes as low as \$0.02 per GB and CPU and RAM are negotiable: see [Volume pricing](#volume-pricing).
+
 Applied to the shapes at their default disk:
 
 | Shape | Price at the default disk |
@@ -87,7 +89,7 @@ Applied to the shapes at their default disk:
 | 4 vCPU / 16 GB RAM / 2-40 GB disk | \$15.36 |
 | 4 vCPU / 32 GB RAM / 2-80 GB disk | \$27.52 |
 
-Every template offers the same four shapes, and 2 vCPU / 4 GB is the smallest. A VM or Performance instance can also be 8 vCPU / 64 GB RAM, and a VM 2 vCPU / 8 GB or 8 vCPU / 32 GB. Disk is any whole number of GB within the shape's range and defaults to 4, 6, 12, or 24 GB by shape; every GB bills at \$0.08 per month. See [Instances](https://www.agent37.com/docs/agents-api/instances.md) for how to pick a shape with `resources` on create.
+Every template offers the same four shapes, and 2 vCPU / 4 GB is the smallest. A VM or Performance instance can also be 8 vCPU / 32 GB or 8 vCPU / 64 GB RAM, and a VM 2 vCPU / 8 GB. Disk is any whole number of GB within the shape's range and defaults to 4, 6, 12, or 24 GB by shape; every GB bills at \$0.08 per month. See [Instances](https://www.agent37.com/docs/agents-api/instances.md) for how to pick a shape with `resources` on create.
 
 ### Default and Performance instances
 
@@ -108,6 +110,17 @@ A **Performance** instance is a VM whose cores are held for it alone, so it gets
 VM and Performance instances boot a kernel, so a create takes longer than a default instance's.
 
 [Auto-sleep](https://www.agent37.com/docs/agents-api/instance-auto-sleep.md) does not change these rates. An auto-sleep instance bills the same rate as an always-on one for the time it is awake, and disk alone for the time it is asleep, so anything idle for most of the day costs a fraction of the always-on price. See [Per-minute metering](#per-minute-metering).
+
+## Volume pricing
+
+**The rates on this page are default rates. With a minimum monthly spend, we discount vCPU, RAM and disk.**
+
+| Resource | Default rate | Volume rate |
+| - | - | - |
+| Disk | \$0.08 per GB per month | **As low as \$0.02 per GB per month**, 75% off |
+| vCPU and RAM, on every [instance type](#default-and-performance-instances) | \$0.80 per vCPU, \$0.70 per GB per month | By agreement |
+
+Email [vishnu@agent37.com](mailto:vishnu@agent37.com) or [book a call](https://cal.com/team/agent37/cloud) with your expected monthly spend.
 
 ## Per-minute metering
 

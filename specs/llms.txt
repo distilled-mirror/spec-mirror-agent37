@@ -92,7 +92,7 @@
 - [Files](https://www.agent37.com/docs/agents-api/files.md): Browse, read, write, move, delete, and download whole folders on the instance's disk, straight from the instance URL.
 - [Health & version](https://www.agent37.com/docs/agents-api/health.md): Probe whether an instance's agent is ready, and read the gateway build.
 - [Sign up](https://www.agent37.com/docs/agents-api/signup.md): Create a workspace and an API key with one unauthenticated call, so an agent can onboard itself and start paying.
-- [Billing](https://www.agent37.com/docs/agents-api/billing.md): Prepaid and managed in the dashboard: one workspace wallet funds compute and managed usage.
+- [Billing](https://www.agent37.com/docs/agents-api/billing.md): Rates, the prepaid wallet, and volume discounts: with a minimum monthly spend, disk goes as low as $0.02 per GB per month and CPU and RAM rates are negotiable.
 - [Members](https://www.agent37.com/docs/agents-api/members.md): Invite, list, and remove the people who share a workspace, its wallet, and its instances.
 - [Send feedback](https://www.agent37.com/docs/agents-api/feedback.md): Tell the Agent37 team about a bug, a missing feature, or a gap in these docs, straight from your agent.
 - [Errors](https://www.agent37.com/docs/agents-api/errors.md): Stable, machine-readable error codes on both planes: branch on the code, show the message.
