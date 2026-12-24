@@ -22,7 +22,7 @@ Each paid managed call is metered at cost against your workspace wallet, and a p
 
 | Service | Rate |
 | - | - |
-| Managed LLM | OpenRouter inference cost, passed through with no Agent37 markup |
+| Managed LLM | OpenRouter or OpenAI inference cost, passed through with no Agent37 markup |
 | Web search (Brave) | \$0.005 per call (5,000 micros) |
 | Composio | \$0.000114 per call (114 micros) |
 | Perflo paid tools | Reported charge, passed through with no markup; discovery is free |

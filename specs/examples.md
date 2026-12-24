@@ -37,6 +37,7 @@ Start with the sandbox capability or application you need. Agent hosting and cha
 | Run a sandbox agent inside a **Temporal** workflow, where a retried step never runs a command twice | [Temporal](https://www.agent37.com/docs/agents-api/temporal.md) | None |
 | Run my **Omnara** agents on machines in my own Agent37 workspace, while Omnara runs the agent loop | [Omnara](https://www.agent37.com/docs/agents-api/omnara.md) | None |
 | Give a **LangChain Deep Agent** a remote shell and filesystem | [LangChain Deep Agents](https://www.agent37.com/docs/agents-api/langchain.md) | [langchain-agent37](https://github.com/agent37-platform/langchain-agent37) |
+| Run the sandbox of a **Vercel Eve** agent on Agent37, with its servers still running after a pause | [Vercel Eve](https://www.agent37.com/docs/agents-api/eve.md) | [eve](https://github.com/agent37-platform/examples/tree/main/eve) |
 | Send my first message through an agent template | [Send your first agent message](https://www.agent37.com/docs/agents-api/agent-quickstart.md) | None |
 | A chat UI on one always-on agent, replies streamed token by token | [Build a chat app](https://www.agent37.com/docs/agents-api/chat-app.md) | [hermes-chat](https://github.com/agent37-platform/examples/tree/main/hermes-chat) |
 | Let users ask the agent for a **website** and get a live public URL back | [Build a website builder](https://www.agent37.com/docs/agents-api/site-builder.md) | [site-builder](https://github.com/agent37-platform/examples/tree/main/site-builder) |

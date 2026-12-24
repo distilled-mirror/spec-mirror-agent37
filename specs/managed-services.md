@@ -95,9 +95,10 @@ My key is in AGENT37_API_KEY.
 
 ## LLM router
 
-Agent37's LLM router uses OpenRouter and passes through the reported inference cost with **no
-Agent37 markup**. Choose any supported paid model from its catalog; you do not need your own
-OpenRouter account or API key. The cost draws on the same workspace wallet as the other services.
+Agent37's LLM router passes through the inference cost with **no Agent37 markup**. OpenAI's models
+answer from OpenAI directly in the Responses format, and every other call goes through OpenRouter.
+Choose any supported paid model from the catalog; you do not need your own provider account or API
+key. The cost draws on the same workspace wallet as the other services.
 
 Set an OpenAI-compatible client's base URL to `$AGENT37_LLM_PROXY_URL` and its API key to
 `$AGENT37_MANAGED_TOKEN`. The router exposes `GET /llm/v1/models`,
@@ -132,12 +133,31 @@ curl -sS "$AGENT37_LLM_PROXY_URL/responses" \
 `"default"` is a fast, low-cost model we pick and keep current. To choose another model, replace
 `"default"` with an exact `data[].id` from the model list, using its OpenRouter `provider/model`
 name. Listing models is free. Set `"stream": true` for streaming in either format. Free models
-and models without tool support are rejected, because agents need tools. Each Responses call
-stands alone: send the whole conversation in `input`, since `previous_response_id` is not
-supported.
+and models without tool support are rejected, because agents need tools.
 
 This model list belongs to the router. The [Agent API model list](https://www.agent37.com/docs/agents-api/models.md) on your
 instance's URL describes the models configured in that instance's agent harness.
+
+### Continue a conversation
+
+OpenAI's own models keep the conversation, as they do on OpenAI's API. Send `previous_response_id`
+with only the new items, or refer to earlier output with `item_reference` items, which is what the
+Vercel AI SDK does by default:
+
+```bash theme={null}
+curl -sS "$AGENT37_LLM_PROXY_URL/responses" \
+  -H "Authorization: Bearer $AGENT37_MANAGED_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{ "model": "openai/gpt-6.2-sol", "previous_response_id": "resp_...", "input": "And in French?" }'
+```
+
+OpenAI stores each response for 30 days, and only your workspace can continue it. Send
+`"store": false` to turn that off. With any other model each call stands alone, so send the whole
+conversation in `input`.
+
+Function tools and MCP servers work here, and so does `web_search`, at OpenAI's \$0.01 a search. Tools
+that carry another OpenAI fee (`file_search`, `code_interpreter`, `image_generation` and the hosted
+`shell`) return `400`, and so does `background`: use `"stream": true` for a long answer.
 
 ### Call the router from outside an instance
 
@@ -344,7 +364,7 @@ template with the managed model already wired.
 ## Budgets
 
 Paid calls across all four services debit the workspace wallet within the instance
-[budget](https://www.agent37.com/docs/agents-api/budgets.md). LLM calls pass through OpenRouter inference cost with no markup;
+[budget](https://www.agent37.com/docs/agents-api/budgets.md). LLM calls pass through the inference cost with no markup;
 Brave calls cost \$0.005 each; billable Composio tool calls cost \$0.000114 each; Perflo passes
 through its reported charge with no markup. Check spend with `GET /v1/instances/{id}/usage`.
 Budget or wallet refusals are a `402`:
