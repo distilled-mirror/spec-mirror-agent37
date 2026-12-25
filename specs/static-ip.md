@@ -14,6 +14,14 @@ agent:
 
 > Give an instance a fixed outbound IP address, so a database, API or firewall that only accepts known addresses lets it in.
 
+```text title="Paste this into your coding agent" wrap theme={null}
+Read https://www.agent37.com/docs/agents-api/static-ip.md and follow it.
+I want my instance to reach the internet from a fixed IP address, so I can put it on an allow list.
+Ask me for the URL of my static IP proxy, and set it in the instance's env.
+Done when curl https://api.ipify.org on the instance prints the proxy's address.
+My key is in AGENT37_API_KEY.
+```
+
 An instance's outbound IP address can change. When a database, an API or a company firewall only accepts addresses on its allow list, send the instance's traffic through a proxy that has a static IP. The other side sees the proxy's address, and that is the address you put on the list.
 
 Any proxy provider with static IPs works. [QuotaGuard Static](https://www.quotaguard.com/) is one: you get a proxy URL with a username and password in it, and two static IP addresses to allow.

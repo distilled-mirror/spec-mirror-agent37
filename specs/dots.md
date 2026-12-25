@@ -14,19 +14,13 @@ agent:
 
 > Give each user a named agent with its own computer that owns ongoing responsibilities, keeps its own schedule, and messages them first.
 
-OpenAI launched [Dots](https://openai.com/index/introducing-dots/) on September 29, 2026: an always-on agent in ChatGPT with its own cloud computer, the first one included with a Pro or Business Premium plan. You hand it a responsibility instead of a prompt, and it keeps working between conversations, decides when to check back, and messages you when something needs you. This guide builds the same loop on Agent37: one instance per user, a persona that tells the agent it may schedule itself, platform [crons](https://www.agent37.com/docs/agents-api/crons.md) that wake it, and a callback into your app for the messages it sends first.
-
 ```text title="Paste this into your coding agent" wrap theme={null}
-Read https://www.agent37.com/docs/llms-full.txt.
+Read https://www.agent37.com/docs/agents-api/dots.md and follow it.
 I want a Dots-style personal agent: each user names an agent that owns ongoing responsibilities, keeps its own schedule, and messages them first.
 Create one instance per user with POST /v1/instances (template agent37-hermes, budget.monthly_cap_micros, auto_sleep, a callback token in env and its SHA-256 in metadata), write ~/.hermes/SOUL.md read-merge-write so the agent schedules its own check-ins with the agent37 cron CLI and messages the user through a small script that calls my server, connect apps with /v1/instances/{id}/integrations, and show Scheduled and Completed from /v1/instances/{id}/crons.
 Done when the agent schedules a reminder by itself, the reminder fires, and my app shows the message it sent first.
 My key is in AGENT37_API_KEY.
 ```
-
-> [card] [dots: this guide as a working app](https://github.com/agent37-platform/examples/tree/main/dots)
->
-> Everything on this page, runnable: name an agent and pick a mascot and color, connect apps, chat with a live status line, watch Scheduled and Completed fill up as it schedules itself, get its first messages as notifications, and, with the desktop template, watch its computer and take it over. Express plus vanilla JS, no build step. Clone it, add your key, `npm start`.
 
 ![The dots example app: a chat where the agent messages the user first, and its Scheduled tasks panel](https://mintcdn.com/agent37/vM1PvO9h5WwOxETz/images/dots-app.webp?fit=max\&auto=format\&n=vM1PvO9h5WwOxETz\&q=85\&s=253f6f8f03e90f4fe075d72d467a5c02)
 
@@ -37,6 +31,12 @@ The dots example: Pip texts first, and schedules its own tasks.
 </video>
 
 Walkthrough: set up Pip, hand it a responsibility, and watch it schedule itself, message you first, and use its computer.
+
+OpenAI launched [Dots](https://openai.com/index/introducing-dots/) on September 29, 2026: an always-on agent in ChatGPT with its own cloud computer, the first one included with a Pro or Business Premium plan. You hand it a responsibility instead of a prompt, and it keeps working between conversations, decides when to check back, and messages you when something needs you. This guide builds the same loop on Agent37: one instance per user, a persona that tells the agent it may schedule itself, platform [crons](https://www.agent37.com/docs/agents-api/crons.md) that wake it, and a callback into your app for the messages it sends first.
+
+> [card] [dots: this guide as a working app](https://github.com/agent37-platform/examples/tree/main/dots)
+>
+> Everything on this page, runnable: name an agent and pick a mascot and color, connect apps, chat with a live status line, watch Scheduled and Completed fill up as it schedules itself, get its first messages as notifications, and, with the desktop template, watch its computer and take it over. Express plus vanilla JS, no build step. Clone it, add your key, `npm start`.
 
 ## One computer per user, and it keeps its own schedule
 

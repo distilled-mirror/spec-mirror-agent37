@@ -14,6 +14,14 @@ agent:
 
 > List the models a harness can run, and set the model and provider per turn.
 
+```text title="Paste this into your coding agent" wrap theme={null}
+Read https://www.agent37.com/docs/agents-api/models.md and follow it.
+I want to choose which model answers each message.
+Ask me which instance. List its models and let me pick.
+Done when a message sent with that model gets a reply.
+My key is in AGENT37_API_KEY.
+```
+
 The model is the LLM a turn runs on; the agent harness is the software driving it. This page lives on the instance URL, not the Sandbox API: the base is `https://{instanceId}.agent37.app`, with the same `sk_live_` key sent as the `X-Agent37-Key` header. See [Instance and preview URLs](https://www.agent37.com/docs/agents-api/urls.md).
 
 ## List models

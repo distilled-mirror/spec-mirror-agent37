@@ -14,6 +14,18 @@ agent:
 
 > Move sandboxes from E2B to Agent37, cut usage spend by 90 to 96 percent, remove the 150 dollar Pro fee and 24-hour session cap, and keep memory-preserving sleep.
 
+```text title="Paste this into your coding agent" wrap theme={null}
+Read https://www.agent37.com/docs/agents-api/migrate-from-e2b.md and follow it. Every other page is listed in https://www.agent37.com/docs/llms.txt.
+Migrate my codebase from E2B to Agent37.
+1. Inventory every E2B import and call site (e2b, @e2b/code-interpreter, @e2b/desktop, e2b_code_interpreter): Sandbox.create, Sandbox.connect, commands.run, files.read/write, pause/betaPause, setTimeout, getHost/sandboxDomain, templates, Volumes, and runCode.
+2. Wrap both providers behind a single sandbox interface so new sessions run on Agent37 while existing E2B sandboxes stay intact until cutover.
+3. Add a thin Agent37 client (fetch in TypeScript or requests in Python) calling https://api.agent37.com/v1 with Authorization: Bearer $AGENT37_API_KEY and https://sandbox.agent37.app/v1/instances/{id}/exec with X-Agent37-Key: $AGENT37_API_KEY.
+4. Port e2b.Dockerfile templates to Agent37 templates with npx agent37 templates build . --name <template>.
+5. Replace timeout rollover loops and manual pause/resume orchestration with auto_sleep: true and idle_timeout_seconds.
+6. Run local tests first and do not kill E2B sandboxes or revoke E2B_API_KEY until I approve cutover.
+My key is in AGENT37_API_KEY.
+```
+
 Move your sandboxes from E2B to Agent37 by replacing E2B SDK calls with Agent37's REST API (or the drop-in TypeScript/Python client below) and rebuilding E2B templates as Agent37 workspace templates. Agent37 instances have no 1-hour or 24-hour session deadline, require no monthly Pro subscription, and include persistent disks, idle auto-sleep with sub-second memory wakes, native SSH, and derivable preview URLs for every port.
 
 ## What you save
@@ -27,18 +39,6 @@ At published list rates for a 2 vCPU / 4 GB sandbox (E2B: \$0.000014/vCPU-s + \$
 | Active 1 hr/day (30 hrs/mo), asleep the rest | \$4.97/mo (\$647 for 100) | \$0.50/mo | **\$597/mo (92%)** | \$0.77/mo (88% less) |
 
 Agent37 has no recurring plan fee and bills sleeping instances for disk alone (\$0.08/GB-mo). See [Agent37 vs E2B](https://www.agent37.com/compare/e2b) for full pricing assumptions and lifecycle benchmarks.
-
-```text title="Paste this into your coding agent" wrap theme={null}
-Read https://www.agent37.com/docs/llms.txt and https://www.agent37.com/docs/agents-api/migrate-from-e2b.
-Migrate my codebase from E2B to Agent37.
-1. Inventory every E2B import and call site (e2b, @e2b/code-interpreter, @e2b/desktop, e2b_code_interpreter): Sandbox.create, Sandbox.connect, commands.run, files.read/write, pause/betaPause, setTimeout, getHost/sandboxDomain, templates, Volumes, and runCode.
-2. Wrap both providers behind a single sandbox interface so new sessions run on Agent37 while existing E2B sandboxes stay intact until cutover.
-3. Add a thin Agent37 client (fetch in TypeScript or requests in Python) calling https://api.agent37.com/v1 with Authorization: Bearer $AGENT37_API_KEY and https://sandbox.agent37.app/v1/instances/{id}/exec with X-Agent37-Key: $AGENT37_API_KEY.
-4. Port e2b.Dockerfile templates to Agent37 templates with npx agent37 templates build . --name <template>.
-5. Replace timeout rollover loops and manual pause/resume orchestration with auto_sleep: true and idle_timeout_seconds.
-6. Run local tests first and do not kill E2B sandboxes or revoke E2B_API_KEY until I approve cutover.
-My key is in AGENT37_API_KEY.
-```
 
 ## How E2B maps to Agent37
 
@@ -77,7 +77,7 @@ Two Dockerfile tips:
 
 ## 2. Drop in a small Agent37 client
 
-You do not need an npm or PyPI SDK to migrate cleanly. Add a compact client module using built-in `fetch` or `requests` (or start from the [one-file Python client](https://www.agent37.com/docs/python-sdk)) and point your existing E2B call sites at it:
+You do not need an npm or PyPI SDK to migrate cleanly. Add a compact client module using built-in `fetch` or `requests` (or start from the [one-file Python client](https://www.agent37.com/docs/python-sdk.md)) and point your existing E2B call sites at it:
 
 ```typescript agent37.ts theme={null}
 const API = "https://api.agent37.com/v1";

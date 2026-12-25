@@ -14,15 +14,15 @@ agent:
 
 > Run OpenAI's Codex on its own always-on instance, signed in to your own OpenAI account.
 
-The `agent37-codex` [template](https://www.agent37.com/docs/agents-api/templates.md) runs Codex, OpenAI's coding agent, on an Agent37 instance: an always-on computer with the same chat API, sessions, files, and URLs as every other template. The image is lean, with no browser and no desktop. Codex runs on **your own OpenAI account**: Agent37 never supplies or bills OpenAI model usage, and there is no managed-model option on this template, so connect your account before the first chat turn.
-
 ```text title="Paste this into your coding agent" wrap theme={null}
-Read https://www.agent37.com/docs/llms-full.txt.
+Read https://www.agent37.com/docs/agents-api/codex.md and follow it.
 I want Codex on its own always-on instance, signed in to my own OpenAI account.
 Create it with POST /v1/instances using the agent37-codex template. If OPENAI_API_KEY is set in my environment, pass it in env on that call; otherwise mint a signed URL for port 7681 and give it to me so I can run codex login --device-auth in the terminal.
 Done when a message to https://{instanceId}.agent37.app/v1/responses returns a reply from Codex.
 My key is in AGENT37_API_KEY.
 ```
+
+The `agent37-codex` [template](https://www.agent37.com/docs/agents-api/templates.md) runs Codex, OpenAI's coding agent, on an Agent37 instance: an always-on computer with the same chat API, sessions, files, and URLs as every other template. The image is lean, with no browser and no desktop. Codex runs on **your own OpenAI account**: Agent37 never supplies or bills OpenAI model usage, and there is no managed-model option on this template, so connect your account before the first chat turn.
 
 ## Create the instance
 

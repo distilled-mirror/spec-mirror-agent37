@@ -14,6 +14,15 @@ agent:
 
 > Run Docker, Kubernetes, databases, and Android emulators on a full virtual machine.
 
+```text title="Paste this into your coding agent" wrap theme={null}
+Read https://www.agent37.com/docs/agents-api/vm-instances.md and follow it.
+I want a full Linux VM with Docker.
+Create it from the agent37-ubuntu template with "type": "vm".
+Docker is up a few seconds after the instance is, so retry if the first call fails.
+Done when docker run --rm hello-world works on it over exec.
+My key is in AGENT37_API_KEY.
+```
+
 A `vm` instance is a full Linux virtual machine with its own kernel and KVM hardware
 virtualization. It uses the same API keys, endpoints, URLs, and prepaid wallet as a default
 instance. VM compute has its own rate, listed below.

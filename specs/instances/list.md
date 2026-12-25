@@ -14,6 +14,12 @@ agent:
 
 > List your workspace's instances, newest first.
 
+```text title="Paste this into your coding agent" wrap theme={null}
+Read https://www.agent37.com/docs/agents-api/instances/list.md and follow it.
+Show me every instance in my workspace: id, name, status, and size.
+My key is in AGENT37_API_KEY.
+```
+
 ```bash curl wrap theme={null}
 curl -X GET \
   https://api.agent37.com/v1/instances \

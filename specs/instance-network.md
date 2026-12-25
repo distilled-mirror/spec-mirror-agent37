@@ -14,6 +14,14 @@ agent:
 
 > Cut an instance off from the internet, or let it reach only the domains and addresses you list.
 
+```text title="Paste this into your coding agent" wrap theme={null}
+Read https://www.agent37.com/docs/agents-api/instance-network.md and follow it.
+I want my instance to reach only the domains I list, and nothing else on the internet.
+Ask me which instance. Ask me for the domains, then set the list.
+Done when a listed domain answers from inside the instance and any other one does not.
+My key is in AGENT37_API_KEY.
+```
+
 Every instance can reach the public internet by default. The `network` field limits where it can connect: set it when you [create](https://www.agent37.com/docs/agents-api/instances/create.md) the instance, or change it any time with [`PATCH /v1/instances/{id}`](https://www.agent37.com/docs/agents-api/instances/edit). A change applies to the running instance within seconds, with no restart, and connections it no longer allows are cut.
 
 | Value | What the instance can reach |

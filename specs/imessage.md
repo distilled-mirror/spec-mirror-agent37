@@ -14,15 +14,15 @@ agent:
 
 > Give each user's agent its own iMessage line, email address, and phone calls through Inkbox, with signed webhooks that wake a sleeping instance.
 
-Your users text their agent in Messages, the way they text a friend: blue bubbles, typing indicators, a contact card with its name and photo. This page wires that up end to end with [Inkbox](https://inkbox.ai), which gives each agent an identity with an iMessage line, an email inbox, and calls, and ships a Hermes plugin that turns all three into conversations. [Photon](https://photon.codes) is the alternative, covered [below](#photon-instead).
-
 ```text title="Paste this into your coding agent" wrap theme={null}
-Read https://www.agent37.com/docs/llms-full.txt and https://inkbox.ai/docs/llms.txt.
+Read https://www.agent37.com/docs/agents-api/imessage.md and https://inkbox.ai/docs/llms.txt, and follow the first one.
 I want each of my users to text their own agent on iMessage.
 Per user: create an agent37-hermes instance with POST /v1/instances (public_ports [{port: 8765}], auto_sleep true, budget.credit_micros), create an Inkbox identity with imessage_enabled true, whitelist the user's number and email address, mint an Inkbox key scoped to that identity, then over POST /v1/instances/{id}/exec install the Inkbox SDK into the Hermes venv, run hermes plugins install inkbox-ai/hermes-agent-plugin --enable, write INKBOX_PUBLIC_URL (the 8765 public-port URL) to ~/.hermes/.env, run hermes inkbox bootstrap with the scoped key on stdin, and restart the instance. Show the user the QR code and sms: link from Inkbox's GET /imessage/triage-number.
 Done when a text from my phone gets a reply from the agent.
 My keys are in AGENT37_API_KEY and INKBOX_ADMIN_KEY.
 ```
+
+Your users text their agent in Messages, the way they text a friend: blue bubbles, typing indicators, a contact card with its name and photo. This page wires that up end to end with [Inkbox](https://inkbox.ai), which gives each agent an identity with an iMessage line, an email inbox, and calls, and ships a Hermes plugin that turns all three into conversations. [Photon](https://photon.codes) is the alternative, covered [below](#photon-instead).
 
 > [card] [instinct: a full texting assistant built on this page](https://github.com/agent37-platform/examples/tree/main/instinct)
 >

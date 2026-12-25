@@ -14,6 +14,14 @@ agent:
 
 > Schedule a message to your agent. Each firing wakes the instance, runs the turn on its own session, and lets the instance go back to sleep.
 
+```text title="Paste this into your coding agent" wrap theme={null}
+Read https://www.agent37.com/docs/agents-api/crons.md and follow it.
+I want my agent to do a task on a schedule.
+Ask me which instance. Ask me for the task, the time, and my time zone. Create the cron, then run it once now.
+Done when that run is in the run history and you show me what the agent answered.
+My key is in AGENT37_API_KEY.
+```
+
 A **cron** is one sentence and a schedule: say this to my agent, every weekday at 9. Each firing sends the prompt to [`POST /v1/responses`](https://www.agent37.com/docs/agents-api/chat) on that instance's own gateway, on a fresh [session](https://www.agent37.com/docs/agents-api/sessions.md), and the request wakes the instance on its way in.
 
 That last part is the reason to use this instead of the scheduler inside the agent. A crontab inside the container only runs while the container is running, so on an instance with [auto-sleep](https://www.agent37.com/docs/agents-api/instance-auto-sleep.md) it stops firing the moment the instance sleeps, and it keeps the instance awake for nothing when it doesn't. A platform cron is outside the instance: it fires whether the instance is awake or asleep, and between firings the instance is free to sleep and cost you nothing but disk.

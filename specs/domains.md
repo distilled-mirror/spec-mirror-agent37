@@ -14,6 +14,14 @@ agent:
 
 > Serve every URL your workspace has under your own domain, by delegating a dedicated domain's nameservers.
 
+```text title="Paste this into your coding agent" wrap theme={null}
+Read https://www.agent37.com/docs/agents-api/domains.md and follow it.
+I want my instances to answer on my own domain.
+Ask me for a domain I will use only for this, register it, and tell me which nameservers to set at my registrar. Verify it once I have set them.
+Done when one of my instances answers on that domain.
+My key is in AGENT37_API_KEY.
+```
+
 A **custom domain** is a workspace-level mirror of everything you serve on `agent37.app`. Register `acme-agents.com` once, and every URL your workspace has also answers under it: instance `ab12cd34ef` becomes reachable at `https://ab12cd34ef.acme-agents.com` with the same `X-Agent37-Key` and signed-URL authentication as its [instance URL](https://www.agent37.com/docs/agents-api/urls.md), preview URLs work at `https://ab12cd34ef-8080.acme-agents.com`, and every [public port](https://www.agent37.com/docs/agents-api/public-ports.md) hostname serves credential-free at `https://{hostname}.acme-agents.com`. Your `agent37.app` URLs keep working unchanged; the custom domain is an addition, not a replacement.
 
 Use a **dedicated domain** registered for this purpose, like `acme-agents.com` or `acme.sh`, not your main website's domain: you delegate the whole domain's DNS to us, and we host it from then on. One wildcard TLS certificate then covers your entire fleet, whether that's one instance or ten thousand, with nothing to provision per instance. Subdomains of an existing domain (`previews.acme.com`) cannot be registered.
@@ -98,9 +106,9 @@ The nameservers to set at your domain's registrar: replace the domain's existing
 
 Unix seconds when the domain was registered.
 
-Custom domains are a paid feature: they unlock once your workspace's top-ups total \$50, the same tier that raises the memory limit to 200 GB. Below it, registration returns `403 tier_limit`; email [vishnu@agent37.com](mailto:vishnu@agent37.com) to unlock them another way.
+Custom domains are a paid feature: they unlock once your workspace's top-ups total \$50, the same tier that raises the memory limit to 200 GB. Below it, registration returns `403 tier_limit`; email [support@agent37.com](mailto:support@agent37.com) to unlock them another way.
 
-Register the domain itself, `acme-agents.com`, not `*.acme-agents.com`: the wildcard is implied. The name must be a registrable domain you own; a subdomain of another domain returns `400 invalid_request`. A domain is claimable by exactly one workspace across the platform, first come, so a name another workspace holds returns `409 domain_exists`. A registration can only ever verify with control of the domain at its registrar, so squatting buys nothing; if a domain you own is already taken, email [vishnu@agent37.com](mailto:vishnu@agent37.com).
+Register the domain itself, `acme-agents.com`, not `*.acme-agents.com`: the wildcard is implied. The name must be a registrable domain you own; a subdomain of another domain returns `400 invalid_request`. A domain is claimable by exactly one workspace across the platform, first come, so a name another workspace holds returns `409 domain_exists`. A registration can only ever verify with control of the domain at its registrar, so squatting buys nothing; if a domain you own is already taken, email [support@agent37.com](mailto:support@agent37.com).
 
 ## Set the nameservers
 

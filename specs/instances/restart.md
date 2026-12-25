@@ -14,6 +14,14 @@ agent:
 
 > Restart a running instance, or boot a sleeping one fresh, on its current image and files.
 
+```text title="Paste this into your coding agent" wrap theme={null}
+Read https://www.agent37.com/docs/agents-api/instances/restart.md and follow it.
+I want to restart an instance.
+Ask me which instance.
+Done when its status is running again.
+My key is in AGENT37_API_KEY.
+```
+
 ```bash curl wrap theme={null}
 curl -X POST \
   https://api.agent37.com/v1/instances/ab12cd34ef/restart \
@@ -77,7 +85,7 @@ It answers to the same checks as a [start](https://www.agent37.com/docs/agents-a
 | Response | When |
 | - | - |
 | `409 try_again` | The sleep checkpoint is still being written, for tens of seconds on a large instance. Retry with backoff. |
-| `402 insufficient_balance` | The instance is `past_due`. Top up the workspace wallet first. |
+| `402 insufficient_balance` | The workspace balance is negative. Top up the wallet first. |
 | `409 instance_limit_reached` | Booting it would take the workspace past its [memory limit](https://www.agent37.com/docs/agents-api/billing.md#memory-limit). Stop or sleep another instance first. |
 | `409 capacity_unavailable` | Its host has no room for it and no other host does either. Nothing changes; retry shortly. |
 

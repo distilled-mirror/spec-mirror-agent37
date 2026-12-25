@@ -14,6 +14,14 @@ agent:
 
 > Replace an instance's data with a backup. Files written after that backup are lost.
 
+```text title="Paste this into your coding agent" wrap theme={null}
+Read https://www.agent37.com/docs/agents-api/instances/restore.md and follow it.
+I want to put my instance back to an earlier backup.
+Ask me which instance. Show me its backups and let me pick one. Files written after that backup are lost, so wait for my yes.
+Done when its status is running and you have checked the files are back.
+My key is in AGENT37_API_KEY.
+```
+
 ```bash curl wrap theme={null}
 curl -X POST \
   https://api.agent37.com/v1/instances/ab12cd34ef/restore \

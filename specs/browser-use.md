@@ -14,6 +14,15 @@ agent:
 
 > Run your Hermes agents' browser on Browser Use Cloud, with stealth, residential proxies, and CAPTCHA solving: one environment variable for your own agent, or a small broker that gives every user's agent a browser without exposing your Browser Use key.
 
+```text title="Paste this into your coding agent" wrap theme={null}
+Read https://www.agent37.com/docs/agents-api/browser-use.md and follow it.
+I want my Hermes agents to browse on Browser Use Cloud. Ask me who chats with them.
+If it is only me or my team, create one agent with my Browser Use key in its env.
+If it is my users, keep that key off their instances: run https://github.com/agent37-platform/examples/tree/main/hermes-browser-use behind a cloudflared tunnel as its README says, then create an agent for a test user with npm run create-agent.
+Done when the agent, asked to open https://ipinfo.io/json with its browser tool, reports a consumer internet provider as the org.
+My keys are in AGENT37_API_KEY and BROWSER_USE_API_KEY.
+```
+
 `agent37-hermes` browses the web out of the box with a Chromium inside the instance. To run that browser on [Browser Use Cloud](https://browser-use.com) instead, with its [stealth](https://docs.browser-use.com/cloud/browser/stealth) and [residential proxies](https://docs.browser-use.com/cloud/browser/proxies), pick the setup that matches who chats with the agent:
 
 | | Your own agent | An agent per user |
@@ -25,14 +34,6 @@ agent:
 Anything in an instance's environment, the agent can read and repeat back. When your users chat with their agents, a key in the environment is a key your users can take, so keep it on your server.
 
 ## An agent per user
-
-```text title="Paste this into your coding agent" wrap theme={null}
-Read https://www.agent37.com/docs/llms-full.txt.
-I want each of my users' Hermes agents to browse on Browser Use Cloud without my Browser Use key in their instance.
-Run https://github.com/agent37-platform/examples/tree/main/hermes-browser-use behind a cloudflared tunnel as its README says, then create an agent for a test user with npm run create-agent.
-Done when that agent, asked to open https://ipinfo.io/json with its browser tool, reports a consumer internet provider as the org.
-My keys are in AGENT37_API_KEY and BROWSER_USE_API_KEY.
-```
 
 > [card] [agent37-platform/examples: hermes-browser-use](https://github.com/agent37-platform/examples/tree/main/hermes-browser-use)
 >

@@ -14,6 +14,14 @@ agent:
 
 > Delete an instance on its own once it has stayed asleep or stopped for a set time.
 
+```text title="Paste this into your coding agent" wrap theme={null}
+Read https://www.agent37.com/docs/agents-api/instance-auto-delete.md and follow it.
+I want sandboxes nobody comes back to deleted on their own.
+Ask me which instances and how long to keep them asleep, then turn on auto-sleep and set auto_delete_seconds.
+Done when reading each instance back shows both settings.
+My key is in AGENT37_API_KEY.
+```
+
 A sleeping or stopped instance still pays for its disk. Set `auto_delete_seconds` and the platform deletes the instance once it has stayed asleep or stopped for that long, so a sandbox nobody came back to stops costing anything.
 
 ```bash theme={null}

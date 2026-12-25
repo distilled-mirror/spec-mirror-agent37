@@ -14,6 +14,14 @@ agent:
 
 > Set container environment variables when you create an instance, and edit them later.
 
+```text title="Paste this into your coding agent" wrap theme={null}
+Read https://www.agent37.com/docs/agents-api/instance-environment.md and follow it.
+I want to set environment variables on my instance.
+Ask me which instance. Ask me for the names and values, set them, and ask before you restart it so they take effect.
+Done when a command on the instance can read them.
+My key is in AGENT37_API_KEY.
+```
+
 `env` puts your own variables in the container. They are stored with the instance and reapplied every time the container is rebuilt, so a restart, an update, or a wake from sleep keeps them.
 
 ```bash theme={null}

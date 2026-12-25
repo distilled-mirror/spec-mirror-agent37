@@ -14,15 +14,15 @@ agent:
 
 > Run n8n, the open-source workflow automation tool, on its own always-on instance, with a public URL for the editor and webhooks and the managed model ready for its AI nodes.
 
-The `agent37-n8n` [template](https://www.agent37.com/docs/agents-api/templates.md) runs n8n, the open-source workflow automation tool, on an Agent37 instance: an always-on computer serving n8n's visual editor, webhooks, hundreds of app integrations, and AI nodes, from the official n8n image. It is a web app, not an agent harness: there is no chat API on this instance, and `https://{instanceId}.agent37.app/v1/responses` does not exist on it. Every create mints a public URL for the editor, `https://n8n-{instanceId}.agent37.app`, and n8n's own owner account, fixed at create, guards it.
-
 ```text title="Paste this into your coding agent" wrap theme={null}
-Read https://www.agent37.com/docs/llms-full.txt.
+Read https://www.agent37.com/docs/agents-api/n8n.md and follow it.
 I want n8n, the workflow automation tool, on its own always-on instance.
 Create it with POST /v1/instances using the agent37-n8n template, passing the n8n owner password I choose as N8N_OWNER_PASSWORD in the instance's env (ask me for it).
 Done when I can sign in at the public URL in the response's public_ports (https://n8n-{instanceId}.agent37.app) with my account email and that password.
 My key is in AGENT37_API_KEY.
 ```
+
+The `agent37-n8n` [template](https://www.agent37.com/docs/agents-api/templates.md) runs n8n, the open-source workflow automation tool, on an Agent37 instance: an always-on computer serving n8n's visual editor, webhooks, hundreds of app integrations, and AI nodes, from the official n8n image. It is a web app, not an agent harness: there is no chat API on this instance, and `https://{instanceId}.agent37.app/v1/responses` does not exist on it. Every create mints a public URL for the editor, `https://n8n-{instanceId}.agent37.app`, and n8n's own owner account, fixed at create, guards it.
 
 ## Create the instance
 

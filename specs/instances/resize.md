@@ -14,6 +14,14 @@ agent:
 
 > Change an instance's CPU, memory, or disk while keeping its id and URLs.
 
+```text title="Paste this into your coding agent" wrap theme={null}
+Read https://www.agent37.com/docs/agents-api/instances/resize.md and follow it.
+I want to change the CPU, memory, or disk of an instance.
+Ask me which instance. Ask me for the new size.
+Done when reading it back shows the new size.
+My key is in AGENT37_API_KEY.
+```
+
 ```bash curl wrap theme={null}
 curl -X POST \
   https://api.agent37.com/v1/instances/ab12cd34ef/resize \

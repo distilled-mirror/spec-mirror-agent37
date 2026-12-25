@@ -14,6 +14,14 @@ agent:
 
 > Run the sandbox of a Vercel Eve agent on Agent37 with one adapter file. It sleeps while the agent is idle and wakes with its servers still running.
 
+```text title="Paste this into your coding agent" wrap theme={null}
+Read https://www.agent37.com/docs/agents-api/eve.md and follow it.
+I want my Vercel Eve agent to work in an Agent37 sandbox.
+Copy the adapter file into my Eve project and use it as the sandbox. If I have no Eve project yet, create one.
+Done when the agent, asked to run uname -a, shows the output and an instance named eve-... is in my workspace.
+My key is in AGENT37_API_KEY.
+```
+
 Give an [Eve](https://eve.dev) agent an Agent37 sandbox to work in. Eve runs the agent and calls the model, on Vercel or on your own server. Every session gets its own Agent37 instance, where the agent's `bash`, `read_file`, `write_file`, and `edit_file` tools run.
 
 Five minutes after a session goes idle, its instance sleeps and bills disk alone. The next message [wakes it](https://www.agent37.com/docs/agents-api/instance-auto-sleep.md) with its files in place and its processes still running, so a dev server the agent started before the break still answers.

@@ -14,6 +14,13 @@ agent:
 
 > Create a workspace and an API key with one unauthenticated call, so an agent can onboard itself and start paying.
 
+```text title="Paste this into your coding agent" wrap theme={null}
+Read https://www.agent37.com/docs/agents-api/signup.md and follow it.
+I want an Agent37 account. Ask me for my email, then sign me up.
+Save the API key as AGENT37_API_KEY where my project keeps its secrets, and do not print it. Give me the payment link and the dashboard link.
+Done when the key creates an instance after I have paid.
+```
+
 `POST /v1/signup` creates a workspace, a login, an empty [wallet](https://www.agent37.com/docs/agents-api/billing.md), and your first API key in one call. It is the only endpoint on the Sandbox API that takes no `Authorization` header, because it is where the key comes from.
 
 Use it when the caller is a program. If you are a person, [sign up in the dashboard](https://www.agent37.com/dashboard/cloud/api-keys) instead: you get the same workspace and the same key, on a screen.

@@ -14,6 +14,14 @@ agent:
 
 > Browse, read, write, move, delete, and download whole folders on the instance's disk, straight from the instance URL.
 
+```text title="Paste this into your coding agent" wrap theme={null}
+Read https://www.agent37.com/docs/agents-api/files.md and follow it.
+I want my app to put files on my instance and get back the files the agent makes.
+Ask me which instance.
+Done when I upload a file, the agent uses it in a reply, and I can download what it made.
+My key is in AGENT37_API_KEY.
+```
+
 Files live on the instance's disk. A file's absolute `path` is its identity: there are no file ids, so the path you list is the path you read, write, move, or delete. You write a file with one call, attach the returned `path` to [a message](https://www.agent37.com/docs/agents-api/chat.md), and download anything the agent produces by path.
 
 These endpoints are served by the agent on an agent template such as `agent37-hermes`. A template with no agent, `agent37-base` included, does not have them: move files there with [`scp` over SSH](https://www.agent37.com/docs/agents-api/ssh).

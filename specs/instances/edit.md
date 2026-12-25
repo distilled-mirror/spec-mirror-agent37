@@ -14,6 +14,14 @@ agent:
 
 > Change an instance's labels, metadata, environment variables, or auto-sleep settings.
 
+```text title="Paste this into your coding agent" wrap theme={null}
+Read https://www.agent37.com/docs/agents-api/instances/edit.md and follow it.
+I want to change the name, metadata, environment, auto-sleep, or network settings of an instance.
+Ask me which instance. Ask me what to change.
+Done when reading it back shows the change. Tell me if it needs a restart to take effect.
+My key is in AGENT37_API_KEY.
+```
+
 ```bash curl wrap theme={null}
 curl -X PATCH \
   https://api.agent37.com/v1/instances/ab12cd34ef \

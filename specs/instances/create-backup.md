@@ -14,6 +14,14 @@ agent:
 
 > Back up an instance without pausing it.
 
+```text title="Paste this into your coding agent" wrap theme={null}
+Read https://www.agent37.com/docs/agents-api/instances/create-backup.md and follow it.
+I want to back up my instance now.
+Ask me which instance.
+Done when the new backup is in its list of backups.
+My key is in AGENT37_API_KEY.
+```
+
 ```bash curl wrap theme={null}
 curl -X POST \
   https://api.agent37.com/v1/instances/ab12cd34ef/backups \

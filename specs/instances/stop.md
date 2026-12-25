@@ -14,6 +14,14 @@ agent:
 
 > Pause an instance while keeping its files. A stopped instance bills disk only.
 
+```text title="Paste this into your coding agent" wrap theme={null}
+Read https://www.agent37.com/docs/agents-api/instances/stop.md and follow it.
+I want to stop an instance, keep its files, and pay for its disk only.
+Ask me which instance.
+Done when its status is stopped.
+My key is in AGENT37_API_KEY.
+```
+
 ```bash curl wrap theme={null}
 curl -X POST \
   https://api.agent37.com/v1/instances/ab12cd34ef/stop \

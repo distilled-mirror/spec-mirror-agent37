@@ -14,6 +14,14 @@ agent:
 
 > Permanently delete an instance and end its billing. Download anything you want to keep first.
 
+```text title="Paste this into your coding agent" wrap theme={null}
+Read https://www.agent37.com/docs/agents-api/instances/delete.md and follow it.
+I want to delete an instance for good and stop paying for it.
+Ask me which instance. Offer to download its files first, and wait for my yes before you delete it.
+Done when the response says "deleted": true.
+My key is in AGENT37_API_KEY.
+```
+
 ```bash curl wrap theme={null}
 curl -X DELETE \
   https://api.agent37.com/v1/instances/ab12cd34ef \

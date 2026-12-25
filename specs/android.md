@@ -14,12 +14,8 @@ agent:
 
 > Run an Android 14 emulator with hardware acceleration, ADB, screenshots, persistent phone storage, and a live screen in the browser.
 
-The `agent37-android` [template](https://www.agent37.com/docs/agents-api/templates.md) gives your code an Android 14 emulator with the SDK, ADB, and a live screen in the browser. The image starts the emulator automatically; wait for Android to finish booting before sending it work. This template has no chat API.
-
-It only runs as a [VM instance](https://www.agent37.com/docs/agents-api/vm-instances.md). The emulator needs hardware virtualization (`/dev/kvm`), which a VM has and a sandbox does not, so a create without `"type": "vm"` or `"type": "performance"` is a `400`.
-
 ```text title="Paste this into your coding agent" wrap theme={null}
-Read https://www.agent37.com/docs/llms-full.txt.
+Read https://www.agent37.com/docs/agents-api/android.md and follow it.
 I want an Android phone I can drive with adb.
 Create it with POST /v1/instances using the agent37-android template, with "type": "vm" and 4 vCPU / 8 GB / 20 GB disk.
 Then run `android-wait` through POST /v1/instances/{id}/exec until it reports the boot completed, and show me `adb shell getprop ro.build.version.release`.
@@ -27,6 +23,10 @@ Run `android-shot` through exec and decode its stdout as a base64 WebP screensho
 Finish by minting a signed URL for port 6901 so I can watch the screen.
 My key is in AGENT37_API_KEY.
 ```
+
+The `agent37-android` [template](https://www.agent37.com/docs/agents-api/templates.md) gives your code an Android 14 emulator with the SDK, ADB, and a live screen in the browser. The image starts the emulator automatically; wait for Android to finish booting before sending it work. This template has no chat API.
+
+It only runs as a [VM instance](https://www.agent37.com/docs/agents-api/vm-instances.md). The emulator needs hardware virtualization (`/dev/kvm`), which a VM has and a sandbox does not, so a create without `"type": "vm"` or `"type": "performance"` is a `400`.
 
 ## Create one
 

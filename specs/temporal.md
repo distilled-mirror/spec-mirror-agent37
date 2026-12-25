@@ -14,6 +14,14 @@ agent:
 
 > Run sandbox agents in Agent37 sandboxes from Temporal workflows, where a retried activity never runs a command twice.
 
+```text title="Paste this into your coding agent" wrap theme={null}
+Read https://www.agent37.com/docs/agents-api/temporal.md and follow it.
+I want the agents in my Temporal workflows to run their commands in Agent37 sandboxes.
+Save agent37_sandbox.py from the page it links to, then add the workflow and the worker.
+Done when a run finishes and the Temporal Web UI shows its agent37-sandbox activities.
+My keys are in AGENT37_API_KEY and OPENAI_API_KEY.
+```
+
 Give an agent in a [Temporal](https://temporal.io) workflow an Agent37 sandbox to work in. Temporal's [OpenAI Agents integration](https://docs.temporal.io/develop/python/integrations/openai-agents) runs every sandbox operation (creating it, each command, each file read and write, deleting it) as its own activity, so a worker that crashes part-way through a run picks it up where it stopped, against the same sandbox.
 
 The sandbox client is the one file from the [OpenAI Agents SDK guide](https://www.agent37.com/docs/agents-api/openai-agents-sdk.md#install), with no package to install.

@@ -12,27 +12,31 @@ agent:
 
 # Core concepts
 
-> Persistent sandboxes for code, services, and agents: instances, templates, networking, and APIs.
+> How Agent37 Cloud sandboxes work: API authentication, instances, templates, derivable port URLs, and billing.
 
-Agent37 Cloud provides persistent sandboxes for code, services, and agents. Each sandbox is an **instance**. A **template** chooses the software installed inside it. The **Sandbox API** manages your instances, and authenticated HTTPS URLs let you reach the services they run. Choose an agent template when you also need the **Agent API** for conversations and tools.
+```text title="Paste this into your coding agent" wrap theme={null}
+Read https://www.agent37.com/docs/agents-api/concepts.md and follow it.
+I want to know how Agent37 works before I build on it.
+Ask me what I am building, then tell me in plain words which template, instance type, and API I need.
+Done when I know what to create first.
+My key is in AGENT37_API_KEY.
+```
 
-An instance can also be a [full Linux VM](https://www.agent37.com/docs/agents-api/vm-instances.md): set `"type": "vm"` for its own kernel, Docker-in-Docker, Compose, or nested KVM. Use `agent37-ubuntu` for Docker and a Linux desktop, or [`agent37-android`](https://www.agent37.com/docs/agents-api/android) for Android 14 with ADB and a browser screen. Both use the same Sandbox API.
+Agent37 Cloud provides persistent Linux sandboxes for running code, services, and AI agents. Each sandbox is an **instance**, and a **template** selects the Docker image inside it.
 
-## Two planes, one key
+Choose a default sandbox (`type: "default"`, omitted by default) for everyday code and services, a [full Linux VM](https://www.agent37.com/docs/agents-api/vm-instances.md) (`type: "vm"`) when you need a dedicated kernel, Docker-in-Docker, Compose, or nested KVM, or `type: "performance"` for sustained heavy CPU workloads. See [Instance sizing](https://www.agent37.com/docs/agents-api/instance-sizing.md) to compare runtimes and shapes.
 
-| Plane | Base URL | What it serves |
-| - | - | - |
-| **Sandbox API** | `https://api.agent37.com/v1` | Creates and manages sandboxes: [instances](https://www.agent37.com/docs/agents-api/instances.md), [templates](https://www.agent37.com/docs/agents-api/templates.md), [budgets](https://www.agent37.com/docs/agents-api/budgets.md). |
-| **Sandbox API, on the instance's own machine** | `https://sandbox.agent37.app` | [exec](https://www.agent37.com/docs/agents-api/exec.md) and [logs](https://www.agent37.com/docs/agents-api/logs.md), answered by the machine the instance runs on. |
-| **Agent API** | `https://{instanceId}.agent37.app` | An API included in agent templates: `POST /v1/responses` for [chat](https://www.agent37.com/docs/agents-api/chat.md), plus `/v1/sessions`, `/v1/files`, `/v1/models`, `/v1/health`, and `/v1/version`. |
+## API and authentication
 
-Both planes take the same `sk_live_` key, in two different headers. `api.agent37.com` takes `Authorization: Bearer sk_live_...`. Everything on `agent37.app` (instance URLs and `sandbox.agent37.app`) takes the raw key as `X-Agent37-Key: sk_live_...`, which leaves `Authorization` free for your own app running inside the instance. Mint keys in the [dashboard](https://www.agent37.com/dashboard/cloud/api-keys), or get your first one with [`POST /v1/signup`](https://www.agent37.com/docs/agents-api/signup) if the caller is a program; each key is scoped to one workspace. On the Sandbox API the key selects your workspace. On an instance URL, the platform edge authenticates the key, verifies the instance belongs to your workspace, and forwards the request to the service listening on the requested port. On an agent template's default port, that service is the agent gateway.
+There is no required SDK: everything is plain HTTPS and JSON authenticated by a single workspace key (`sk_live_...`). Mint keys in the [dashboard](https://www.agent37.com/dashboard/cloud/api-keys), or call [`POST /v1/signup`](https://www.agent37.com/docs/agents-api/signup) for programmatic onboarding.
 
-A key can carry an **IP allowlist**: up to 20 IPs or CIDR ranges (IPv4 and IPv6), edited per key in the [dashboard](https://www.agent37.com/dashboard/cloud/api-keys). A restricted key only works from those addresses, on both planes; anywhere else it gets `403 ip_not_allowed` with the observed IP in the message. An empty list means the key works from any IP. [Signed URLs](https://www.agent37.com/docs/agents-api/urls.md) and [public ports](https://www.agent37.com/docs/agents-api/public-ports.md) carry their own authorization and are not affected, so a browser link keeps working wherever it is opened.
+| Surface | Base URL | Auth header | What it serves |
+| - | - | - | - |
+| **Control plane** | `https://api.agent37.com/v1` | `Authorization: Bearer sk_live_...` | Create and manage [instances](https://www.agent37.com/docs/agents-api/instances.md), [templates](https://www.agent37.com/docs/agents-api/templates.md), [domains](https://www.agent37.com/docs/agents-api/domains.md), [webhooks](https://www.agent37.com/docs/agents-api/webhooks.md), and [billing](https://www.agent37.com/docs/agents-api/billing.md). |
+| **Sandbox host** | `https://sandbox.agent37.app/v1` | `X-Agent37-Key: sk_live_...` | Run shell commands ([exec](https://www.agent37.com/docs/agents-api/exec.md)) and read [logs](https://www.agent37.com/docs/agents-api/logs.md) directly on the host machine. |
+| **Port URLs** | `https://{instanceId}-{port}.agent37.app` | `X-Agent37-Key: sk_live_...` | Reach any HTTP service listening inside your sandbox over HTTPS. |
 
-A key can also carry an **expiry date**, picked when you create it in the [dashboard](https://www.agent37.com/dashboard/cloud/api-keys). After the end of that day the key gets the same `401` as a revoked key. A key with no date never expires.
-
-Create and manage a sandbox through the Sandbox API, regardless of which template it runs:
+Everything under `agent37.app` takes your key in `X-Agent37-Key` instead of `Authorization`, which leaves the `Authorization` header free for software running inside your sandbox.
 
 ```bash theme={null}
 curl https://sandbox.agent37.app/v1/instances/ab12cd34ef/exec \
@@ -43,80 +47,68 @@ curl https://sandbox.agent37.app/v1/instances/ab12cd34ef/exec \
 
 > [!NOTE]
 >
-> Instance URLs require auth on every request: the `X-Agent37-Key` header for API calls, or a time-boxed [signed URL](https://www.agent37.com/docs/agents-api/urls.md#browser-access-with-signed-urls) to open a preview URL in a browser tab. An unauthenticated request gets a 401.
+> Port URLs require auth on every request: the `X-Agent37-Key` header for backend calls, or a time-boxed [signed URL](https://www.agent37.com/docs/agents-api/urls.md#browser-access-with-signed-urls) for browser tabs. Unauthenticated requests get `401` unless you expose a [public port](https://www.agent37.com/docs/agents-api/public-ports.md).
+
+A key can carry an **IP allowlist** (up to 20 IPv4/IPv6 addresses or CIDR ranges, edited per key in the [dashboard](https://www.agent37.com/dashboard/cloud/api-keys)). Requests from other addresses get `403 ip_not_allowed` with the observed IP in the message. [Signed URLs](https://www.agent37.com/docs/agents-api/urls.md) and [public ports](https://www.agent37.com/docs/agents-api/public-ports.md) carry their own authorization and are unaffected.
+
+A key can also carry an **expiry date**, chosen at creation time in the [dashboard](https://www.agent37.com/dashboard/cloud/api-keys). After that day ends, the key returns `401`.
 
 ## The resource model
 
 | Concept | What it is |
 | - | - |
-| **Instance** | An isolated, persistent computer for code, services, or an agent harness. Built from a [template](https://www.agent37.com/docs/agents-api/templates.md). Lives until you delete it, metered per minute for what it holds: the full rate while running, disk alone while stopped or sleeping. A default instance runs one container; a VM can run Docker and multiple containers inside it. Create one per user or workload. Runs on dedicated servers in the United States. |
-| **Template** | The image an instance runs, with an optional default port. Choose a system template or register your own Docker image. |
+| **Instance** | An isolated, persistent Linux computer built from a [template](https://www.agent37.com/docs/agents-api/templates.md). Lives until you delete it, with no fixed session cap. Metered per minute: full rate while running, disk alone while stopped or sleeping. Create one per user, session, or job. |
+| **Template** | A named `linux/amd64` container image, built from a Dockerfile in the cloud or imported from a registry, with an optional `default_port`. Pass `template` on create, or omit it for `agent37-base`. |
+
+Instances keep their disk across stops, restarts, resizes, and wakes. Enable [`auto_sleep: true`](https://www.agent37.com/docs/agents-api/instance-auto-sleep) so idle instances checkpoint their memory and processes to `sleeping`, bill disk alone, and wake automatically on the next `exec` call or HTTPS request.
 
 ## Every port has a derivable URL
 
-Nothing about ports is declared per instance:
+Nothing about ports has to be declared per instance:
 
-* The **instance URL**, `https://{instanceId}.agent37.app`, routes to the template's `default_port` (`3737`, the gateway, unless the template says otherwise). On an agent template such as `agent37-hermes`, that makes it the chat URL. The default template, `agent37-base`, has no default port, so its instance URL has nothing behind it.
-* Every other port is reachable at its **preview URL**, `https://{instanceId}-{port}.agent37.app`, for example `https://ab12cd34ef-9119.agent37.app`.
-* A port can also get a permanent unauthenticated URL; see [Public ports](https://www.agent37.com/docs/agents-api/public-ports.md).
+* Every listening port is reachable at its **preview URL**, `https://{instanceId}-{port}.agent37.app`, for example `https://ab12cd34ef-8000.agent37.app`.
+* The bare **instance URL**, `https://{instanceId}.agent37.app`, routes to the template's `default_port`. The default template (`agent37-base`) has no default port, so its bare URL has nothing behind it.
+* Any port can also be given a permanent unauthenticated URL through [public ports](https://www.agent37.com/docs/agents-api/public-ports.md), or served under your own hostname with [custom domains](https://www.agent37.com/docs/agents-api/domains.md).
 
-See [Instance and preview URLs](https://www.agent37.com/docs/agents-api/urls.md) for how routing and authentication work, and [Templates](https://www.agent37.com/docs/agents-api/templates.md) for `default_port` on your own images.
+See [Instance and preview URLs](https://www.agent37.com/docs/agents-api/urls.md) for routing and signed browser URLs, and [Templates](https://www.agent37.com/docs/agents-api/templates.md) for setting `default_port` on your own images.
 
-## Agent template resources
+## One wallet, per-minute billing
 
-These resources belong to the Agent API supplied by agent templates. A custom image or a web app such as n8n does not acquire a chat API just by running in a sandbox.
+Your workspace has one prepaid wallet, funded from the [billing dashboard](https://www.agent37.com/dashboard/cloud/billing) or [`POST /v1/billing/top-up`](https://www.agent37.com/docs/agents-api/billing#fund-the-wallet-from-the-api).
 
-| Concept | What it is |
-| - | - |
-| **Session** | One conversation on an instance. A message starts one; reuse its `session_id` to continue. An instance can hold many. |
-| **Response** | One agentic turn: your input, the agent's work, its reply. Stream it live, or reconnect to its stream by id. |
-
-> [!NOTE]
->
-> **The agent is not the model.** The *template* installs the agent software, the *gateway* inside the instance runs your sessions on it (Hermes, OpenClaw, Claude Code, Codex, Grok, OpenCode, and Pi are the live agents today), and the *model* is the LLM the agent thinks with, set as `model` on a turn (plus `provider` on Hermes; see [Models](https://www.agent37.com/docs/agents-api/models.md) for how each harness applies it).
-
-### How they fit together
-
-* Create an **instance** for a user or workload with `POST /v1/instances` on the Sandbox API. It keeps files, connected accounts, and memory across every session. An instance does not have to run around the clock: create it with `auto_sleep: true` and the platform checkpoints it to `sleeping` once it has been idle past its `idle_timeout_seconds`, billing disk alone while it sleeps; any request to its URL wakes it transparently. See [Auto-sleep](https://www.agent37.com/docs/agents-api/instance-auto-sleep.md).
-* On an agent template, start a **session** by sending a message to the instance's own URL: `POST https://{instanceId}.agent37.app/v1/responses`. Omit `session_id` and the gateway mints a new session; the reply carries the `session_id` you reuse to continue the thread. See [Sessions](https://www.agent37.com/docs/agents-api/sessions.md).
-* Each message produces a **response**. Stream it live with `stream: true` (see [Streaming](https://www.agent37.com/docs/agents-api/streaming.md)), or reconnect a dropped stream with `GET /v1/responses/{id}/stream`.
-
-## One wallet, per-instance caps
-
-Your workspace has exactly one pot of money: the wallet, funded by top-up from the [billing dashboard](https://www.agent37.com/dashboard/cloud/billing). Two things draw on it:
-
-* **Compute.** Each instance is metered per minute: the full rate while running, disk alone while stopped or sleeping. See [Billing](https://www.agent37.com/docs/agents-api/billing.md).
-* **Managed usage.** Every instance gets managed LLM, Brave search, and Composio credentials, metered at cost as the agent uses them. They arrive as environment variables inside the container, so a [custom image](https://www.agent37.com/docs/agents-api/custom-image.md) can use them too; see [Managed services in your image](https://www.agent37.com/docs/agents-api/managed-services.md). Model usage on `agent37-claude-code` and `agent37-codex` is the exception: [Claude Code](https://www.agent37.com/docs/agents-api/claude-code.md) runs on your own Anthropic account and [Codex](https://www.agent37.com/docs/agents-api/codex.md) on your own OpenAI account, so Agent37 never supplies or bills their model spend.
-
-Per-instance [budgets](https://www.agent37.com/docs/agents-api/budgets.md) are caps, not money. A budget bounds how much managed spend an instance may pull from the wallet: a monthly cap that resets each UTC month (default \$0) plus one-time top-up headroom. Raising a cap moves no funds; an instance with a generous cap and an empty wallet still gets refused.
+* **Compute:** Metered per minute. Running time bills CPU, memory, and disk; `sleeping` and `stopped` time bills disk alone. See [Billing](https://www.agent37.com/docs/agents-api/billing.md).
+* **Concurrency:** Controlled by your workspace's total awake memory limit (`memory_limit_gb`), which scales automatically with cumulative top-ups. Sleeping and stopped instances do not count against it.
+* **Optional managed services:** Instances also receive credentials for Agent37's LLM router, Brave Search, and Composio, gated by per-instance [budgets](https://www.agent37.com/docs/agents-api/budgets.md) (default cap \$0, so nothing spends unless you opt in).
 
 ## Conventions
 
-* **Instance ids** are bare 10-character lowercase alphanumerics, like `ab12cd34ef`. No prefixes. The id doubles as the DNS label in the instance URL.
-* **Session and response ids** are 32-character hex strings minted by the gateway, like `7f3e0b6c52a949d2b1c4a8e9d0f31726`.
-* **Money** is integer micros: USD x 1e6, in `*_micros` fields.
-* **Timestamps** are epoch seconds on the Sandbox API and epoch milliseconds on the Agent API. The [App integrations](https://www.agent37.com/docs/agents-api/integrations.md) endpoints are the exception: they pass Composio's native shapes through unchanged, with millisecond timestamps.
-* **Lists** wrap results in `{ "data": [...] }`. Instance and session lists are newest first. (The App integrations endpoints again pass Composio's native paginated and connection shapes through instead.)
+* **Instance ids** are bare 10-character lowercase alphanumerics, like `ab12cd34ef`, and double as the DNS label in instance and preview URLs.
+* **Money** is integer micros (`USD x 1e6`) in `*_micros` fields.
+* **Timestamps** are epoch seconds across the Sandbox API.
+* **Lists** wrap results in `{ "data": [...] }`, newest first.
+* **Instance statuses** are `provisioning`, `running`, `stopping`, `stopped`, `starting`, `restarting`, `updating`, `sleeping`, `waking`, `failed`, `deleting`, and `deleted`.
 
-An instance's `status` is one of `provisioning`, `running`, `stopping`, `stopped`, `starting`, `restarting`, `updating`, `sleeping`, `waking`, `failed`, `deleting`, or `deleted`; a response's `status` is `in_progress`, `completed`, `failed`, or `cancelled`.
+## Hosted agent templates (optional)
+
+If you use one of Agent37's prebuilt agent harness templates (`agent37-hermes`, `agent37-openclaw`, `agent37-claude-code`, `agent37-codex`, `agent37-grok`, `agent37-opencode`, or `agent37-pi`), the image includes a gateway on port `3737` that exposes an optional chat, sessions, and files API at `https://{instanceId}.agent37.app/v1/*`. Custom Docker images and `agent37-base` do not include this gateway. See [First agent message](https://www.agent37.com/docs/agents-api/agent-quickstart.md) if you want a prebuilt harness.
 
 ## Next steps
 
-> [card] [Create an instance](https://www.agent37.com/docs/agents-api/instances/create.md)
+> [card] [Quickstart](https://www.agent37.com/docs/quickstart.md)
 >
-> Start a persistent sandbox with one request.
+> Create a sandbox, run a command, and reach a service over HTTPS.
 
-> [card] [Bring your own image](https://www.agent37.com/docs/agents-api/custom-image.md)
+> [card] [Build a custom image](https://www.agent37.com/docs/agents-api/custom-image.md)
 >
-> Choose the tools and services your sandbox runs.
+> Turn your Dockerfile into a template with one CLI command.
 
-> [card] [Instance and preview URLs](https://www.agent37.com/docs/agents-api/urls.md)
+> [card] [Migrate from E2B](https://www.agent37.com/docs/agents-api/migrate-from-e2b.md)
 >
-> Reach any service over authenticated HTTPS.
+> Map E2B SDK calls and templates directly to Agent37.
 
-> [card] [Use an agent template](https://www.agent37.com/docs/agents-api/agent-quickstart.md)
+> [card] [REST API reference](https://www.agent37.com/docs/agents-api/overview.md)
 >
-> Add conversations with a hosted harness.
+> Browse every endpoint, parameter, and response shape.
 
 
 This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

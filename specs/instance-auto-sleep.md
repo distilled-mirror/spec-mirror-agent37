@@ -14,6 +14,14 @@ agent:
 
 > Keep an instance available while paying disk-only rates when it is idle.
 
+```text title="Paste this into your coding agent" wrap theme={null}
+Read https://www.agent37.com/docs/agents-api/instance-auto-sleep.md and follow it.
+I want my instance to sleep when nobody is using it and wake on the next request.
+Ask me which instance. Ask me how long it should sit idle first, then turn on auto-sleep.
+Done when reading the instance back shows auto_sleep on with that idle time.
+My key is in AGENT37_API_KEY.
+```
+
 An instance with `auto_sleep: true` does not have to be up to be available. Once no bytes have moved through any of its URLs for `idle_timeout_seconds` (default 900, from five minutes to three days), the platform checkpoints it and `status` becomes `sleeping`: CPU and memory are released, the disk stays reserved, and billing drops to the disk rate alone (see [Billing](https://www.agent37.com/docs/agents-api/billing.md)). The status flips at the start of the checkpoint, not the end; writing it takes tens of seconds on a large instance, and `stop`, `start`, and `exec` return `409 try_again` until it is done. Activity is data flow in either direction on any of the instance's URLs, or a command run through [exec](https://www.agent37.com/docs/agents-api/exec.md); a connection that is open but silent does not count, and API reads like `GET /v1/instances/{id}` never reset the timer.
 
 Work the instance does on its own does not count either. A running process, or a call the instance makes out to another service, never resets the timer, so an instance busy on a long job with no requests coming in still goes to sleep. To decide for yourself when it sleeps, leave `auto_sleep` off, call [`POST /v1/instances/{id}/sleep`](https://www.agent37.com/docs/agents-api/instances/sleep) when the work is done, and call [`start`](https://www.agent37.com/docs/agents-api/instances/start) when there is more.

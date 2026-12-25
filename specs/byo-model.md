@@ -14,15 +14,15 @@ agent:
 
 > Run Hermes on Agent37 with your own OpenRouter key: a forkable kit with an LLM proxy you host, a revocable token per instance, per-instance spend caps, and real per-instance cost tracking.
 
-Every instance boots with a [managed model](https://www.agent37.com/docs/agents-api/managed-services.md): zero setup, and Agent37 meters the spend from your wallet against each instance's [budget](https://www.agent37.com/docs/agents-api/budgets.md). When you'd rather own the model layer (your `OPENROUTER_API_KEY`, your choice of models, your own per-user metering and limits), the **hermes-byo-model** kit is the supported path. It's a complete forkable app in which every Hermes turn runs on your OpenRouter account, through a proxy hosted in your own app.
-
 ```text title="Paste this into your coding agent" wrap theme={null}
-Read https://www.agent37.com/docs/llms-full.txt.
+Read https://www.agent37.com/docs/agents-api/byo-model.md and follow it.
 I want my agents to run on my own OpenRouter key instead of the managed model: my models, a revocable token per agent, my own spend caps.
 Clone https://github.com/agent37-platform/hermes-byo-model and follow the guide's Get started steps; setup needs my OPENROUTER_API_KEY and a Supabase access token (ask me for both), and npm run dev needs the cloudflared binary installed.
 Done when the agent answers a chat message through my OpenRouter key and its Settings tab shows the cost.
 My key is in AGENT37_API_KEY.
 ```
+
+Every instance boots with a [managed model](https://www.agent37.com/docs/agents-api/managed-services.md): zero setup, and Agent37 meters the spend from your wallet against each instance's [budget](https://www.agent37.com/docs/agents-api/budgets.md). When you'd rather own the model layer (your `OPENROUTER_API_KEY`, your choice of models, your own per-user metering and limits), the **hermes-byo-model** kit is the supported path. It's a complete forkable app in which every Hermes turn runs on your OpenRouter account, through a proxy hosted in your own app.
 
 > [card] [agent37-platform/hermes-byo-model](https://github.com/agent37-platform/hermes-byo-model)
 >

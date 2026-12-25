@@ -14,15 +14,15 @@ agent:
 
 > Run Hermes and OpenClaw on Agent37 with your own Composio API key: a forkable kit with a Composio MCP proxy you host, per-agent account isolation, OAuth connect, and per-agent tool-call metering.
 
-Every instance ships with [managed Composio](https://www.agent37.com/docs/agents-api/integrations.md): zero setup, and Agent37 meters the agent's tool calls from your wallet. When you'd rather own the integration layer (your `COMPOSIO_API_KEY`, your Composio project, your users' connected accounts, your own per-user metering), the **hermes-openclaw-composio** kit is the supported path. It's a complete forkable app in which Hermes and OpenClaw agents reach Gmail, Slack, Notion, GitHub, and hundreds of other apps through a Composio MCP proxy hosted in your own app.
-
 ```text title="Paste this into your coding agent" wrap theme={null}
-Read https://www.agent37.com/docs/llms-full.txt.
+Read https://www.agent37.com/docs/agents-api/composio.md and follow it.
 I want integrations on my own Composio: my API key, my users' connected accounts, my own metering.
 Clone https://github.com/agent37-platform/hermes-openclaw-composio and follow the guide's Get started steps; setup needs my COMPOSIO_API_KEY and a Supabase access token (ask me for both).
 Done when an agent I create in the kit calls a connected service and the call shows in its Integrations tab.
 My key is in AGENT37_API_KEY.
 ```
+
+Every instance ships with [managed Composio](https://www.agent37.com/docs/agents-api/integrations.md): zero setup, and Agent37 meters the agent's tool calls from your wallet. When you'd rather own the integration layer (your `COMPOSIO_API_KEY`, your Composio project, your users' connected accounts, your own per-user metering), the **hermes-openclaw-composio** kit is the supported path. It's a complete forkable app in which Hermes and OpenClaw agents reach Gmail, Slack, Notion, GitHub, and hundreds of other apps through a Composio MCP proxy hosted in your own app.
 
 > [card] [agent37-platform/hermes-openclaw-composio](https://github.com/agent37-platform/hermes-openclaw-composio)
 >

@@ -14,6 +14,14 @@ agent:
 
 > Fetch an instance's boot and runtime logs from your backend to debug a container that will not start or crashed after booting.
 
+```text title="Paste this into your coding agent" wrap theme={null}
+Read https://www.agent37.com/docs/agents-api/logs.md and follow it.
+My instance will not start, or the program on it crashed.
+Ask me which instance. Read its logs and find out why.
+Done when you tell me the cause and the fix.
+My key is in AGENT37_API_KEY.
+```
+
 `GET /v1/instances/{id}/logs` returns a snapshot of the container's own output, everything the entrypoint and the agent printed to stdout and stderr, plus a compact health readout. It is how you debug an instance that crashed after booting, or your own [custom image](https://www.agent37.com/docs/agents-api/custom-image.md) that will not come up.
 
 Call it on `https://sandbox.agent37.app`, with the same `sk_live_` key sent as the `X-Agent37-Key` header, the same way you call [chat](https://www.agent37.com/docs/agents-api/chat.md) and [files](https://www.agent37.com/docs/agents-api/files.md) on your instance URL. A request turned away before it reaches the machine (a bad key, an instance that is not yours) gets a flat [transport error](https://www.agent37.com/docs/agents-api/errors.md#transport-errors) such as `{"error": "not_found"}` instead of the `{"error": {"code": ...}}` envelope. If your workspace has a [custom domain](https://www.agent37.com/docs/agents-api/domains.md), `https://sandbox.{yourdomain}` serves the same endpoint. Reading logs never wakes a [sleeping](https://www.agent37.com/docs/agents-api/instance-auto-sleep.md) instance.

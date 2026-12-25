@@ -14,10 +14,8 @@ agent:
 
 > Copy an agent and its Postgres database together: fork the instance, branch the Neon database, and run several attempts at a task in parallel. Keep the best one and delete the rest.
 
-An agent that works on a database is only half copied by [fork](https://www.agent37.com/docs/agents-api/instances/fork.md): the fork gets the agent's disk, but `DATABASE_URL` still points at the same database, so two forks would write over each other. Give each fork a [Neon branch](https://neon.com/docs/introduction/branching), an instant copy-on-write copy of the database, and the copy is complete: files, packages, the agent's memory, and its data. Now you can try a task three ways at once, compare what each attempt did to the data, keep the best one, and throw the rest away.
-
 ```text title="Paste this into your coding agent" wrap theme={null}
-Read https://www.agent37.com/docs/llms-full.txt and https://neon.com/docs/reference/typescript-sdk.
+Read https://www.agent37.com/docs/agents-api/fork-with-data.md and https://neon.com/docs/reference/typescript-sdk, and follow the first one.
 I want to fork an agent together with its database and run a task several ways in parallel.
 Each agent is an agent37-hermes instance with its own Neon project, created with @neon/sdk (neon.projects.createAndConnect); DATABASE_URL in its env points at the project's default branch.
 For each attempt, at the same time: create a Neon branch of the agent's branch with neon.branches.createAndConnect, and fork the instance with POST /v1/instances/{id}/fork (auto_sleep true, idle_timeout_seconds 3600). A branch keeps its parent's role passwords, so reset the role's password on the new branch with neon.postgres.roles.resetPassword. Then set the fork's DATABASE_URL to the branch's new connection string with PATCH /v1/instances/{id} and env, restart it, top up its budget, and send it the task.
@@ -25,6 +23,8 @@ Let me compare the branches with a read-only query, then keep one attempt and de
 Done when three attempts run at once on separate copies and the original's data is unchanged.
 My keys are in AGENT37_API_KEY and NEON_API_KEY.
 ```
+
+An agent that works on a database is only half copied by [fork](https://www.agent37.com/docs/agents-api/instances/fork.md): the fork gets the agent's disk, but `DATABASE_URL` still points at the same database, so two forks would write over each other. Give each fork a [Neon branch](https://neon.com/docs/introduction/branching), an instant copy-on-write copy of the database, and the copy is complete: files, packages, the agent's memory, and its data. Now you can try a task three ways at once, compare what each attempt did to the data, keep the best one, and throw the rest away.
 
 > [card] [fork-agent: this guide as a working app](https://github.com/agent37-platform/examples/tree/main/fork-agent)
 >

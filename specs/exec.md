@@ -12,7 +12,15 @@ agent:
 
 # Run commands
 
-> Run any shell command inside an instance from your backend, the escape hatch for anything the API does not wrap.
+> Run any shell command inside a sandbox from your backend and read its exit code, stdout, and stderr.
+
+```text title="Paste this into your coding agent" wrap theme={null}
+Read https://www.agent37.com/docs/agents-api/exec.md and follow it.
+I want to run commands on my instance from my backend.
+Ask me which instance.
+Done when my code runs a command on it and reads the exit code and the output.
+My key is in AGENT37_API_KEY.
+```
 
 Run a shell command on your instance and read its output.
 
@@ -75,13 +83,13 @@ console.log(await response.json());
 }
 ```
 
-`POST /v1/instances/{id}/exec` runs a shell command inside the instance, straight from your backend. It is the escape hatch for anything the API does not wrap as its own call.
+`POST /v1/instances/{id}/exec` runs a shell command inside your sandbox from your backend and returns its exit code, `stdout`, and `stderr`.
 
-The command runs through `sh -c` as the image's default user (or as `root`, with `user`), on the same box the agent works on, so it sees the agent's files, tools, and credentials.
+The command runs through `sh -c` as the image's default user (or as `root`, with `user`), with access to the instance's files, environment variables, and installed tools.
 
 ## Where to call it
 
-Call exec on `https://sandbox.agent37.app`, with the same `sk_live_` key sent as the `X-Agent37-Key` header, the same way you call [chat](https://www.agent37.com/docs/agents-api/chat.md) and [files](https://www.agent37.com/docs/agents-api/files.md) on your instance URL. The request goes to the machine your instance runs on, so a command typically answers in a couple of hundred milliseconds.
+Call exec on `https://sandbox.agent37.app`, sending your `sk_live_` key in the `X-Agent37-Key` header. The request goes directly to the machine your instance runs on, so a command typically answers in a couple of hundred milliseconds.
 
 ```bash curl wrap theme={null}
 curl -X POST https://sandbox.agent37.app/v1/instances/ab12cd34ef/exec \

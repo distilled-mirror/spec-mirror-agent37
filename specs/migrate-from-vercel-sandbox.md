@@ -14,6 +14,18 @@ agent:
 
 > Move sandboxes from Vercel Sandbox to Agent37, cut compute spend by 85 to 98 percent even at low CPU use, and keep ENTRYPOINT, memory sleep, SSH, and signed URLs.
 
+```text title="Paste this into your coding agent" wrap theme={null}
+Read https://www.agent37.com/docs/agents-api/migrate-from-vercel-sandbox.md and follow it. Every other page is listed in https://www.agent37.com/docs/llms.txt.
+Migrate my codebase from Vercel Sandbox (@vercel/sandbox or vercel Python SDK) to Agent37.
+1. Inventory every Vercel Sandbox import and call site: Sandbox.create, Sandbox.get, Sandbox.getOrCreate, Sandbox.list, runCommand, fs.writeFile/readFileToBuffer, domain(port), stop, delete, snapshot, fork, Drives, onResume hooks, and networkPolicy.
+2. Keep my frontend/API hosted where it is (including Vercel if applicable); only swap the sandbox provider calls to Agent37 behind one module so we can cut over cleanly.
+3. Add a thin Agent37 client using fetch (TypeScript) or requests (Python) calling https://api.agent37.com/v1 with Authorization: Bearer $AGENT37_API_KEY and https://sandbox.agent37.app/v1/instances/{id}/exec with X-Agent37-Key: $AGENT37_API_KEY.
+4. Build custom images into workspace templates with npx agent37 templates build . --name <template> (Agent37 runs ENTRYPOINT and CMD automatically).
+5. Replace manual timeout tracking, extendTimeout, and onResume process restarts with auto_sleep: true and idle_timeout_seconds.
+6. Run local checks first and do not delete Vercel sandboxes or Drives until I approve cutover.
+My key is in AGENT37_API_KEY.
+```
+
 Keep your Next.js app or API hosted on Vercel if you want, and point its sandbox calls at Agent37 over HTTPS. Moving the sandboxes themselves cuts monthly spend by 85 to 98 percent (even with zero billed CPU, Vercel's 4 GB provisioned memory alone costs \$61.90/mo versus \$4.72/mo on Agent37 Default or \$11.32/mo on an Agent37 VM) and removes Vercel Sandbox's 45-minute Hobby and 24-hour Pro session limits. You also get back automatic image `ENTRYPOINT`, idle auto-sleep with memory restore, wake-on-request, private and signed preview URLs, and native SSH.
 
 ## What you save
@@ -29,18 +41,6 @@ At published list rates for a 2 vCPU / 4 GB sandbox (Vercel Sandbox `iad1`: \$0.
 | Active 1 hr/day (30 hrs/mo, 10% CPU), asleep the rest | \$3.31/mo (+snap) | \$0.50/mo | **\$281/mo (85%)** | \$0.77/mo (77% less) |
 
 Excludes Vercel Pro (\$20/mo, with \$20 credit), snapshot storage (\$0.08/GB-mo), Drive storage (\$0.05/GB-mo), and data transfer (\$0.15/GB). Agent37 includes 4 GB persistent disk in every row above with no subscription fee. See [Agent37 vs Vercel Sandbox](https://www.agent37.com/compare/vercel) for full pricing assumptions and benchmarks.
-
-```text title="Paste this into your coding agent" wrap theme={null}
-Read https://www.agent37.com/docs/llms.txt and https://www.agent37.com/docs/agents-api/migrate-from-vercel-sandbox.
-Migrate my codebase from Vercel Sandbox (@vercel/sandbox or vercel Python SDK) to Agent37.
-1. Inventory every Vercel Sandbox import and call site: Sandbox.create, Sandbox.get, Sandbox.getOrCreate, Sandbox.list, runCommand, fs.writeFile/readFileToBuffer, domain(port), stop, delete, snapshot, fork, Drives, onResume hooks, and networkPolicy.
-2. Keep my frontend/API hosted where it is (including Vercel if applicable); only swap the sandbox provider calls to Agent37 behind one module so we can cut over cleanly.
-3. Add a thin Agent37 client using fetch (TypeScript) or requests (Python) calling https://api.agent37.com/v1 with Authorization: Bearer $AGENT37_API_KEY and https://sandbox.agent37.app/v1/instances/{id}/exec with X-Agent37-Key: $AGENT37_API_KEY.
-4. Build custom images into workspace templates with npx agent37 templates build . --name <template> (Agent37 runs ENTRYPOINT and CMD automatically).
-5. Replace manual timeout tracking, extendTimeout, and onResume process restarts with auto_sleep: true and idle_timeout_seconds.
-6. Run local checks first and do not delete Vercel sandboxes or Drives until I approve cutover.
-My key is in AGENT37_API_KEY.
-```
 
 ## How Vercel Sandbox maps to Agent37
 
@@ -77,7 +77,7 @@ Unlike Vercel Sandbox, Agent37 runs your image's `ENTRYPOINT` and `CMD` automati
 
 ## 2. Drop in a small Agent37 client
 
-You can call Agent37 directly from Next.js Route Handlers, Server Actions, or Python backends with built-in `fetch` or `requests` (or copy the [one-file Python client](https://www.agent37.com/docs/python-sdk)). Drop this small module into your codebase to replace `@vercel/sandbox`:
+You can call Agent37 directly from Next.js Route Handlers, Server Actions, or Python backends with built-in `fetch` or `requests` (or copy the [one-file Python client](https://www.agent37.com/docs/python-sdk.md)). Drop this small module into your codebase to replace `@vercel/sandbox`:
 
 ```typescript agent37.ts theme={null}
 const API = "https://api.agent37.com/v1";

@@ -14,6 +14,14 @@ agent:
 
 > Stream a reply as named Server-Sent Events from your instance URL, and reconnect without losing the answer.
 
+```text title="Paste this into your coding agent" wrap theme={null}
+Read https://www.agent37.com/docs/agents-api/streaming.md and follow it.
+I want my app to show the agent's reply while it is being written.
+Ask me which instance. Reconnect to the same response if the connection drops.
+Done when the text appears piece by piece and a dropped connection still ends with the full answer.
+My key is in AGENT37_API_KEY.
+```
+
 Send `stream: true` on [a message](https://www.agent37.com/docs/agents-api/chat.md) and the reply comes back as Server-Sent Events. Each event is named, so you can render text, reasoning, and tool activity live. Events arrive in order, and the terminal `response.completed` event carries the final `output_text`, `usage`, `context`, and `reasoning_effort`.
 
 The base URL is your instance URL: `https://{instanceId}.agent37.app`, with the same `sk_live_` key sent as the `X-Agent37-Key` header on every request. This page documents the gateway's streaming contract, the API every instance serves.

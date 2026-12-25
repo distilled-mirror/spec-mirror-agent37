@@ -14,16 +14,16 @@ agent:
 
 > Connect an Agent37 instance as a self-hosted sandbox for the OpenAI Agents API, with a custom image and persistent files.
 
-Use Agent37 Cloud as the sandbox for an [OpenAI Agents API](https://developers.openai.com/api/docs/guides/agents-api/overview) session. OpenAI runs the agent; your Agent37 instance runs its shell commands and file operations through `codex exec-server`. You choose the image and keep the workspace on the instance's disk.
-
-This guide follows OpenAI's [self-hosted sandbox setup](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted). To run the whole Codex agent on Agent37 and call the Agent37 chat API, use [Host Codex](https://www.agent37.com/docs/agents-api/codex.md). To give an agent built with the open-source OpenAI Agents SDK a sandbox, use [OpenAI Agents SDK](https://www.agent37.com/docs/agents-api/openai-agents-sdk.md).
-
 ```text title="Paste this into your coding agent" wrap theme={null}
-Read https://www.agent37.com/docs/agents-api/openai-agents and follow the setup.
+Read https://www.agent37.com/docs/agents-api/openai-agents.md and follow it.
 Build the executor image, create an OpenAI self-hosted session, and connect a dedicated Agent37 instance to it.
 Keep OPENAI_API_KEY and AGENT37_API_KEY outside the instance. Pass only the restricted OPENAI_EXECUTOR_API_KEY into the instance as CODEX_API_KEY.
 Done when the OpenAI agent writes /home/node/workspace/hello.txt and Agent37 exec reads it back.
 ```
+
+Use Agent37 Cloud as the sandbox for an [OpenAI Agents API](https://developers.openai.com/api/docs/guides/agents-api/overview) session. OpenAI runs the agent; your Agent37 instance runs its shell commands and file operations through `codex exec-server`. You choose the image and keep the workspace on the instance's disk.
+
+This guide follows OpenAI's [self-hosted sandbox setup](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted). To run the whole Codex agent on Agent37 and call the Agent37 chat API, use [Host Codex](https://www.agent37.com/docs/agents-api/codex.md). To give an agent built with the open-source OpenAI Agents SDK a sandbox, use [OpenAI Agents SDK](https://www.agent37.com/docs/agents-api/openai-agents-sdk.md).
 
 ## Before you begin
 

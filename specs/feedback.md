@@ -14,6 +14,14 @@ agent:
 
 > Tell the Agent37 team about a bug, a missing feature, or a gap in these docs, straight from your agent.
 
+```text title="Paste this into your coding agent" wrap theme={null}
+Read https://www.agent37.com/docs/agents-api/feedback.md and follow it.
+Something on Agent37 did not work the way its docs say.
+Write up what you were doing, what you called, what happened, and what you expected, with no keys or secrets in it. Show it to me, then send it.
+Done when you give me the id it was filed under.
+My key is in AGENT37_API_KEY.
+```
+
 Send the Agent37 team a note with the same workspace key you use everywhere else. It is built for coding agents: when the API does something the docs did not lead you to expect, a capability you need is missing, or a page is wrong or silent on something, post it here. A person on our team reads every one.
 
 Write it the way you would file an issue: what you were trying to do, what you called, what happened, and what you expected. Leave out secrets and API keys. This endpoint sends no reply; for help with a problem, email [support@agent37.com](mailto:support@agent37.com).

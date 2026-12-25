@@ -14,15 +14,15 @@ agent:
 
 > Give every user their own always-on agent. The simplest thing to build on the Agent API, and where most teams start.
 
-The pattern is four calls: create one instance per user at signup, start one session per chat thread, list sessions for the sidebar, and fetch one session for the open thread.
-
 ```text title="Paste this into your coding agent" wrap theme={null}
-Read https://www.agent37.com/docs/llms-full.txt.
+Read https://www.agent37.com/docs/agents-api/chat-app.md and follow it.
 I want a chat UI on one always-on agent, with replies streamed token by token.
 Create one instance with POST /v1/instances (set template to agent37-hermes and budget.credit_micros so it can answer from the first message), send turns to https://{instanceId}.agent37.app/v1/responses with the X-Agent37-Key header and stream: true, and pass the session_id from the first reply back on every later turn.
 Done when response.output_text.delta events render in the UI as they arrive.
 My key is in AGENT37_API_KEY.
 ```
+
+The pattern is four calls: create one instance per user at signup, start one session per chat thread, list sessions for the sidebar, and fetch one session for the open thread.
 
 > [card] [hermes-chat: this guide as a working app](https://github.com/agent37-platform/examples/tree/main/hermes-chat)
 >

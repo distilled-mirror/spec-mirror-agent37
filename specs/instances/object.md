@@ -14,6 +14,13 @@ agent:
 
 > Fields returned by create, get, list, edit, and fork operations.
 
+```text title="Paste this into your coding agent" wrap theme={null}
+Read https://www.agent37.com/docs/agents-api/instances/object.md and follow it.
+I want types for the Agent37 instance object in my codebase, every status included.
+Write them in the language my code uses.
+Done when the code that reads an instance passes its type check.
+```
+
 Create, get, edit, and fork return an instance object. List wraps these objects in `{ "data": [...] }`. Sandbox API timestamps are epoch seconds.
 
 ```json Example wrap theme={null}

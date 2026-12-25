@@ -14,6 +14,14 @@ agent:
 
 > Create, inspect, and manage persistent sandboxes.
 
+```text title="Paste this into your coding agent" wrap theme={null}
+Read https://www.agent37.com/docs/agents-api/instances.md and follow it.
+I want my app to create and manage Agent37 sandboxes.
+Write a small client for my codebase from that page and the endpoint pages it links to.
+Done when a script creates an instance, runs a command in it, and deletes it.
+My key is in AGENT37_API_KEY.
+```
+
 An instance is a persistent, isolated computer for code, services, or agent harnesses. Choose a template, run commands, and reach services on its ports.
 
 > [card] [Create an instance](https://www.agent37.com/docs/agents-api/instances/create.md)

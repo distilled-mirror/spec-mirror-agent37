@@ -14,6 +14,13 @@ agent:
 
 > List an instance's available restore points, newest first.
 
+```text title="Paste this into your coding agent" wrap theme={null}
+Read https://www.agent37.com/docs/agents-api/instances/list-backups.md and follow it.
+Show me the backups I can restore my instance from, newest first.
+Ask me which instance.
+My key is in AGENT37_API_KEY.
+```
+
 ```bash curl wrap theme={null}
 curl -X GET \
   https://api.agent37.com/v1/instances/ab12cd34ef/backups \

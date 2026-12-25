@@ -14,6 +14,13 @@ agent:
 
 > Read an instance's status, resources, and URLs.
 
+```text title="Paste this into your coding agent" wrap theme={null}
+Read https://www.agent37.com/docs/agents-api/instances/get.md and follow it.
+Tell me whether my instance is running, how big it is, and which URLs it has.
+Ask me which instance.
+My key is in AGENT37_API_KEY.
+```
+
 ```bash curl wrap theme={null}
 curl -X GET \
   https://api.agent37.com/v1/instances/ab12cd34ef \

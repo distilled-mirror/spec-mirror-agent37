@@ -14,6 +14,14 @@ agent:
 
 > Run OpenAI Agents SDK sandbox agents in Agent37 sandboxes with a one-file client, on their own or inside Temporal workflows.
 
+```text title="Paste this into your coding agent" wrap theme={null}
+Read https://www.agent37.com/docs/agents-api/openai-agents-sdk.md and follow it.
+I want my OpenAI Agents SDK agent to work in an Agent37 sandbox.
+Save agent37_sandbox.py from that page next to my code and pass its client in the run config.
+Done when the agent writes a script, runs it, and shows me the output.
+My keys are in AGENT37_API_KEY and OPENAI_API_KEY.
+```
+
 Give a [`SandboxAgent`](https://openai.github.io/openai-agents-python/sandbox_agents/) from the open-source [OpenAI Agents SDK](https://github.com/openai/openai-agents-python) an Agent37 sandbox to work in. Your application runs the agent loop and calls the model. Agent37 runs the agent's commands and stores its files.
 
 The client is one Python file with no package to install. It works with the default `agent37-base` template, so you do not need an agent harness inside the instance. For OpenAI's hosted Agents API, see [OpenAI Agents API on Agent37](https://www.agent37.com/docs/agents-api/openai-agents.md) instead.

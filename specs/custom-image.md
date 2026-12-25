@@ -14,6 +14,14 @@ agent:
 
 > Write a Dockerfile, build the image on Agent37's infrastructure or import it from a registry, and run instances from the pinned template.
 
+```text title="Paste this into your coding agent" wrap theme={null}
+Read https://www.agent37.com/docs/agents-api/custom-image.md and follow it.
+I want to give my agent my own tools with a custom Docker image, and my own skills on top.
+Start the Dockerfile FROM ghcr.io/agent37-platform/hermes-base:latest, bake the tools into /usr/local/bin, publish it with npx agent37 templates build . --name my-custom-agent, point the agent at the managed model using AGENT37_LLM_PROXY_URL and AGENT37_MANAGED_TOKEN, create the instance with a budget, and install the skills into ~/.hermes/skills over exec once it is running.
+Done when the agent uses one of my tools in a chat turn.
+My key is in AGENT37_API_KEY.
+```
+
 You can run an Agent37 instance from any Docker image. Register it as a [workspace template](https://www.agent37.com/docs/agents-api/templates.md) in one of two ways:
 
 | Your image | Register with | What Agent37 needs |
@@ -30,14 +38,6 @@ This page is the walkthrough; [Templates → build on the Hermes base image](htt
 > [!NOTE]
 >
 > When you register a template, Agent37 copies your image once into private storage and pins it by digest. That snapshot is what every instance runs, so registering takes up to a few minutes for a large image. Re-pushing the same tag later does nothing: publish a new tag and [update the template](https://www.agent37.com/docs/agents-api/templates.md#update-a-template), or re-run the [cloud build](#build-it-in-the-cloud). Your image is stored privately and never republished.
-
-```text title="Paste this into your coding agent" wrap theme={null}
-Read https://www.agent37.com/docs/llms-full.txt.
-I want to give my agent my own tools with a custom Docker image, and my own skills on top.
-Start the Dockerfile FROM ghcr.io/agent37-platform/hermes-base:latest, bake the tools into /usr/local/bin, publish it with npx agent37 templates build . --name my-custom-agent, point the agent at the managed model using AGENT37_LLM_PROXY_URL and AGENT37_MANAGED_TOKEN, create the instance with a budget, and install the skills into ~/.hermes/skills over exec once it is running.
-Done when the agent uses one of my tools in a chat turn.
-My key is in AGENT37_API_KEY.
-```
 
 ## 1. Choose a starting image
 
@@ -207,9 +207,8 @@ curl -X POST https://sandbox.agent37.app/v1/instances/<id>/exec \
 
 `hermes-base` is clean: it boots with no LLM provider wired. That does not mean the instance has
 no model available. Every instance, including one running an image you built from scratch, gets
-a working OpenAI-compatible endpoint, a Composio MCP server, and a pay-per-call paid-tools
-server in its environment, as `AGENT37_MANAGED_TOKEN`, `AGENT37_LLM_PROXY_URL`,
-`AGENT37_COMPOSIO_MCP_URL`, and `AGENT37_PERFLO_MCP_URL`. Pointing your
+a working OpenAI-compatible endpoint and a Composio MCP server in its environment, as
+`AGENT37_MANAGED_TOKEN`, `AGENT37_LLM_PROXY_URL`, and `AGENT37_COMPOSIO_MCP_URL`. Pointing your
 agent at those is the
 shortest path to a running agent, costs no setup, and meters to the instance
 [budget](https://www.agent37.com/docs/agents-api/budgets.md). [Managed services in your image](https://www.agent37.com/docs/agents-api/managed-services.md) is
@@ -220,7 +219,7 @@ complete image that does it in two config files with no credentials in either.
 >
 > **Moving an existing instance onto your image? Its config already holds a dead token.** An
 > instance that previously ran a stock template (`agent37-hermes` and friends) has managed
-> entries, the Composio and paid-tools ones included, written into its persistent
+> entries, the Composio one included, written into its persistent
 > `~/.hermes/config.yaml` with
 > the token as a literal. `AGENT37_MANAGED_TOKEN` is [reissued on every
 > restart](https://www.agent37.com/docs/agents-api/managed-services.md#wiring-an-agent-to-both), stock images rewrite the file
@@ -232,8 +231,7 @@ complete image that does it in two config files with no credentials in either.
 > import os, yaml
 > path = os.path.expanduser("~/.hermes/config.yaml")
 > token = os.environ.get("AGENT37_MANAGED_TOKEN")
-> urls = {"composio": os.environ.get("AGENT37_COMPOSIO_MCP_URL"),
->         "perflo": os.environ.get("AGENT37_PERFLO_MCP_URL")}
+> urls = {"composio": os.environ.get("AGENT37_COMPOSIO_MCP_URL")}
 > try:
 >     cfg = yaml.safe_load(open(path)) or {}
 > except FileNotFoundError:

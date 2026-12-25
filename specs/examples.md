@@ -14,6 +14,13 @@ agent:
 
 > Everything you can build on the Agent37 API in one table: chat apps, a branded dashboard, your own model or Composio, custom images, webhooks, and a live agent desktop you can watch and take over, most with a forkable repo.
 
+```text title="Paste this into your coding agent" wrap theme={null}
+Read https://www.agent37.com/docs/agents-api/examples.md and follow it.
+I want to build something on Agent37. Ask me what, pick the closest guide in the table, then read that guide and follow it.
+Done when it is running and I can try it.
+My key is in AGENT37_API_KEY.
+```
+
 Every guide in this section ends with something running, and almost every one comes with a public repo. Each one opens with a prompt to paste into your coding agent. There are two ways in:
 
 * **Fork a finished app** when you want to ship fast: point it at your `sk_live_` key, rebrand, deploy.
@@ -29,6 +36,7 @@ Start with the sandbox capability or application you need. Agent hosting and cha
 | Run a **full VM** with Docker-in-Docker, Compose, and a Linux desktop | [VM instances](https://www.agent37.com/docs/agents-api/vm-instances.md) | [Ubuntu image](https://github.com/agent37-platform/templates/tree/main/images/vm/ubuntu) |
 | Share files across sandboxes, and keep them after a sandbox is deleted, in **my own S3 bucket** | [Mount an S3 bucket](https://www.agent37.com/docs/agents-api/mount-s3.md) | None |
 | Reach a database or API that only accepts **known IP addresses**, from a fixed outbound IP | [Static outbound IP](https://www.agent37.com/docs/agents-api/static-ip.md) | None |
+| **Stream a Linux desktop** to a browser tab, with sound and a microphone | [Stream a Linux desktop](https://www.agent37.com/docs/agents-api/stream-desktop.md) | None |
 | Drive an **Android 14 phone** with ADB and watch its screen in the browser | [Host an Android phone](https://www.agent37.com/docs/agents-api/android.md) | [Android image](https://github.com/agent37-platform/templates/tree/main/images/vm/android) |
 | Host **Claude Code** on its own always-on instance, signed in to my own Anthropic account | [Host Claude Code](https://www.agent37.com/docs/agents-api/claude-code.md) | None |
 | Host **Codex** on its own always-on instance, signed in to my own OpenAI account | [Host Codex](https://www.agent37.com/docs/agents-api/codex.md) | None |
@@ -65,7 +73,7 @@ Start with the sandbox capability or application you need. Agent hosting and cha
 
 All the runnable folders above live in the [Agent37 Cookbook](https://github.com/agent37-platform/examples): example apps, ready-to-build custom images, and pointers to the full apps. New examples land there as they ship.
 
-New to the API itself? Read [Core concepts](https://www.agent37.com/docs/agents-api/concepts.md) first (one key, two planes), then come back and pick a row.
+New to the API itself? Read [Core concepts](https://www.agent37.com/docs/agents-api/concepts.md) first, then come back and pick a row.
 
 
 This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

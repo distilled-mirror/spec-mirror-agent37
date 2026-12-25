@@ -14,19 +14,13 @@ agent:
 
 > Give every user a Muse-style personal agent: its own computer, a persona and memory, daily ideas, goals it checks in on, and messages it sends first.
 
-[Muse](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/) is Meta's personal agent, launched September 8, 2026. You text it like a person, it works on its own computer, and it comes back to you: ideas for what it could take off your plate, goals it keeps track of, and a message when something needs you. This guide builds that product on Agent37: one instance per user, a persona and memory in files, platform crons for the background work, and a small callback so the agent can reach the user first.
-
 ```text title="Paste this into your coding agent" wrap theme={null}
-Read https://www.agent37.com/docs/llms-full.txt.
+Read https://www.agent37.com/docs/agents-api/muse.md and follow it.
 I want a Muse-style personal agent app: a chat with side chats, plus Ideas, Goals and Library tabs, one agent per user.
 Create one instance per user with POST /v1/instances (template agent37-hermes, budget.monthly_cap_micros, auto_sleep, and a notify token in env), write the persona into ~/.hermes/SOUL.md read-merge-write, have a daily platform cron write ~/muse/ideas.json, let the agent keep ~/muse/goals.json and schedule its own check-ins with agent37 cron, list ~/muse/library with GET /v1/files, and give the agent a script that calls my server so it can message the user first.
 Done when a cron the agent created itself fires and the user sees its message in the app.
 My key is in AGENT37_API_KEY.
 ```
-
-> [card] [muse: this guide as a working app](https://github.com/agent37-platform/examples/tree/main/muse)
->
-> Everything on this page, runnable: onboarding with a name, look and tone, streaming chat with side chats and a send queue, Ideas, Goals, Library, a memory editor, reminders, connectors, and in-app notifications. Express plus vanilla JS, no build step. Clone it, add your key, `npm start`.
 
 ![The muse example app: three phone screens showing chat, Ideas, and Goals](https://mintcdn.com/agent37/vM1PvO9h5WwOxETz/images/muse-app.webp?fit=max\&auto=format\&n=vM1PvO9h5WwOxETz\&q=85\&s=b7a9a8cc8d32d89dd1b0549690bdf3d1)
 
@@ -37,6 +31,12 @@ The muse example: chat, Ideas, and Goals.
 </video>
 
 Walkthrough: chat with Juno, see what it makes, set a goal, refresh ideas, and get a reminder that messages you first.
+
+[Muse](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/) is Meta's personal agent, launched September 8, 2026. You text it like a person, it works on its own computer, and it comes back to you: ideas for what it could take off your plate, goals it keeps track of, and a message when something needs you. This guide builds that product on Agent37: one instance per user, a persona and memory in files, platform crons for the background work, and a small callback so the agent can reach the user first.
+
+> [card] [muse: this guide as a working app](https://github.com/agent37-platform/examples/tree/main/muse)
+>
+> Everything on this page, runnable: onboarding with a name, look and tone, streaming chat with side chats and a send queue, Ideas, Goals, Library, a memory editor, reminders, connectors, and in-app notifications. Express plus vanilla JS, no build step. Clone it, add your key, `npm start`.
 
 ## Your agent already has Muse's shape
 

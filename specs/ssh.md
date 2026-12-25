@@ -14,6 +14,14 @@ agent:
 
 > Open a real shell on an instance with your own SSH keypair: ssh, scp, sftp, port forwarding, and VS Code Remote SSH, on any template image.
 
+```text title="Paste this into your coding agent" wrap theme={null}
+Read https://www.agent37.com/docs/agents-api/ssh.md and follow it.
+I want to ssh into my Agent37 instances from this computer.
+Run npx agent37 ssh setup, then ask me which instance to connect to.
+Done when ssh {instanceId}.agent37.app runs a command on it.
+My key is in AGENT37_API_KEY.
+```
+
 `ssh` into any instance your workspace owns, with the keypair you already have. Once your public key is registered, the whole OpenSSH toolchain works: interactive shells with a PTY, `scp` and `sftp` for files, port forwarding with `-L`, and **VS Code Remote SSH** for editing straight on the box.
 
 Nothing is installed in your image. The platform injects the SSH server into the sandbox at runtime, so SSH works on `agent37-base`, `agent37-hermes`, `agent37-openclaw`, `agent37-claude-code`, `agent37-codex`, `agent37-grok`, `agent37-opencode`, `agent37-pi`, `agent37-n8n`, and every [custom image](https://www.agent37.com/docs/agents-api/custom-image.md) you build, including images that ship no `sshd` and no shell tooling of their own.

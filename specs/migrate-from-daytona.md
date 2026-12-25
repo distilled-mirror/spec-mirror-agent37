@@ -14,6 +14,18 @@ agent:
 
 > Move Linux sandboxes from Daytona v2 or v0 to Agent37, cut compute spend by 90 to 96 percent, and keep persistent disks, memory sleep, SSH, and preview URLs.
 
+```text title="Paste this into your coding agent" wrap theme={null}
+Read https://www.agent37.com/docs/agents-api/migrate-from-daytona.md and follow it. Every other page is listed in https://www.agent37.com/docs/llms.txt.
+Migrate my codebase's Linux sandboxes from Daytona to Agent37.
+1. Inventory every Daytona import and call site (@daytonaio/sdk, daytona_sdk, daytona.v2, daytona.v0): images, create, exec/executeCommand, runCode, fs methods, git methods, pause/stop/start, snapshots, forks, volumes, preview links, networkPolicy, env, and resources.
+2. Put both providers behind one module so new sessions can run on Agent37 while existing Daytona sandboxes stay untouched until cutover.
+3. Add a thin Agent37 client (fetch in TypeScript or requests in Python) using https://api.agent37.com/v1 with Authorization: Bearer $AGENT37_API_KEY for lifecycle calls, and https://sandbox.agent37.app/v1/instances/{id}/exec with X-Agent37-Key: $AGENT37_API_KEY for commands.
+4. Port Dockerfiles to workspace templates with npx agent37 templates build . --name <template>.
+5. Keep any Windows, macOS, or GPU jobs on Daytona; move all Linux CPU sandboxes to Agent37 with auto_sleep enabled where sandboxes sit idle.
+6. Run local checks first and do not delete existing Daytona sandboxes or revoke DAYTONA_API_KEY until I confirm cutover.
+My key is in AGENT37_API_KEY.
+```
+
 Move your Linux sandboxes from Daytona to Agent37 by swapping Daytona SDK calls for Agent37's REST API (or a small TypeScript/Python client module below) and building your Dockerfiles as Agent37 workspace templates. Agent37 keeps the capabilities Daytona workloads rely on: image `ENTRYPOINT`, persistent disks, idle auto-sleep with memory restore, wake-on-request, signed preview URLs, native SSH, and full Linux VMs with Docker and memory-preserving snapshots.
 
 ## What you save
@@ -27,18 +39,6 @@ At published list rates for a 2 vCPU / 4 GB sandbox (Daytona: \$0.0504/vCPU-hr +
 | Active 1 hr/day (30 hrs/mo), asleep the rest | \$4.97/mo | \$0.50/mo | **\$447/mo (90%)** | \$0.77/mo (84% less) |
 
 Agent37 prices include 4 GB of persistent disk while running or asleep (\$0.08/GB-mo) with no subscription fee. See [Agent37 vs Daytona](https://www.agent37.com/compare/daytona) for full pricing assumptions and lifecycle benchmarks.
-
-```text title="Paste this into your coding agent" wrap theme={null}
-Read https://www.agent37.com/docs/llms.txt and https://www.agent37.com/docs/agents-api/migrate-from-daytona.
-Migrate my codebase's Linux sandboxes from Daytona to Agent37.
-1. Inventory every Daytona import and call site (@daytonaio/sdk, daytona_sdk, daytona.v2, daytona.v0): images, create, exec/executeCommand, runCode, fs methods, git methods, pause/stop/start, snapshots, forks, volumes, preview links, networkPolicy, env, and resources.
-2. Put both providers behind one module so new sessions can run on Agent37 while existing Daytona sandboxes stay untouched until cutover.
-3. Add a thin Agent37 client (fetch in TypeScript or requests in Python) using https://api.agent37.com/v1 with Authorization: Bearer $AGENT37_API_KEY for lifecycle calls, and https://sandbox.agent37.app/v1/instances/{id}/exec with X-Agent37-Key: $AGENT37_API_KEY for commands.
-4. Port Dockerfiles to workspace templates with npx agent37 templates build . --name <template>.
-5. Keep any Windows, macOS, or GPU jobs on Daytona; move all Linux CPU sandboxes to Agent37 with auto_sleep enabled where sandboxes sit idle.
-6. Run local checks first and do not delete existing Daytona sandboxes or revoke DAYTONA_API_KEY until I confirm cutover.
-My key is in AGENT37_API_KEY.
-```
 
 ## How Daytona maps to Agent37
 
@@ -83,7 +83,7 @@ Keep two image details in mind:
 
 ## 2. Drop in a small Agent37 client
 
-Agent37's REST surface is small enough that you do not need a heavy SDK package. Add a thin client module in your repo (or copy the [one-file Python client](https://www.agent37.com/docs/python-sdk)) so every call site stays typed and clean. Lifecycle calls go to `https://api.agent37.com/v1` with `Authorization: Bearer`; commands go directly to `https://sandbox.agent37.app/v1` with `X-Agent37-Key` for low latency.
+Agent37's REST surface is small enough that you do not need a heavy SDK package. Add a thin client module in your repo (or copy the [one-file Python client](https://www.agent37.com/docs/python-sdk.md)) so every call site stays typed and clean. Lifecycle calls go to `https://api.agent37.com/v1` with `Authorization: Bearer`; commands go directly to `https://sandbox.agent37.app/v1` with `X-Agent37-Key` for low latency.
 
 ```typescript agent37.ts theme={null}
 const API = "https://api.agent37.com/v1";

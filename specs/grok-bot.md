@@ -14,19 +14,13 @@ agent:
 
 > Give every user a team of named Bots that share one always-on computer: parallel conversations, per-Bot routines, a team chat with @mentions, and messages the Bots send first.
 
-[Grok Bot](https://x.ai/bot) is xAI's messenger for AI teammates, launched August 11, 2026. You create several named Bots (a Chief of staff, a Research lead, an Inbox manager), each with a job and its own conversation, and they all work on one persistent cloud computer that is yours. This guide builds that product on Agent37: one instance per user as the shared computer, one set of sessions per Bot, platform crons for each Bot's routines, and a small callback so a Bot can reach the user first.
-
 ```text title="Paste this into your coding agent" wrap theme={null}
-Read https://www.agent37.com/docs/llms-full.txt.
+Read https://www.agent37.com/docs/agents-api/grok-bot.md and follow it.
 I want a Grok Bot-style messenger: each user creates a team of named Bots (name, title, description, color) that share one always-on computer, with a sidebar of Bots, a team chat with @mentions, and routines per Bot.
 Create one instance per user with POST /v1/instances (budget.credit_micros, auto_sleep, and a notify token in env), write ~/.hermes/SOUL.md telling the agent it serves several Bots, can schedule itself with agent37 cron, and can message the user through my server. Keep Bots in my database; give each Bot its own session ids on POST /v1/responses with its brief prepended, a notes file at ~/bots/<handle>/notes.md, and routines on /v1/instances/{id}/crons named "<handle>: ..." with agent: "hermes".
 Done when two Bots answer at the same time, a routine's test run notifies the user, and a Bot hands a question to another Bot in the team chat.
 My key is in AGENT37_API_KEY.
 ```
-
-> [card] [grok-bot: this guide as a working app](https://github.com/agent37-platform/examples/tree/main/grok-bot)
->
-> Everything on this page, runnable: a three-pane messenger with a sidebar of Bots, streaming chat per Bot, a team chat with @mentions and handoffs, routines with an Active toggle, test runs and run history, notifications, persona and memory editors, app connections, and an optional live screen you can take over. Express plus vanilla JS, no build step. Clone it, add your key, `npm start`.
 
 ![The grok-bot example app: a sidebar of Bots and a team chat with @mentions](https://mintcdn.com/agent37/vM1PvO9h5WwOxETz/images/grok-bot-app.webp?fit=max\&auto=format\&n=vM1PvO9h5WwOxETz\&q=85\&s=9ca68650eb98d3b877d80fabc575298c)
 
@@ -37,6 +31,12 @@ The grok-bot example: two Bots hand a question to each other in the team chat.
 </video>
 
 Walkthrough: start a team of Bots, hand work from one to another, run a routine, and watch the shared computer.
+
+[Grok Bot](https://x.ai/bot) is xAI's messenger for AI teammates, launched August 11, 2026. You create several named Bots (a Chief of staff, a Research lead, an Inbox manager), each with a job and its own conversation, and they all work on one persistent cloud computer that is yours. This guide builds that product on Agent37: one instance per user as the shared computer, one set of sessions per Bot, platform crons for each Bot's routines, and a small callback so a Bot can reach the user first.
+
+> [card] [grok-bot: this guide as a working app](https://github.com/agent37-platform/examples/tree/main/grok-bot)
+>
+> Everything on this page, runnable: a three-pane messenger with a sidebar of Bots, streaming chat per Bot, a team chat with @mentions and handoffs, routines with an Active toggle, test runs and run history, notifications, persona and memory editors, app connections, and an optional live screen you can take over. Express plus vanilla JS, no build step. Clone it, add your key, `npm start`.
 
 ## One computer, many Bots
 

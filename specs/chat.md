@@ -14,6 +14,14 @@ agent:
 
 > Run a turn through an agent template, stream or return its result, and continue the conversation.
 
+```text title="Paste this into your coding agent" wrap theme={null}
+Read https://www.agent37.com/docs/agents-api/chat.md and follow it.
+I want my app to send a message to the agent on my instance and show its reply.
+Ask me which instance.
+Done when a second message with the same session_id shows the agent remembers the first.
+My key is in AGENT37_API_KEY.
+```
+
 Send a message or task to the agent on your instance. Omit `session_id` to start a conversation.
 
 ```bash curl wrap theme={null}

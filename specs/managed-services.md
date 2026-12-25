@@ -12,24 +12,31 @@ agent:
 
 # Managed services
 
-> Use Agent37's LLM router at OpenRouter cost with no markup, Brave Search over HTTP, and Composio and Perflo over MCP. One instance token spends workspace credit within its budget, and the LLM router also takes your API key from anywhere.
+> Use Agent37's LLM router at OpenRouter cost with no markup, Brave Search over HTTP, and Composio over MCP. One instance token spends workspace credit within its budget, and the LLM router also takes your API key from anywhere.
 
-Agent37 provides four managed services for stock templates and custom images. You do not need
+```text title="Paste this into your coding agent" wrap theme={null}
+Read https://www.agent37.com/docs/agents-api/managed-services.md and follow it.
+I want to run my own agent in a custom image, using the managed model and Composio MCP server every instance gets from its environment, with no provider keys.
+Have the entrypoint read AGENT37_LLM_PROXY_URL, AGENT37_COMPOSIO_MCP_URL, and AGENT37_MANAGED_TOKEN from the environment on every boot and configure my agent from them, then publish the image as a template and create an instance from it with a budget.
+Done when my agent, run over exec, answers a question on the managed model and lists its Composio tools.
+My key is in AGENT37_API_KEY.
+```
+
+Agent37 provides three managed services for stock templates and custom images. You do not need
 your own provider keys or accounts.
 
 > [!NOTE]
 >
-> Brave Search, Composio, and Perflo are for agents and applications running inside Agent37 instances, on the instance token. The LLM router also takes your workspace API key from anywhere: see [Call the router from outside an instance](#call-the-router-from-outside-an-instance).
+> Brave Search and Composio are for agents and applications running inside Agent37 instances, on the instance token. The LLM router also takes your workspace API key from anywhere: see [Call the router from outside an instance](#call-the-router-from-outside-an-instance).
 
 | Service | Interface | Endpoint |
 | - | - | - |
 | LLM router | OpenAI-compatible HTTP API | `https://api.agent37.com/llm/v1` |
 | Brave Search | HTTP API, JSON requests | `https://api.agent37.com/search/brave` |
 | Composio app integrations | MCP, streamable HTTP | `https://api.agent37.com/mcp/composio` |
-| Perflo paid tools | MCP, streamable HTTP | `https://api.agent37.com/mcp/perflo` |
 
-**LLM and Brave are APIs; Composio and Perflo are MCP servers.** Configure the LLM URL as your
-model client's base URL. Register Composio and Perflo with your MCP client.
+**LLM and Brave are APIs; Composio is an MCP server.** Configure the LLM URL as your
+model client's base URL. Register Composio with your MCP client.
 
 ## Credentials in your instance
 
@@ -42,15 +49,14 @@ receive them from you, does not store them, and does not need to ask for them:
 | `AGENT37_LLM_PROXY_URL` | `https://api.agent37.com/llm/v1` |
 | `AGENT37_BRAVE_PROXY_URL` | `https://api.agent37.com/search/brave` |
 | `AGENT37_COMPOSIO_MCP_URL` | `https://api.agent37.com/mcp/composio` |
-| `AGENT37_PERFLO_MCP_URL` | `https://api.agent37.com/mcp/perflo` |
 | `AGENT37_INSTANCE_ID` | This instance's id |
 
-That token opens all four services. **This applies to any image**, including one you built
+That token opens all three services. **This applies to any image**, including one you built
 yourself from scratch: the platform injects these at container create, not the image.
 
-Those six are the contract, alongside the three switches in [Not using them](#not-using-them). A
+Those five are the contract, alongside the two switches in [Not using them](#not-using-them). A
 container's environment carries other `AGENT37_`-prefixed variables that are runtime internals;
-they change without notice, so build against the six above.
+they change without notice, so build against the five above.
 
 ### Spend workspace credit with the starter token
 
@@ -84,14 +90,6 @@ usage. The token does not contain money, and granting headroom does not add fund
 Both wallet funds and instance headroom must be available for a paid call to succeed.
 
 Run the service examples below **inside the instance**, where the environment variables are set.
-
-```text title="Paste this into your coding agent" wrap theme={null}
-Read https://www.agent37.com/docs/llms-full.txt.
-I want to run my own agent in a custom image, using the managed model and Composio MCP server every instance gets from its environment, with no provider keys.
-Have the entrypoint read AGENT37_LLM_PROXY_URL, AGENT37_COMPOSIO_MCP_URL, and AGENT37_MANAGED_TOKEN from the environment on every boot and configure my agent from them, then publish the image as a template and create an instance from it with a budget.
-Done when my agent, run over exec, answers a question on the managed model and lists its Composio tools.
-My key is in AGENT37_API_KEY.
-```
 
 ## LLM router
 
@@ -133,7 +131,9 @@ curl -sS "$AGENT37_LLM_PROXY_URL/responses" \
 `"default"` is a fast, low-cost model we pick and keep current. To choose another model, replace
 `"default"` with an exact `data[].id` from the model list, using its OpenRouter `provider/model`
 name. Listing models is free. Set `"stream": true` for streaming in either format. Free models
-and models without tool support are rejected, because agents need tools.
+and models without tool support are rejected, because agents need tools. OpenRouter's tools that hand work to a
+second model (`openrouter:advisor`, `openrouter:subagent`, `openrouter:fusion` and
+`openrouter:image_generation`) return `400`.
 
 This model list belongs to the router. The [Agent API model list](https://www.agent37.com/docs/agents-api/models.md) on your
 instance's URL describes the models configured in that instance's agent harness.
@@ -175,7 +175,7 @@ curl -sS https://api.agent37.com/llm/v1/responses \
 
 The cost comes out of the workspace [wallet](https://www.agent37.com/docs/agents-api/billing.md) at the same no-markup rate.
 No instance budget applies on a key, so the wallet balance is the limit, and an empty wallet
-returns `402`. A key's [IP allowlist](https://www.agent37.com/docs/agents-api/concepts.md#two-planes-one-key) applies here too.
+returns `402`. A key's [IP allowlist](https://www.agent37.com/docs/agents-api/concepts.md#api-and-authentication) applies here too.
 
 To run the Codex CLI on the router, add a model provider to `~/.codex/config.toml` and export
 your key as `AGENT37_API_KEY`:
@@ -256,66 +256,6 @@ tools and managing connections bills per tool call, with a batch execute capped 
 > transport and report the server as failed. If your client offers an explicit transport
 > setting, set it to streamable HTTP.
 
-## Paid tools
-
-A pay-per-call MCP server at `$AGENT37_PERFLO_MCP_URL`, same bearer token, streamable HTTP. It
-fronts [Perflo](https://perflo.ai)'s catalog of roughly 490 vendors: web scrapes, people and
-company lookups, enrichment, generation, phone numbers and calls. The agent buys one call at a
-time, typically for a cent. There are no vendor accounts to create, no keys to hold, and no
-subscriptions.
-
-```bash theme={null}
-curl -sS "$AGENT37_PERFLO_MCP_URL" \
-  -H "Authorization: Bearer $AGENT37_MANAGED_TOKEN" \
-  -H "Content-Type: application/json" \
-  -H "Accept: application/json, text/event-stream" \
-  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
-```
-
-Four tools:
-
-| Tool | What it does |
-| - | - |
-| `list_services` | The catalog, with each vendor's slug and exact price. Free to call |
-| `spend` | Describe the job and let Perflo pick the vendor and pay. Priced after the fact |
-| `pay` | Buy from one vendor you named, with a `maxCharge` checked before any money moves |
-| `get_task_result` | Collect what a call bought |
-
-Discovery is free; `spend` and `pay` are the two that cost anything, and each is charged at the
-exact amount Perflo reports, with no markup. The spend draws on the instance
-[budget](https://www.agent37.com/docs/agents-api/budgets.md) and then the workspace wallet, like every managed service, and lands
-under `perflo` in `GET /v1/instances/{id}/usage` and `GET /v1/usage`.
-
-A `spend` answers once its charge is final, which is usually about ten seconds, so the agent sees
-one ordinary tool call rather than a job to poll. A call still running after 240 seconds comes back
-as a task id instead, to collect with `get_task_result` when it finishes.
-
-> [!NOTE]
->
-> Two categories are switched off on purpose, gift cards and one paid-social group, because an
-> agent moving that kind of money on your balance is not what this is for. With those gone the most
-> expensive single call in the catalog is about \$3.50, and a refused call costs nothing.
-
-The `agent37-hermes` and `agent37-openclaw` templates register this server themselves at boot from
-the environment, so their agents simply have the tools. To keep an instance's agent out of paid
-tools entirely, switch them off at create ([Not using them](#not-using-them)). A custom image
-registers the server like any other MCP server:
-
-```json mcp.json theme={null}
-{
-  "mcpServers": {
-    "perflo": {
-      "type": "streamable-http",
-      "url": "https://api.agent37.com/mcp/perflo",
-      "headers": { "Authorization": "Bearer ${AGENT37_MANAGED_TOKEN}" }
-    }
-  }
-}
-```
-
-New instances have the tools already. An instance created before 2026-09-27 needs one
-`POST /v1/instances/{id}/update`, which pulls the current image, and then it does too.
-
 ## Wiring an agent to both
 
 Two config blocks, using [pi](https://pi.dev) as the example. Neither contains a credential;
@@ -363,10 +303,9 @@ template with the managed model already wired.
 
 ## Budgets
 
-Paid calls across all four services debit the workspace wallet within the instance
+Paid calls across all three services debit the workspace wallet within the instance
 [budget](https://www.agent37.com/docs/agents-api/budgets.md). LLM calls pass through the inference cost with no markup;
-Brave calls cost \$0.005 each; billable Composio tool calls cost \$0.000114 each; Perflo passes
-through its reported charge with no markup. Check spend with `GET /v1/instances/{id}/usage`.
+Brave calls cost \$0.005 each; billable Composio tool calls cost \$0.000114 each. Check spend with `GET /v1/instances/{id}/usage`.
 Budget or wallet refusals are a `402`:
 
 ```json theme={null}
@@ -375,6 +314,10 @@ Budget or wallet refusals are a `402`:
 
 `insufficient_balance` is the other `type`, meaning the workspace wallet is empty rather than
 the instance cap being reached.
+
+A `429` with the `type` `balance_held` means the calls already running may use up what is left in
+the wallet or in the instance's budget. Retry when one ends (`Retry-After` is set), or top up to run
+more at once.
 
 > [!WARNING]
 >
@@ -404,8 +347,8 @@ creates at runtime under `/home/node` persist normally across restarts and image
 
 Nothing obliges your image to touch these endpoints. To run on your own model, ignore the proxy
 variables and point your agent at your own provider, as in
-[Build a custom image](https://www.agent37.com/docs/agents-api/custom-image.md#bring-your-own-model-instead). To skip integrations
-or paid tools, leave that MCP server out of your agent's config. Unused endpoints are never billed,
+[Build a custom image](https://www.agent37.com/docs/agents-api/custom-image.md#bring-your-own-model-instead). To skip integrations,
+leave that MCP server out of your agent's config. Unused endpoints are never billed,
 because billing is per call.
 
 On a **stock template**, where we write the agent's config at every boot, the switch is an
@@ -415,7 +358,6 @@ environment variable you set at create:
 | - | - |
 | `AGENT37_MANAGED_PLUGIN_BRAVE_ENABLED` | Managed web search (Brave) |
 | `AGENT37_MANAGED_PLUGIN_COMPOSIO_ENABLED` | Managed [app integrations](https://www.agent37.com/docs/agents-api/integrations.md) (Composio) |
-| `AGENT37_MANAGED_PLUGIN_PERFLO_ENABLED` | [Paid tools](#paid-tools) (Perflo) |
 
 ```bash theme={null}
 curl -X POST https://api.agent37.com/v1/instances \
@@ -423,13 +365,13 @@ curl -X POST https://api.agent37.com/v1/instances \
   -H "Content-Type: application/json" \
   -d '{
     "template": "agent37-hermes",
-    "env": { "AGENT37_MANAGED_PLUGIN_PERFLO_ENABLED": "false" }
+    "env": { "AGENT37_MANAGED_PLUGIN_COMPOSIO_ENABLED": "false" }
   }'
 ```
 
 Set to `false`, the template leaves that server or plugin out, so the agent never sees those tools.
 The other services keep working, and turning one back on is an
-[env edit](https://www.agent37.com/docs/agents-api/instances/edit.md) plus a restart. Leaving all three on costs nothing until the
+[env edit](https://www.agent37.com/docs/agents-api/instances/edit.md) plus a restart. Leaving both on costs nothing until the
 agent calls one.
 
 

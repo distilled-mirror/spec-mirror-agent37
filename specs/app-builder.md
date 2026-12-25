@@ -14,18 +14,18 @@ agent:
 
 > Let your users ask an agent for a web app that keeps data: the agent builds it, gives it its own Postgres with Claimable Neon, and your server publishes it. The user claims the database to keep it.
 
-Someone asks for a guestbook and gets back a live link. Behind it, the agent built the app and gave it its own Postgres database with [Claimable Neon](https://neon.com/docs/reference/claimable-neon), no Neon account or token needed. The database is free for 72 hours, and theirs to keep once they claim it.
-
-This guide is the [website builder](https://www.agent37.com/docs/agents-api/site-builder.md) pattern with a database added: one instance per user, a [public port](https://www.agent37.com/docs/agents-api/public-ports.md) per app, and a publish endpoint in your app, plus a claim flow your server drives through [exec](https://www.agent37.com/docs/agents-api/exec.md).
-
 ```text title="Paste this into your coding agent" wrap theme={null}
-Read https://www.agent37.com/docs/llms-full.txt and https://neon.com/docs/reference/claimable-neon.
+Read https://www.agent37.com/docs/agents-api/app-builder.md and https://neon.com/docs/reference/claimable-neon, and follow the first one.
 I want an app builder: my users ask an agent for a web app that stores data, and get a live public URL back. Every app needs its own Postgres database.
 Create one instance per user with POST /v1/instances (template agent37-hermes, APP_PUBLISH_TOKEN in env, plus budget.credit_micros). Brief the agent to build each app in ~/apps/<slug> on its own port, create its database with `npx -y neon@latest claim create --project-name <slug> --file .env`, run it from a start.sh that post-restart.sh calls, and then call my server to publish it.
 My server checks the token and opens the port with POST /v1/instances/{id}/public-ports. Add a "Claim database" button that runs `npx -y neon@latest claim accept <project-id> --no-open -o json` on the instance with POST /v1/instances/{id}/exec and opens the verification_url it returns.
 Done when the user gets an agent37.app link to a working app, and can claim its database into their own Neon account.
 My key is in AGENT37_API_KEY.
 ```
+
+Someone asks for a guestbook and gets back a live link. Behind it, the agent built the app and gave it its own Postgres database with [Claimable Neon](https://neon.com/docs/reference/claimable-neon), no Neon account or token needed. The database is free for 72 hours, and theirs to keep once they claim it.
+
+This guide is the [website builder](https://www.agent37.com/docs/agents-api/site-builder.md) pattern with a database added: one instance per user, a [public port](https://www.agent37.com/docs/agents-api/public-ports.md) per app, and a publish endpoint in your app, plus a claim flow your server drives through [exec](https://www.agent37.com/docs/agents-api/exec.md).
 
 > [card] [app-builder: this guide as a working app](https://github.com/agent37-platform/examples/tree/main/app-builder)
 >

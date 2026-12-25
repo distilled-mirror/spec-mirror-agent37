@@ -14,6 +14,14 @@ agent:
 
 > Save an instance as a template, then start any number of new instances that already hold its files.
 
+```text title="Paste this into your coding agent" wrap theme={null}
+Read https://www.agent37.com/docs/agents-api/instances/snapshot.md and follow it.
+I want to save an instance I have set up as a template, and start new ones from it.
+Ask me which instance. Ask me what to call the template.
+Done when an instance created from the template has the same files.
+My key is in AGENT37_API_KEY.
+```
+
 ```bash curl wrap theme={null}
 curl -X POST \
   https://api.agent37.com/v1/instances/ab12cd34ef/snapshot \

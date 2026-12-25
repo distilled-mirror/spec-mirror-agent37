@@ -14,6 +14,14 @@ agent:
 
 > Start a stopped instance or wake a sleeping one.
 
+```text title="Paste this into your coding agent" wrap theme={null}
+Read https://www.agent37.com/docs/agents-api/instances/start.md and follow it.
+I want to start a stopped instance, or wake a sleeping one.
+Ask me which instance.
+Done when its status is running.
+My key is in AGENT37_API_KEY.
+```
+
 ```bash curl wrap theme={null}
 curl -X POST \
   https://api.agent37.com/v1/instances/ab12cd34ef/start \

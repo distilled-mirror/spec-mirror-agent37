@@ -14,6 +14,17 @@ agent:
 
 > Move off Cloudflare Sandbox SDK 0.x or Durable Object container wrappers to Agent37, simplify your control plane, and cut compute spend by 67 to 96 percent.
 
+```text title="Paste this into your coding agent" wrap theme={null}
+Read https://www.agent37.com/docs/agents-api/migrate-from-cloudflare-sandbox.md and follow it. Every other page is listed in https://www.agent37.com/docs/llms.txt.
+Migrate my codebase from Cloudflare Sandbox (SDK 0.x getSandbox or SDK 1.0+ ctx.container Durable Objects) to Agent37.
+1. Inventory every Cloudflare Sandbox call site and wrangler.jsonc container binding: getSandbox, ctx.container.start, exec, writeFile, readFile, exposePort, containerSnapshot, R2 mounts, and Durable Object lifecycle handlers.
+2. Build each sandbox Dockerfile into an Agent37 workspace template with npx agent37 templates build . --name <template>.
+3. Keep my Cloudflare Worker (or backend) if it serves other routes, and replace container calls with fetch requests to https://api.agent37.com/v1 (Authorization: Bearer $AGENT37_API_KEY) and https://sandbox.agent37.app/v1/instances/{id}/exec (X-Agent37-Key: $AGENT37_API_KEY).
+4. Replace Durable Object sleep/snapshot management with persistent Agent37 instances using auto_sleep: true and idle_timeout_seconds.
+5. Keep both paths behind one interface until I verify and approve cutover; do not remove R2 buckets or existing container bindings until verified.
+My key is in AGENT37_API_KEY.
+```
+
 Move your sandboxes from Cloudflare Sandbox (either legacy Sandbox SDK 0.x, whose updates end December 31, 2026, or the SDK 1.0+ `ctx.container` Durable Object model) to Agent37. You remove the Workers and Durable Objects orchestration wrapper, lift Cloudflare's 4 vCPU / 12 GiB default size cap (up to 4 vCPU / 32 GB Default and 8 vCPU / 64 GB VM), gain memory-preserving auto-sleep and native SSH, and cut monthly spend by 67 to 96 percent.
 
 ## What you save
@@ -29,17 +40,6 @@ At published list rates for a 2 vCPU / 4 GB sandbox (Cloudflare Containers: \$0.
 | Active 1 hr/day (30 hrs/mo, 10% CPU), asleep the rest | \$1.54/mo | \$0.50/mo | **\$104/mo (67%)** | \$0.77/mo (50% less) |
 
 Excludes the \$5/mo Workers Paid plan, Workers and Durable Objects request/duration charges, and Cloudflare's small monthly included allowances (375 vCPU-minutes, 25 GiB-hours, 200 GB-hours), which only affect tiny hobby usage. See [Agent37 vs Cloudflare Sandbox](https://www.agent37.com/compare/cloudflare) for full pricing assumptions and benchmarks.
-
-```text title="Paste this into your coding agent" wrap theme={null}
-Read https://www.agent37.com/docs/llms.txt and https://www.agent37.com/docs/agents-api/migrate-from-cloudflare-sandbox.
-Migrate my codebase from Cloudflare Sandbox (SDK 0.x getSandbox or SDK 1.0+ ctx.container Durable Objects) to Agent37.
-1. Inventory every Cloudflare Sandbox call site and wrangler.jsonc container binding: getSandbox, ctx.container.start, exec, writeFile, readFile, exposePort, containerSnapshot, R2 mounts, and Durable Object lifecycle handlers.
-2. Build each sandbox Dockerfile into an Agent37 workspace template with npx agent37 templates build . --name <template>.
-3. Keep my Cloudflare Worker (or backend) if it serves other routes, and replace container calls with fetch requests to https://api.agent37.com/v1 (Authorization: Bearer $AGENT37_API_KEY) and https://sandbox.agent37.app/v1/instances/{id}/exec (X-Agent37-Key: $AGENT37_API_KEY).
-4. Replace Durable Object sleep/snapshot management with persistent Agent37 instances using auto_sleep: true and idle_timeout_seconds.
-5. Keep both paths behind one interface until I verify and approve cutover; do not remove R2 buckets or existing container bindings until verified.
-My key is in AGENT37_API_KEY.
-```
 
 ## How Cloudflare Sandbox maps to Agent37
 
@@ -71,7 +71,7 @@ Make sure the Dockerfile's `ENTRYPOINT` or `CMD` stays running (use `CMD ["sleep
 
 ## 2. Drop in a Worker-compatible Agent37 client
 
-Because Agent37 uses plain `fetch`, the exact same client works inside Cloudflare Workers, Node.js, Bun, or Deno with zero Node-only dependencies (and Python backends can copy the [one-file Python client](https://www.agent37.com/docs/python-sdk)):
+Because Agent37 uses plain `fetch`, the exact same client works inside Cloudflare Workers, Node.js, Bun, or Deno with zero Node-only dependencies (and Python backends can copy the [one-file Python client](https://www.agent37.com/docs/python-sdk.md)):
 
 ```typescript agent37.ts (Works in Cloudflare Workers and Node) theme={null}
 const API = "https://api.agent37.com/v1";

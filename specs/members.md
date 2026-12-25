@@ -14,6 +14,14 @@ agent:
 
 > Invite, list, and remove the people who share a workspace, its wallet, and its instances.
 
+```text title="Paste this into your coding agent" wrap theme={null}
+Read https://www.agent37.com/docs/agents-api/members.md and follow it.
+I want to invite someone to my Agent37 workspace.
+Ask me for their email and whether they are an admin or a user.
+Done when the invitation shows as pending in the members list.
+My key is in AGENT37_API_KEY.
+```
+
 A workspace is the account: it owns the API keys, the [wallet](https://www.agent37.com/docs/agents-api/billing.md), and every instance. Members are the people who share it, and these endpoints manage them with the same workspace key you use everywhere else. The dashboard manages the same list under **Team**.
 
 | Method | Path | Returns |
@@ -87,6 +95,8 @@ console.log(await response.json());
 
 `id` is the invitation's id, which `DELETE /v1/members/{id}` takes to revoke it. Inviting someone who is already a member, or who already has a pending invitation, returns `409`.
 
+When someone invited here as an `admin` accepts, the workspace owner gets an email naming them.
+
 ## List members
 
 `GET /v1/members` returns everyone in the workspace plus every invitation nobody has accepted yet.
@@ -153,6 +163,7 @@ Acts once: repeating the call returns `404 not_found`, and so does an id from an
 | `402` | `insufficient_balance` | An invite from a workspace made by [`POST /v1/signup`](https://www.agent37.com/docs/agents-api/signup) whose wallet has not been funded yet. |
 | `404` | `not_found` | No member or pending invitation with that id in this workspace. |
 | `409` | `forbidden` | Already a member, already invited, or the workspace's last admin. |
+| `429` | `rate_limited` | More than 50 invitations sent in a day. |
 
 
 This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

@@ -12,9 +12,17 @@ agent:
 
 # REST API reference
 
-> Find endpoints, request examples, response fields, and authentication details.
+> Endpoints, request examples, response fields, and authentication for Agent37 Cloud sandboxes.
 
-Use the **Sandbox API** to create and manage persistent sandboxes for code, services, and agents. The **Agent API** is an optional capability provided by agent templates for conversations and tools inside an instance.
+```text title="Paste this into your coding agent" wrap theme={null}
+Read https://www.agent37.com/docs/agents-api/overview.md and follow it.
+I want to use the Agent37 API from my code.
+Ask me what I am building, then read the pages of the endpoints it needs.
+Done when my code makes those calls and they work.
+My key is in AGENT37_API_KEY.
+```
+
+The Agent37 Cloud API is plain HTTPS and JSON with no required SDK. Create sandboxes, run commands, manage templates, configure networking, and read billing from any language.
 
 Start with [Create an instance](https://www.agent37.com/docs/agents-api/instances/create.md) for a request you can copy, or follow the [Quickstart](https://www.agent37.com/docs/quickstart.md) to create a sandbox, run a command, and reach a service.
 
@@ -22,34 +30,27 @@ Request examples include required and optional fields in curl, Python, and Node.
 
 ## Sandbox API
 
-Manage instances, choose templates, run commands, and route services through HTTPS.
-
 | Resource | Reference |
 | - | - |
 | Instances | [Create, list, inspect, and delete](https://www.agent37.com/docs/agents-api/instances.md), [instance object](https://www.agent37.com/docs/agents-api/instances/object.md) |
-| Lifecycle | [Stop](https://www.agent37.com/docs/agents-api/instances/stop.md), [start](https://www.agent37.com/docs/agents-api/instances/start.md), [restart](https://www.agent37.com/docs/agents-api/instances/restart.md), [update](https://www.agent37.com/docs/agents-api/instances/update.md), [resize](https://www.agent37.com/docs/agents-api/instances/resize.md), [fork](https://www.agent37.com/docs/agents-api/instances/fork.md) |
+| Lifecycle | [Stop](https://www.agent37.com/docs/agents-api/instances/stop.md), [start](https://www.agent37.com/docs/agents-api/instances/start.md), [sleep](https://www.agent37.com/docs/agents-api/instances/sleep.md), [restart](https://www.agent37.com/docs/agents-api/instances/restart.md), [update](https://www.agent37.com/docs/agents-api/instances/update.md), [resize](https://www.agent37.com/docs/agents-api/instances/resize.md), [fork](https://www.agent37.com/docs/agents-api/instances/fork.md), [snapshot](https://www.agent37.com/docs/agents-api/instances/snapshot.md) |
 | Backups | [List](https://www.agent37.com/docs/agents-api/instances/list-backups.md), [create](https://www.agent37.com/docs/agents-api/instances/create-backup.md), [restore](https://www.agent37.com/docs/agents-api/instances/restore.md) |
-| Templates | [System catalog and your own images](https://www.agent37.com/docs/agents-api/templates.md) |
+| Execution | [Run commands](https://www.agent37.com/docs/agents-api/exec.md), [SSH](https://www.agent37.com/docs/agents-api/ssh.md) |
+| Templates | [System catalog, cloud builds, and custom images](https://www.agent37.com/docs/agents-api/templates.md) |
 | Networking | [Instance and preview URLs](https://www.agent37.com/docs/agents-api/urls.md), [public ports](https://www.agent37.com/docs/agents-api/public-ports.md), [custom domains](https://www.agent37.com/docs/agents-api/domains.md) |
-| Execution | [Run commands](https://www.agent37.com/docs/agents-api/exec.md), [scheduled runs](https://www.agent37.com/docs/agents-api/crons.md), [SSH](https://www.agent37.com/docs/agents-api/ssh.md) |
-| Operations | [Logs](https://www.agent37.com/docs/agents-api/logs.md), [metrics](https://www.agent37.com/docs/agents-api/metrics.md), [webhooks](https://www.agent37.com/docs/agents-api/webhooks.md), [budgets](https://www.agent37.com/docs/agents-api/budgets.md), [integrations](https://www.agent37.com/docs/agents-api/integrations.md) |
-| Account | [Sign up](https://www.agent37.com/docs/agents-api/signup.md), [wallet and top-ups](https://www.agent37.com/docs/agents-api/billing.md#wallet-endpoints), [members](https://www.agent37.com/docs/agents-api/members.md), [feedback](https://www.agent37.com/docs/agents-api/feedback.md) |
+| Observability | [Logs](https://www.agent37.com/docs/agents-api/logs.md), [metrics](https://www.agent37.com/docs/agents-api/metrics.md), [webhooks](https://www.agent37.com/docs/agents-api/webhooks.md) |
+| Account & billing | [Billing and wallet](https://www.agent37.com/docs/agents-api/billing.md), [sign up](https://www.agent37.com/docs/agents-api/signup.md), [members](https://www.agent37.com/docs/agents-api/members.md), [feedback](https://www.agent37.com/docs/agents-api/feedback.md), [errors](https://www.agent37.com/docs/agents-api/errors.md) |
 
-## Agent API
+## Authentication
 
-These endpoints are provided by the gateway in agent templates. A custom image or web app does not need to provide a chat API.
+See [Core concepts](https://www.agent37.com/docs/agents-api/concepts.md#api-and-authentication) for base URLs, `Authorization: Bearer` vs `X-Agent37-Key` headers, and IP allowlists. No key yet? [`POST /v1/signup`](https://www.agent37.com/docs/agents-api/signup) creates a workspace and key in one unauthenticated call.
 
-| Resource | Reference |
-| - | - |
-| Conversations | [Send a message](https://www.agent37.com/docs/agents-api/chat.md), [streaming](https://www.agent37.com/docs/agents-api/streaming.md), [sessions](https://www.agent37.com/docs/agents-api/sessions.md) |
-| Agent environment | [Models](https://www.agent37.com/docs/agents-api/models.md), [files](https://www.agent37.com/docs/agents-api/files.md), [health and version](https://www.agent37.com/docs/agents-api/health.md) |
-| Browser and desktop | [Hermes with a desktop](https://www.agent37.com/docs/agents-api/desktop.md) |
+Building with a coding agent? Connect the [docs MCP server and agent skill](https://www.agent37.com/docs/agent-skill-and-mcp.md).
 
-## Authentication and shared reference
+## Optional add-ons
 
-See [Core concepts](https://www.agent37.com/docs/agents-api/concepts.md#two-planes-one-key) for the base URLs and authentication headers for each API. For costs and failures, use [Billing](https://www.agent37.com/docs/agents-api/billing.md) and [Errors](https://www.agent37.com/docs/agents-api/errors.md). No key yet? [`POST /v1/signup`](https://www.agent37.com/docs/agents-api/signup) creates a workspace and a key in one unauthenticated call.
-
-Building with a coding agent? [Give it the documentation](https://www.agent37.com/docs/for-agents.md).
+* **Managed services:** Per-instance [budgets](https://www.agent37.com/docs/agents-api/budgets.md) for the managed LLM router and Brave Search, [app integrations](https://www.agent37.com/docs/agents-api/integrations.md) via Composio, and scheduled [crons](https://www.agent37.com/docs/agents-api/crons.md).
+* **Agent template API:** Prebuilt harness templates (`agent37-hermes`, `agent37-openclaw`, `agent37-claude-code`, and others) expose a gateway on port `3737` for [chat](https://www.agent37.com/docs/agents-api/chat.md), [streaming](https://www.agent37.com/docs/agents-api/streaming.md), [sessions](https://www.agent37.com/docs/agents-api/sessions.md), [models](https://www.agent37.com/docs/agents-api/models.md), [files](https://www.agent37.com/docs/agents-api/files.md), and [health](https://www.agent37.com/docs/agents-api/health.md). Plain sandboxes (`agent37-base`) and custom images do not require or serve this API.
 
 
 This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

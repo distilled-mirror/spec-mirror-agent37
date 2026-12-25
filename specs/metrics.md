@@ -14,6 +14,14 @@ agent:
 
 > Fetch an instance's CPU, memory, and disk history to see whether it is sized right, spot leaks, and know before it hits a limit.
 
+```text title="Paste this into your coding agent" wrap theme={null}
+Read https://www.agent37.com/docs/agents-api/metrics.md and follow it.
+I want to know whether my instance is the right size.
+Ask me which instance. Read its CPU, memory, and disk history.
+Done when you tell me to make it bigger, make it smaller, or leave it.
+My key is in AGENT37_API_KEY.
+```
+
 `GET /v1/instances/{id}/metrics` returns up to 14 days of resource history: CPU cores in use, memory bytes, and disk bytes, sampled about once a minute on the host, alongside the instance's configured limits. Where [logs](https://www.agent37.com/docs/agents-api/logs.md) answer "what did it print", metrics answer "is it running out of something": a memory line creeping toward its limit, CPU pinned at the cap, or a disk filling up.
 
 Samples start landing a couple of minutes after an instance first runs, so a just-created instance answers `200` with empty series at first. While an instance is `sleeping` or `stopped` there is no live container to measure: CPU and memory show gaps for those periods, and only disk keeps reporting.

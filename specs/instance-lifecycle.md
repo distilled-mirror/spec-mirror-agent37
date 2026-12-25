@@ -14,6 +14,14 @@ agent:
 
 > Understand persistence, lifecycle changes, and boot hooks.
 
+```text title="Paste this into your coding agent" wrap theme={null}
+Read https://www.agent37.com/docs/agents-api/instance-lifecycle.md and follow it.
+I want my program to come back by itself every time my instance boots.
+Ask me which instance. Ask me what to run, start it now over exec, and put it in ~/.agent37/hooks/post-restart.sh.
+Done when it is running again after a restart.
+My key is in AGENT37_API_KEY.
+```
+
 Six calls control whether the instance's computer is running, which image it runs, and how big it is. Each is a `POST` to a subpath; `stop`, `start`, [`sleep`](https://www.agent37.com/docs/agents-api/instances/sleep), and `restart` take no body, `update` takes an optional `template` version, and `resize` takes the new size. They acknowledge the new state only, returning `{ id, status }` (`update` adds nullable `image_ref`, `image_digest`, and `template_revision`; `resize` adds `resources`); `GET` the instance for its full representation. `start` and `resize` answer `202` instead of `200` when they moved the instance to another host and the move is still finishing (`status` still `starting`/`updating`); poll `GET` until it reads `running`, or register a [webhook](https://www.agent37.com/docs/agents-api/webhooks.md) to be sent every status change.
 
 The whole disk persists, like a VM. Files anywhere on the filesystem, installed packages, edited config, connected accounts: all of it survives `stop`, `start`, `restart`, and `resize`, and rides along if the platform ever moves the instance between hosts. The one exception is `update`, which resets the operating system layer to the fresh image while keeping your data (the image user's home folder, `/home/node` on every system template, or the folder you set with [`mount_path`](https://www.agent37.com/docs/agents-api/instances/create#request-body)); a [boot hook](https://www.agent37.com/docs/agents-api/instance-lifecycle.md#boot-hooks) can put back what it resets. Writes outside that directory share a 10 GB operating-system layer separate from the instance's billed disk. In-memory state is lost whenever the container is recreated; anything that must outlive a restart belongs in a file.

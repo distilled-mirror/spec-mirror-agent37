@@ -12,9 +12,17 @@ agent:
 
 # Managed services & budgets
 
-> Control each instance's spending on the LLM router, Brave Search, Composio, and Perflo through one budget and workspace wallet.
+> Control each instance's spending on the LLM router, Brave Search, and Composio through one budget and workspace wallet.
 
-Every instance is created with managed credentials for four services: the LLM router, web search (Brave), app integrations (Composio), and paid tools (Perflo). Managed calls route and meter through Agent37, so there are no provider or integration keys for you to manage. See [Managed services](https://www.agent37.com/docs/agents-api/managed-services.md) for HTTP and MCP examples, including custom-image setup.
+```text title="Paste this into your coding agent" wrap theme={null}
+Read https://www.agent37.com/docs/agents-api/budgets.md and follow it.
+I want to cap what an instance can spend on the managed model, web search, and app tools.
+Ask me which instance. Ask me for the monthly cap.
+Done when reading its budget back shows the cap.
+My key is in AGENT37_API_KEY.
+```
+
+Every instance is created with managed credentials for three services: the LLM router, web search (Brave), and app integrations (Composio). Managed calls route and meter through Agent37, so there are no provider or integration keys for you to manage. See [Managed services](https://www.agent37.com/docs/agents-api/managed-services.md) for HTTP and MCP examples, including custom-image setup.
 
 Each paid managed call is metered at cost against your workspace wallet, and a per-instance budget caps how much each instance can spend.
 
@@ -25,7 +33,6 @@ Each paid managed call is metered at cost against your workspace wallet, and a p
 | Managed LLM | OpenRouter or OpenAI inference cost, passed through with no Agent37 markup |
 | Web search (Brave) | \$0.005 per call (5,000 micros) |
 | Composio | \$0.000114 per call (114 micros) |
-| Perflo paid tools | Reported charge, passed through with no markup; discovery is free |
 
 All money fields are integer micros: USD x 1,000,000, so \$1.00 is `1000000`. Managed spend debits the workspace wallet, the same wallet that pays for compute. Top it up at [agent37.com/dashboard/cloud/billing](https://www.agent37.com/dashboard/cloud/billing).
 
@@ -316,7 +323,7 @@ Total managed spend for the month.
 
 **by\_integration** `object`
 
-Per-service breakdown. `llm` carries `cost_micros`, `calls`, `input_tokens`, and `output_tokens`; `brave`, `composio`, and `perflo` carry `cost_micros` and `calls`. `perflo` is [paid tools](https://www.agent37.com/docs/agents-api/managed-services.md#paid-tools).
+Per-service breakdown. `llm` carries `cost_micros`, `calls`, `input_tokens`, and `output_tokens`; `brave`, `composio`, and `perflo` carry `cost_micros` and `calls`. `perflo` is spend on paid tools, which are no longer available.
 
 ```bash curl wrap theme={null}
 curl -X GET \

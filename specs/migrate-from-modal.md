@@ -14,6 +14,17 @@ agent:
 
 > Move persistent Linux CPU sandboxes off Modal's 3x sandbox multiplier and 24-hour cap to Agent37, cutting CPU sandbox spend by 93 to 97 percent.
 
+```text title="Paste this into your coding agent" wrap theme={null}
+Read https://www.agent37.com/docs/agents-api/migrate-from-modal.md and follow it. Every other page is listed in https://www.agent37.com/docs/llms.txt.
+Migrate my codebase's CPU sandboxes from Modal Sandboxes to Agent37 while leaving any Modal GPU functions or inference endpoints on Modal.
+1. Inventory every modal.Sandbox call site (Sandbox.create, Sandbox.from_id, sb.exec, sb.tunnels, snapshot_filesystem, snapshot_directory, Exit Snapshots, modal.Image, modal.Volume, modal.Secret, sb.terminate).
+2. Convert modal.Image definitions into a Dockerfile and build them as Agent37 workspace templates with npx agent37 templates build . --name <template>.
+3. Add a thin Agent37 Python or TypeScript client calling https://api.agent37.com/v1 (Authorization: Bearer $AGENT37_API_KEY) and https://sandbox.agent37.app/v1/instances/{id}/exec (X-Agent37-Key: $AGENT37_API_KEY).
+4. Replace 24-hour session rollover and Exit Snapshot restore loops with persistent Agent37 instances using auto_sleep: true and idle_timeout_seconds.
+5. Keep both providers behind one module until I verify and approve cutover; do not delete Modal Volumes or revoke Modal tokens.
+My key is in AGENT37_API_KEY.
+```
+
 **Keep GPU inference, training, and serverless Python functions on Modal; move your persistent Linux CPU agent sandboxes to Agent37.** Modal bills sandboxes at 3x its base Function rate, caps each sandbox at 24 hours, and charges \$0.04/GiB for egress past included allowances. Moving CPU sandboxes to Agent37 removes the 24-hour ceiling, gives every sandbox a persistent disk and native SSH, and cuts recurring sandbox spend by 93 to 97 percent.
 
 ## What you save
@@ -27,17 +38,6 @@ At published list rates for a 2 vCPU / 4 GB sandbox (Modal Sandbox: \$0.00003942
 | Active 1 hr/day (30 hrs/mo), asleep the rest | \$7.14/mo | \$0.50/mo | **\$664/mo (93%)** | \$0.77/mo (89% less) |
 
 Excludes Modal's Team plan fee (\$250/mo), region-pinning multipliers (1.15x to 1.75x), and egress charges (\$0.04/GiB past plan allowance), as well as Starter's \$30/mo credit. See [Agent37 vs Modal](https://www.agent37.com/compare/modal) for full pricing assumptions and benchmarks.
-
-```text title="Paste this into your coding agent" wrap theme={null}
-Read https://www.agent37.com/docs/llms.txt and https://www.agent37.com/docs/agents-api/migrate-from-modal.
-Migrate my codebase's CPU sandboxes from Modal Sandboxes to Agent37 while leaving any Modal GPU functions or inference endpoints on Modal.
-1. Inventory every modal.Sandbox call site (Sandbox.create, Sandbox.from_id, sb.exec, sb.tunnels, snapshot_filesystem, snapshot_directory, Exit Snapshots, modal.Image, modal.Volume, modal.Secret, sb.terminate).
-2. Convert modal.Image definitions into a Dockerfile and build them as Agent37 workspace templates with npx agent37 templates build . --name <template>.
-3. Add a thin Agent37 Python or TypeScript client calling https://api.agent37.com/v1 (Authorization: Bearer $AGENT37_API_KEY) and https://sandbox.agent37.app/v1/instances/{id}/exec (X-Agent37-Key: $AGENT37_API_KEY).
-4. Replace 24-hour session rollover and Exit Snapshot restore loops with persistent Agent37 instances using auto_sleep: true and idle_timeout_seconds.
-5. Keep both providers behind one module until I verify and approve cutover; do not delete Modal Volumes or revoke Modal tokens.
-My key is in AGENT37_API_KEY.
-```
 
 ## How Modal Sandboxes map to Agent37
 
@@ -83,7 +83,7 @@ Put installed packages and app files outside `$HOME` (`/usr/local`, `/opt`, or `
 
 ## 2. Drop in a small Python or TypeScript client
 
-Agent37 is plain HTTPS with two hosts: `https://api.agent37.com/v1` (`Authorization: Bearer`) for lifecycle operations and `https://sandbox.agent37.app/v1` (`X-Agent37-Key`) for `exec`. Drop this small client into your repo (or start from the [one-file Python client](https://www.agent37.com/docs/python-sdk)):
+Agent37 is plain HTTPS with two hosts: `https://api.agent37.com/v1` (`Authorization: Bearer`) for lifecycle operations and `https://sandbox.agent37.app/v1` (`X-Agent37-Key`) for `exec`. Drop this small client into your repo (or start from the [one-file Python client](https://www.agent37.com/docs/python-sdk.md)):
 
 ```python agent37.py theme={null}
 import base64

@@ -14,6 +14,14 @@ agent:
 
 > Name an image once, then create every instance from that name.
 
+```text title="Paste this into your coding agent" wrap theme={null}
+Read https://www.agent37.com/docs/agents-api/templates.md and follow it.
+I want to create instances from my own Docker image.
+Ask me whether the image is already in a registry or needs building from my Dockerfile, then register it as a template.
+Done when an instance created from that template is running my image.
+My key is in AGENT37_API_KEY.
+```
+
 A template is a named image, plus (optionally) the port its main service listens on. Instances are always created from template names: pass `template` on [`POST /v1/instances`](https://www.agent37.com/docs/agents-api/instances), or omit it for the default `agent37-base`. Direct image references are rejected with `400 invalid_request`; register a template first, then pass its name.
 
 ```bash curl wrap theme={null}
@@ -1065,6 +1073,7 @@ Last update time in epoch seconds. `null` for system templates.
 | `404` | `not_found` | Unknown template name or build id; a pinned `GET` for an unpublished version or revision; repeat `DELETE` |
 | `409` | `template_conflict` | Create or rename onto a name that already exists |
 | `409` | `build_conflict` | A build `start` on a build that already started, or while ten builds are already running in your workspace |
+| `429` | `rate_limited` | A template create or `image_ref` change while ten images from outside registries are already being copied for your workspace |
 | `502` | `image_ingest_failed` | The copy into private storage failed for a reason on our side; retry, or [contact support](mailto:support@agent37.com) |
 | `503` | `try_again` | A build `start` that could not get a build machine; the build is `failed`, so retry on a new build |
 

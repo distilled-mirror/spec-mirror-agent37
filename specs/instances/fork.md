@@ -14,6 +14,14 @@ agent:
 
 > Copy an instance into an independent instance with its own id, URLs, budget, and billing.
 
+```text title="Paste this into your coding agent" wrap theme={null}
+Read https://www.agent37.com/docs/agents-api/instances/fork.md and follow it.
+I want a copy of an instance, with everything on its disk.
+Ask me which instance.
+Done when the copy is running and you give me its id and URL.
+My key is in AGENT37_API_KEY.
+```
+
 ```bash curl wrap theme={null}
 curl -X POST \
   https://api.agent37.com/v1/instances/ab12cd34ef/fork \

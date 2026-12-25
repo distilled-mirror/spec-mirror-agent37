@@ -14,6 +14,14 @@ agent:
 
 > Browser use and computer use on Agent37: the stock agent drives a headless browser, and one cloud build gives it a full desktop you can watch live and take over.
 
+```text title="Paste this into your coding agent" wrap theme={null}
+Read https://www.agent37.com/docs/agents-api/desktop.md and follow it.
+I want to watch my agent use a browser and take over when it needs me.
+Build https://github.com/agent37-platform/examples/tree/main/custom-images/hermes-vnc-desktop with npx agent37 templates build . --name hermes-vnc-desktop --default-port 3737, create an instance from that template with a budget, mint a signed URL for port 6901, and open it at /vnc.html.
+Done when I can see the agent's browser move while it answers a chat turn.
+My key is in AGENT37_API_KEY.
+```
+
 The stock `agent37-hermes` template includes a headless browser: the agent opens pages, clicks, fills forms, and reads what comes back. Build the desktop recipe and the same browser runs on a screen you can open in a tab, watch live, and take control of when a site needs a human. Other templates include different tools; a browser is not installed on every instance.
 
 | You want | Use |
@@ -21,19 +29,12 @@ The stock `agent37-hermes` template includes a headless browser: the agent opens
 | The agent to work on websites on its own | `agent37-hermes`, nothing to set up |
 | To watch it work, and take over the mouse and keyboard | The [desktop template](#add-a-desktop), one cloud build |
 | A full Linux desktop for my own automation harness, plus Docker | [`agent37-ubuntu` with `"type": "vm"`](https://www.agent37.com/docs/agents-api/vm-instances), including XFCE and Firefox on port `6080` |
+| A Linux desktop a person uses live, with sound and a microphone | [Stream a Linux desktop](https://www.agent37.com/docs/agents-api/stream-desktop.md) |
 | An Android phone with ADB and a live screen | [`agent37-android` with `"type": "vm"`](https://www.agent37.com/docs/agents-api/android) |
 
 On the Ubuntu VM, your harness can install Chrome and its own screenshot, click, typing, and
 recording tools. Agent37 provides the machine, desktop, exec, and SSH; it does not bundle a
 general desktop-control SDK or session recording service.
-
-```text title="Paste this into your coding agent" wrap theme={null}
-Read https://www.agent37.com/docs/llms-full.txt.
-I want to watch my agent use a browser and take over when it needs me.
-Build https://github.com/agent37-platform/examples/tree/main/custom-images/hermes-vnc-desktop with npx agent37 templates build . --name hermes-vnc-desktop --default-port 3737, create an instance from that template with a budget, mint a signed URL for port 6901, and open it at /vnc.html.
-Done when I can see the agent's browser move while it answers a chat turn.
-My key is in AGENT37_API_KEY.
-```
 
 ## Browsing with no screen
 

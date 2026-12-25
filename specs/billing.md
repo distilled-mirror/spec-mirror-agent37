@@ -14,6 +14,14 @@ agent:
 
 > Rates, the prepaid wallet, and volume discounts: with a minimum monthly spend, disk goes as low as $0.02 per GB per month and CPU and RAM rates are negotiable.
 
+```text title="Paste this into your coding agent" wrap theme={null}
+Read https://www.agent37.com/docs/agents-api/billing.md and follow it.
+I want to know what Agent37 costs me.
+Read my balance and my usage for the last 30 days. If I plan to run something new, ask me what and price it from the rates on that page.
+Done when you give me one monthly number and how you got it.
+My key is in AGENT37_API_KEY.
+```
+
 Billing is prepaid. You top up one workspace wallet in the dashboard, and everything draws from it: instance compute and managed usage.
 
 ## How the balance works
@@ -64,7 +72,7 @@ If a renewal payment fails, the workspace keeps the 3,200 GB limit while the car
 
 For workspaces that need fast starts every time. On a Performance account, new instances start faster and more consistently, and sleeping instances wake faster. It covers every instance in the workspace, on any tier, and is a paid add-on priced per account.
 
-To ask for one, click **Request** next to Performance account on the [Billing page](https://www.agent37.com/dashboard/cloud/billing) to chat with us, or email [vishnu@agent37.com](mailto:vishnu@agent37.com).
+To ask for one, click **Request** next to Performance account on the [Billing page](https://www.agent37.com/dashboard/cloud/billing) to chat with us, or email [support@agent37.com](mailto:support@agent37.com).
 
 Performance accounts and [Performance instances](#default-and-performance-instances) are separate: the account setting speeds up starts and wakes across the workspace, and a Performance instance runs on cores held for that one instance.
 
@@ -120,7 +128,7 @@ VM and Performance instances boot a kernel, so a create takes longer than a defa
 | Disk | \$0.08 per GB per month | **As low as \$0.02 per GB per month**, 75% off |
 | vCPU and RAM, on every [instance type](#default-and-performance-instances) | \$0.80 per vCPU, \$0.70 per GB per month | By agreement |
 
-Email [vishnu@agent37.com](mailto:vishnu@agent37.com) or [book a call](https://cal.com/team/agent37/cloud) with your expected monthly spend.
+Email [support@agent37.com](mailto:support@agent37.com) or [book a call](https://cal.com/team/agent37/cloud) with your expected monthly spend.
 
 ## Per-minute metering
 
@@ -147,7 +155,7 @@ The monthly price is the rate; the wallet is metered per minute (the monthly pri
 
 **Sleep and stop cut the rate; delete ends it.** An instance bills for as long as it exists, but only for what it holds. Stopping (or [auto-sleep](https://www.agent37.com/docs/agents-api/instance-auto-sleep.md)) releases CPU and RAM and keeps the disk, so parked time bills disk alone. An auto-sleep instance that spends most of its life asleep costs mostly its disk, about \$0.32 per month at the default 4 GB. Deleting an instance settles the final window and billing stops.
 
-**The meter settles behind the scenes.** Whole minutes are billed at every lifecycle transition and, for an instance left untouched, at least every two hours; you never see a per-minute charge on an API call. Each debit lands in the [ledger](#ledger-and-spend-visibility) as a metered compute entry.
+**The meter settles behind the scenes.** Usage is billed at every lifecycle transition and, for an instance left untouched, at least every two hours; you never see a per-minute charge on an API call. Time awake is billed by the started minute, and time asleep or stopped for exactly as long as it lasted. Each debit lands in the [ledger](#ledger-and-spend-visibility) as a metered compute entry.
 
 ## Automatic top-up
 
@@ -340,7 +348,7 @@ Everything spent in the window, in USD millionths.
 
 **by\_integration** `object`
 
-`compute`, `llm`, `brave`, `composio`, and `perflo`, each with `cost_micros`. `compute` also carries `cpu_micros`, `memory_micros`, `disk_micros`, and `awake_minutes`, and `llm` carries `calls`, `input_tokens`, and `output_tokens`. `perflo` is [paid tools](https://www.agent37.com/docs/agents-api/managed-services.md#paid-tools).
+`compute`, `llm`, `brave`, `composio`, and `perflo`, each with `cost_micros`. `compute` also carries `cpu_micros`, `memory_micros`, `disk_micros`, and `awake_minutes`, and `llm` carries `calls`, `input_tokens`, and `output_tokens`. `perflo` is spend on paid tools, which are no longer available.
 
 **by\_model** `array`
 

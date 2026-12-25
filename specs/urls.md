@@ -14,6 +14,14 @@ agent:
 
 > Reach the software running inside an instance over HTTPS, at instance and preview URLs you can derive from the instance id.
 
+```text title="Paste this into your coding agent" wrap theme={null}
+Read https://www.agent37.com/docs/agents-api/urls.md and follow it.
+I want to open something running on my instance in my browser.
+Ask me which instance. Ask me which port, then mint a signed URL for it.
+Done when you give me a link that opens it.
+My key is in AGENT37_API_KEY.
+```
+
 Every instance with a default port is reachable at `https://{instanceId}.agent37.app`. The instance id is the DNS label, so instance `ab12cd34ef` lives at `https://ab12cd34ef.agent37.app`: you can construct the URL from the id alone, with no lookup step.
 
 An instance needs no public IP address. Every port it listens on has its own HTTPS URL, and the platform edge checks your key. A [signed URL](#browser-access-with-signed-urls) opens a port in a browser, a [public port](https://www.agent37.com/docs/agents-api/public-ports.md) serves one of your own ports without any key, and a [custom domain](https://www.agent37.com/docs/agents-api/domains.md) serves all of them under your own domain. [SSH](https://www.agent37.com/docs/agents-api/ssh.md) takes the same path: the stream travels over a WebSocket to the instance's SSH port.

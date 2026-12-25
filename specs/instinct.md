@@ -14,19 +14,13 @@ agent:
 
 > A personal assistant your users text: its own computer on Agent37, its own iMessage line, inbox, and calls through Inkbox, and reminders that text them first.
 
-[Instinct](https://instinct.com) is an assistant you text instead of an app you open: it has its own phone line and email address, runs errands on its own computer, and texts you first. This guide builds that product on Agent37: one persistent computer per user running Hermes (asleep between conversations), one [Inkbox](https://inkbox.ai) identity per user for iMessage, email, and calls, and a small web workspace for chat, reminders, memory, connected apps, and the assistant's persona.
-
 ```text title="Paste this into your coding agent" wrap theme={null}
-Read https://www.agent37.com/docs/llms-full.txt and https://inkbox.ai/docs/llms.txt.
+Read https://www.agent37.com/docs/agents-api/instinct.md and https://inkbox.ai/docs/llms.txt, and follow the first one.
 I want a texting assistant: each user gets their own agent they text on iMessage, email, and call, which remembers them and texts them first.
 On signup: ask for the user's mobile number and email address, POST /v1/instances (agent37-hermes, user set to my user id, public_ports [{port: 8765}], auto_sleep true, budget.credit_micros, a notify token in env), create the user's Inkbox identity, put phone and incoming mail in whitelist mode with one allow rule for the number and one for the address, mint a key scoped to it, install and bootstrap the Inkbox Hermes plugin over POST /v1/instances/{id}/exec with INKBOX_PUBLIC_URL set to the 8765 public-port URL, write ~/.hermes/SOUL.md (persona, "you can schedule follow-ups with agent37 cron", how to text the owner), restart, and show the QR code from Inkbox's triage-number. Add a web workspace: streamed chat, reminders on /v1/instances/{id}/crons, memory files, and connectors on /v1/instances/{id}/integrations.
 Done when a text from my phone gets a reply, and a reminder the agent scheduled itself texts me.
 My keys are in AGENT37_API_KEY and INKBOX_ADMIN_KEY.
 ```
-
-> [card] [instinct: this guide as a working app](https://github.com/agent37-platform/examples/tree/main/instinct)
->
-> Signup that provisions the computer and the phone line in about a minute, a "Start texting" screen with the QR code, and a warm-paper workspace with chat, reminders, memory, connectors, and persona. Express plus vanilla JS, no build step. Clone it, add both keys, `npm start`.
 
 ![The instinct example app: a warm-paper workspace showing the Reminders page](https://mintcdn.com/agent37/vM1PvO9h5WwOxETz/images/instinct-app.webp?fit=max\&auto=format\&n=vM1PvO9h5WwOxETz\&q=85\&s=1e0a8634dda0dd19e5af2723745bab80)
 
@@ -37,6 +31,12 @@ The instinct example: reminders Juniper set for itself, beside the ones you set.
 </video>
 
 Walkthrough: sign up, start texting Wren, let it set its own reminder, and tour the workspace.
+
+[Instinct](https://instinct.com) is an assistant you text instead of an app you open: it has its own phone line and email address, runs errands on its own computer, and texts you first. This guide builds that product on Agent37: one persistent computer per user running Hermes (asleep between conversations), one [Inkbox](https://inkbox.ai) identity per user for iMessage, email, and calls, and a small web workspace for chat, reminders, memory, connected apps, and the assistant's persona.
+
+> [card] [instinct: this guide as a working app](https://github.com/agent37-platform/examples/tree/main/instinct)
+>
+> Signup that provisions the computer and the phone line in about a minute, a "Start texting" screen with the QR code, and a warm-paper workspace with chat, reminders, memory, connectors, and persona. Express plus vanilla JS, no build step. Clone it, add both keys, `npm start`.
 
 ## Your server owns the phone line
 

@@ -14,6 +14,14 @@ agent:
 
 > Apply a template image while preserving the data on the instance's disk.
 
+```text title="Paste this into your coding agent" wrap theme={null}
+Read https://www.agent37.com/docs/agents-api/instances/update.md and follow it.
+I want to move an instance to the current image of its template and keep its data.
+Ask me which instance. Tell me what the update resets, and wait for my yes.
+Done when its status is running and you show me the new image_ref.
+My key is in AGENT37_API_KEY.
+```
+
 ```bash curl wrap theme={null}
 curl -X POST \
   https://api.agent37.com/v1/instances/ab12cd34ef/update \

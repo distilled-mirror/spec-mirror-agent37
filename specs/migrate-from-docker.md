@@ -14,12 +14,8 @@ agent:
 
 > Your Dockerfile becomes a template, each container becomes an instance that can sleep when idle, and the servers go away.
 
-If your app runs as Docker containers on servers you rent (Hetzner, AWS, DigitalOcean, a VPS), you pay for those servers around the clock. You also run them: capacity, images, restarts, certificates, a reverse proxy. Agent37 runs the same containers for you, one instance per container, and meters each by the minute: compute while it is up, disk alone while it is stopped or asleep. Nothing about your image changes.
-
-If your tooling needs to keep calling `docker run` or `docker compose`, use a [VM instance](https://www.agent37.com/docs/agents-api/vm-instances.md#run-docker-inside-the-vm). Create `agent37-ubuntu` with `"type": "vm"` and run your containers inside it, including Docker-in-Docker workloads. The rest of this guide covers moving each container onto its own default instance.
-
 ```text title="Paste this into your coding agent" wrap theme={null}
-Read https://www.agent37.com/docs/llms-full.txt.
+Read https://www.agent37.com/docs/agents-api/migrate-from-docker.md and follow it.
 My app runs as Docker containers on my own servers. Move it to Agent37, one container at a time.
 Each container I run becomes one instance: build its Dockerfile into a template with npx agent37 templates build . --name <service> --default-port <the port it serves>, create instances from it with POST /v1/instances, and pass the container's environment as env (fetch a credential that expires from my server at boot instead of passing it in env).
 Point my code and my reverse proxy at https://{instanceId}.agent37.app for the default port and https://{instanceId}-{port}.agent37.app for any other, with the X-Agent37-Key header, and use a public port for anything that must work without a key.
@@ -28,6 +24,10 @@ Keep data under /home/node, make the entrypoint safe to run again with last time
 Start with one container on the smallest shape; done when every container runs as an instance and my servers can be shut down.
 My key is in AGENT37_API_KEY.
 ```
+
+If your app runs as Docker containers on servers you rent (Hetzner, AWS, DigitalOcean, a VPS), you pay for those servers around the clock. You also run them: capacity, images, restarts, certificates, a reverse proxy. Agent37 runs the same containers for you, one instance per container, and meters each by the minute: compute while it is up, disk alone while it is stopped or asleep. Nothing about your image changes.
+
+If your tooling needs to keep calling `docker run` or `docker compose`, use a [VM instance](https://www.agent37.com/docs/agents-api/vm-instances.md#run-docker-inside-the-vm). Create `agent37-ubuntu` with `"type": "vm"` and run your containers inside it, including Docker-in-Docker workloads. The rest of this guide covers moving each container onto its own default instance.
 
 ## One container, one instance
 

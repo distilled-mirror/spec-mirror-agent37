@@ -14,6 +14,14 @@ agent:
 
 > Run Deep Agents shell commands and file operations in Agent37 sandboxes with the langchain-agent37 Python package.
 
+```text title="Paste this into your coding agent" wrap theme={null}
+Read https://www.agent37.com/docs/agents-api/langchain.md and follow it.
+I want my LangChain Deep Agent to run its commands and keep its files in an Agent37 sandbox.
+Install langchain-agent37 and pass Agent37Sandbox as the backend.
+Done when the agent writes a file, runs it, and shows me the output.
+My keys are in AGENT37_API_KEY and OPENAI_API_KEY.
+```
+
 Give a LangChain Deep Agent a remote filesystem and shell with [`langchain-agent37`](https://github.com/agent37-platform/langchain-agent37). Your application runs the agent loop and calls your model provider. Agent37 runs its commands and stores its files in a persistent instance.
 
 The package implements Deep Agents' sandbox backend over the public Agent37 REST API. It works with the plain `agent37-base` template; you do not need an agent harness or the Agent API inside the instance.

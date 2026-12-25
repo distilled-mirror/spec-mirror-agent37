@@ -14,6 +14,14 @@ agent:
 
 > Create a persistent sandbox from a template. All request fields are optional.
 
+```text title="Paste this into your coding agent" wrap theme={null}
+Read https://www.agent37.com/docs/agents-api/instances/create.md and follow it.
+I want to create an Agent37 sandbox from my code.
+Use the defaults unless I name a template, size, or type.
+Done when the new instance runs a command over exec and you give me its id.
+My key is in AGENT37_API_KEY.
+```
+
 ```bash curl wrap theme={null}
 curl -X POST \
   https://api.agent37.com/v1/instances \
@@ -190,13 +198,13 @@ The instance shape, for example `{ "cpu": 2, "memory": 4, "disk": 6 }`. Omitted,
 
 Where the instance runs: `us`, `eu` (France or the UK), or `ap-south` (India, Mumbai). The price is the same in all three.
 
-The region is fixed for the life of the instance. Every later operation honours it: a stop and start, a wake, a resize that has to move the instance to another host, and a restore all keep it on the same continent. A `resize` body carrying `region` returns `400 invalid_request`. To move region, create a new instance there and copy the data over (a [backup](https://www.agent37.com/docs/agents-api/instance-backups.md) and a restore is the usual way).
+The region is fixed for the life of the instance. Every later operation honours it: a stop and start, a wake, a resize that has to move the instance to another host, and a restore all keep it on the same continent. A `resize` body carrying `region` returns `400 invalid_request`. To move region, create a new instance there and copy the files over.
 
 There is no fallback. If the region you asked for has no room for the shape you asked for, the create returns `503 no_capacity` rather than placing the instance somewhere else.
 
-`eu` and `ap-south` run the instance, its disk, and everything your code writes to that disk in that region. Backups of an `eu` instance are stored in the EU. Backups of an `ap-south` instance, and every instance's own control-plane record (its id, shape, and status), are stored in the US; if that matters for your use case, email [vishnu@agent37.com](mailto:vishnu@agent37.com) before you build on it.
+`eu` and `ap-south` run the instance, its disk, and everything your code writes to that disk in that region. Backups of an `eu` instance are stored in the EU. Backups of an `ap-south` instance, and every instance's own control-plane record (its id, shape, and status), are stored in the US; if that matters for your use case, email [support@agent37.com](mailto:support@agent37.com) before you build on it.
 
-**`us` is the only region that runs every instance type.** `eu` and `ap-south` run [VM](https://www.agent37.com/docs/agents-api/vm-instances.md) and Performance instances, so a create in either should also send `"type": "vm"` or `"type": "performance"`. A `default` create there returns `400 invalid_request`, and the message says so.
+**`us` is the only region that runs every instance type.** `eu` and `ap-south` run [VM](https://www.agent37.com/docs/agents-api/vm-instances.md) and Performance instances, so a create in either should also send `"type": "vm"` or `"type": "performance"`. A `default` create there returns `400 invalid_request`, and the message says so. `default` instances are coming soon to both regions.
 
 **name** `string`
 

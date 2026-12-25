@@ -14,6 +14,14 @@ agent:
 
 > Give one port of an instance a permanent, unauthenticated HTTPS URL for webhooks, embeds, and anything else that can't send an API key.
 
+```text title="Paste this into your coding agent" wrap theme={null}
+Read https://www.agent37.com/docs/agents-api/public-ports.md and follow it.
+I want a permanent public URL for one port of my instance, so a webhook or an embed can reach it without a key.
+Ask me which instance. Ask me which port. Anyone with the URL can reach it, so tell me if the program on it has no login of its own.
+Done when the URL answers with no key.
+My key is in AGENT37_API_KEY.
+```
+
 Every instance URL normally demands a credential: an `X-Agent37-Key` header for API calls, a [signed URL](https://www.agent37.com/docs/agents-api/urls.md#browser-access-with-signed-urls) for a browser. A **public port** is the third option: an HTTPS URL for one port of one instance that anyone can reach with no credential at all, and that keeps working until you delete it.
 
 The canonical use is webhooks. An external service (a telephony provider, a payment processor, a Git host) needs a permanent URL it can POST to, and it will never attach your `sk_live_` key. Signed URLs expire, so they are wrong for a webhook registration; a public port is exactly right.

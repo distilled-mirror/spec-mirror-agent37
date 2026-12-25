@@ -14,6 +14,14 @@ agent:
 
 > Connect Gmail, Slack, Notion, and 250+ other apps to an instance over the Sandbox API: managed Composio, one entity per instance, OAuth handled for you.
 
+```text title="Paste this into your coding agent" wrap theme={null}
+Read https://www.agent37.com/docs/agents-api/integrations.md and follow it.
+I want the agent on my instance to use one of my apps, such as Gmail or Slack.
+Ask me which instance. Ask me which app, then give me the link to approve it.
+Done when the app shows as connected.
+My key is in AGENT37_API_KEY.
+```
+
 Every instance ships with managed [Composio](https://composio.dev) credentials, so the agent can call real apps (Gmail, Slack, Notion, GitHub, Google Calendar, and hundreds more) without you wiring up OAuth or holding any provider tokens. The agent can connect apps in conversation, but you can also drive the whole flow over the Sandbox API: browse the catalog, start a connection, list what's connected, and disconnect.
 
 These endpoints live under each instance and operate on that instance's own Composio entity.

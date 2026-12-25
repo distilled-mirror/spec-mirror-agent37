@@ -14,6 +14,14 @@ agent:
 
 > Get a signed POST at your own URL every time one of your instances changes status, so you never poll for it.
 
+```text title="Paste this into your coding agent" wrap theme={null}
+Read https://www.agent37.com/docs/agents-api/webhooks.md and follow it.
+I want my server to know when an instance changes status, without polling.
+Add an endpoint that checks the signature, then register its https URL.
+Done when stopping a test instance sends my server an event that passes the check.
+My key is in AGENT37_API_KEY.
+```
+
 Register a URL and Agent37 sends it a small signed JSON event every time one of your workspace's instances changes [status](https://www.agent37.com/docs/agents-api/instances/object.md#statuses): created, running, sleeping, stopped, failed, deleted, and every status in between. Your code learns that a sandbox started or went to sleep without calling `GET /v1/instances/{id}` to ask.
 
 A webhook covers every instance in the workspace. A workspace can hold 5.

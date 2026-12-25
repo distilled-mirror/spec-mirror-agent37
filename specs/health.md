@@ -14,6 +14,14 @@ agent:
 
 > Probe whether an instance's agent is ready, and read the gateway build.
 
+```text title="Paste this into your coding agent" wrap theme={null}
+Read https://www.agent37.com/docs/agents-api/health.md and follow it.
+I want my code to wait until the agent on a new instance is ready.
+Poll the health endpoint until healthy is true, with a time limit.
+Done when my code sends its first message only after that.
+My key is in AGENT37_API_KEY.
+```
+
 Both endpoints live on the instance URL, not the Sandbox API: the base is `https://{instanceId}.agent37.app`, with the same `sk_live_` key sent as the `X-Agent37-Key` header. See [Instance and preview URLs](https://www.agent37.com/docs/agents-api/urls.md).
 
 ## Health

@@ -14,23 +14,23 @@ agent:
 
 > A white-label, multi-tenant agent dashboard built on the Agent37 API. Fork it, point it at your key, rebrand it, and ship the fastest way to put Agent37 in front of your users.
 
-The **Agent37 White-Label Dashboard** is a complete agent app built entirely on the public Agent37 API. It is a multi-tenant dashboard for creating and managing agent [instances](https://www.agent37.com/docs/agents-api/instances.md), with a native chat, file browser, app integrations, and messaging-app setup for each agent. Fork it, point it at your `sk_live_` key, change the name and logo, and deploy: you get a branded product on top of Agent37 without building the control plane or the agent UIs yourself.
-
 ```text title="Paste this into your coding agent" wrap theme={null}
-Read https://www.agent37.com/docs/llms-full.txt.
+Read https://www.agent37.com/docs/agents-api/white-label.md and follow it.
 I want to ship a branded product: a multi-tenant dashboard with chat, files, app integrations, messaging apps like Telegram and WhatsApp, and one-click access to each agent's terminal.
 Clone https://github.com/agent37-platform/starter-kit and follow the guide's Get started steps (npm run setup asks for my sk_live_ key and a Supabase access token; ask me for the token), then set my product name and logo (ask me for them).
 Done when npm run dev serves the dashboard and I can sign up, create an agent, and watch a reply stream in its Chat tab.
 My key is in AGENT37_API_KEY.
 ```
 
-> [card] [agent37-platform/starter-kit](https://github.com/agent37-platform/starter-kit)
->
-> The dashboard, ready to fork. Next.js and Supabase, deploys to Vercel. Clone it, add your keys, run `npm run setup`, and rebrand. (Formerly the `whitelabel` repo; the URL still redirects.)
-
 ![The Agent37 white-label dashboard and per-agent workspace](https://mintcdn.com/agent37/qu5-KOp7xqFTqOQQ/images/starter-kit-demo.gif?s=64986dd3a230da2732383575cfad021d)
 
 One app: a multi-tenant fleet dashboard, plus each agent's own Chat, Files, Messaging, Integrations, and Settings tabs.
+
+The **Agent37 White-Label Dashboard** is a complete agent app built entirely on the public Agent37 API. It is a multi-tenant dashboard for creating and managing agent [instances](https://www.agent37.com/docs/agents-api/instances.md), with a native chat, file browser, app integrations, and messaging-app setup for each agent. Fork it, point it at your `sk_live_` key, change the name and logo, and deploy: you get a branded product on top of Agent37 without building the control plane or the agent UIs yourself.
+
+> [card] [agent37-platform/starter-kit](https://github.com/agent37-platform/starter-kit)
+>
+> The dashboard, ready to fork. Next.js and Supabase, deploys to Vercel. Clone it, add your keys, run `npm run setup`, and rebrand. (Formerly the `whitelabel` repo; the URL still redirects.)
 
 ## What you get
 

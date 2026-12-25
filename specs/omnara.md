@@ -14,6 +14,14 @@ agent:
 
 > Connect your Agent37 workspace to Omnara as a machine pool: Omnara runs the agent, and each agent works on its own always-on Agent37 instance.
 
+```text title="Paste this into your coding agent" wrap theme={null}
+Read https://www.agent37.com/docs/agents-api/omnara.md and follow it.
+I want my Omnara agents to work on Agent37 instances.
+Store my key in Omnara, create the machine pool, grant it to my project, and launch the example agent. Tell me when to approve the Omnara login in my browser.
+Done when the agent has written /workspace/note.txt and Agent37 exec reads it back.
+My key is in AGENT37_API_KEY.
+```
+
 [Omnara](https://www.omnara.com) is an open-source platform for managed agents. It runs the agent loop and keeps the state, and you choose the models, tools, and machines. Agent37 is one of its [machine pool providers](https://docs.omnara.com/machines/providers/agent37): connect your workspace, and every agent gets its own Agent37 instance, an always-on Linux computer that keeps its files, starts in seconds, and bills by the minute, from \$4.72 a month.
 
 ## How it works

@@ -14,6 +14,14 @@ agent:
 
 > List, read, rename, and delete conversations on an instance.
 
+```text title="Paste this into your coding agent" wrap theme={null}
+Read https://www.agent37.com/docs/agents-api/sessions.md and follow it.
+I want a list of past conversations in my app, to open, rename, and delete.
+Ask me which instance.
+Done when I can open an old conversation and read its messages.
+My key is in AGENT37_API_KEY.
+```
+
 A session is one conversation on an instance. An instance holds many sessions, one per thread, and each session keeps its own full history, so you only ever send the new input. These endpoints are served by the gateway running inside the instance.
 
 The gateway keeps no session index of its own. The agent harness owns both the transcript and the list (Hermes' session store, OpenClaw's history), and the gateway projects them on read. So a list or read always reflects the live state of that harness, projected into one shape so you never branch on the harness.

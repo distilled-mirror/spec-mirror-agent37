@@ -14,6 +14,14 @@ agent:
 
 > Share files across instances, and keep them after an instance is deleted, by mounting your own S3 bucket as a folder.
 
+```text title="Paste this into your coding agent" wrap theme={null}
+Read https://www.agent37.com/docs/agents-api/mount-s3.md and follow it.
+I want my S3 bucket mounted as a folder on an instance.
+Ask me for the bucket, its region, and keys that can reach only that bucket. Create a VM instance with them in env and mount the bucket with rclone.
+Done when a file written to /mnt/bucket shows up in the bucket.
+My key is in AGENT37_API_KEY.
+```
+
 An instance's disk belongs to that one instance. For files that several instances share, or that should outlive any of them, mount a bucket you own as a folder. Whatever the instance writes there lands in the bucket, and the next instance that mounts it sees the same files.
 
 It works with Amazon S3 and any S3-compatible store, such as Cloudflare R2. A mount needs a [VM instance](https://www.agent37.com/docs/agents-api/vm-instances.md). On a default instance, [copy files instead](#on-a-default-instance).

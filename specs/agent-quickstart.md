@@ -14,6 +14,14 @@ agent:
 
 > Use the Agent API included in the Hermes template to start a conversation.
 
+```text title="Paste this into your coding agent" wrap theme={null}
+Read https://www.agent37.com/docs/agents-api/agent-quickstart.md and follow it.
+I want to talk to an agent on its own instance.
+Create one from the agent37-hermes template with a $1 budget, wait until its health check says healthy, and send it a message.
+Done when you show me its reply.
+My key is in AGENT37_API_KEY.
+```
+
 Agent templates add a chat API to your sandbox. This guide uses `agent37-hermes`; you can also [host another harness](https://www.agent37.com/docs/agents-api/templates.md). Your own images only serve the APIs you put in them.
 
 ## Create an instance for the agent

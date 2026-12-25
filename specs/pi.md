@@ -14,15 +14,15 @@ agent:
 
 > Run Pi, the minimal open-source agent harness, on its own always-on instance. Works out of the box on the managed model, no account required.
 
-The `agent37-pi` [template](https://www.agent37.com/docs/agents-api/templates.md) runs [Pi](https://pi.dev), the minimal open-source agent harness, on an Agent37 instance: an always-on computer with the same chat API, sessions, files, and URLs as every other template. Pi is a four-tool core, read, bash, edit and write, that extends itself at runtime with TypeScript extensions, skills, prompt templates and themes. The image is lean, with no browser and no desktop. Pi works out of the box on the **managed Agent37 model**: no login, no account, no keys. The first chat turn just runs, metered like Hermes against your wallet. Bring your own credential when you want a specific model, either a provider key or a Claude, ChatGPT or Copilot subscription.
-
 ```text title="Paste this into your coding agent" wrap theme={null}
-Read https://www.agent37.com/docs/llms-full.txt.
+Read https://www.agent37.com/docs/agents-api/pi.md and follow it.
 I want Pi, the minimal open-source agent harness, on its own always-on instance, running on the managed model with no account of my own.
 Create it with POST /v1/instances using the agent37-pi template and a budget, then chat with no model field.
 Done when a message to https://{instanceId}.agent37.app/v1/responses returns a reply from Pi.
 My key is in AGENT37_API_KEY.
 ```
+
+The `agent37-pi` [template](https://www.agent37.com/docs/agents-api/templates.md) runs [Pi](https://pi.dev), the minimal open-source agent harness, on an Agent37 instance: an always-on computer with the same chat API, sessions, files, and URLs as every other template. Pi is a four-tool core, read, bash, edit and write, that extends itself at runtime with TypeScript extensions, skills, prompt templates and themes. The image is lean, with no browser and no desktop. Pi works out of the box on the **managed Agent37 model**: no login, no account, no keys. The first chat turn just runs, metered like Hermes against your wallet. Bring your own credential when you want a specific model, either a provider key or a Claude, ChatGPT or Copilot subscription.
 
 ## Create the instance
 
