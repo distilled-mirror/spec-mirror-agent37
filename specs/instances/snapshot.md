@@ -187,7 +187,7 @@ Snapshot under the same name again and the template moves to the next revision. 
 
 A snapshot can be as large as the instance's disk. The 15 GB limit on template images does not apply to it.
 
-Storage is \$0.08 per GB per month on what the instance's disk held when the snapshot was taken, from the moment it is taken until you delete the template. A `full` snapshot's saved memory is counted with its files, at the same rate. Taking one requires a balance in your [wallet](https://www.agent37.com/docs/agents-api/billing.md).
+Storage is billed at the [disk rate](https://www.agent37.com/docs/agents-api/billing.md#compute-pricing), \$0.08 per GB per month by default, on what the instance's disk held when the snapshot was taken, from the moment it is taken until you delete the template. A `full` snapshot's saved memory is counted with its files, at the same rate. Taking one requires a balance in your [wallet](https://www.agent37.com/docs/agents-api/billing.md).
 
 `GET /v1/templates/{name}` returns each revision's `size_bytes`, the size the charge is on, and its `snapshot_id`. In [`GET /v1/usage`](https://www.agent37.com/docs/agents-api/billing#read-workspace-usage) the charge is counted under compute, in a row of its own in `instances` whose `id` is that `snapshot_id`.
 

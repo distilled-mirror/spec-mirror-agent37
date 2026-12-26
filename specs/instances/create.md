@@ -190,7 +190,7 @@ The instance shape, for example `{ "cpu": 2, "memory": 4, "disk": 6 }`. Omitted,
 
 `vm` is a whole virtual machine with its own kernel, for steady CPU use such as heavier computer use, and for Docker, Kubernetes, databases, and Android emulators, at 2.5x the default compute rate. See [VM instances](https://www.agent37.com/docs/agents-api/vm-instances.md).
 
-`performance` is a VM whose cores are held for it alone, for builds, compiles, and other sustained heavy CPU, at 4x the default compute rate.
+`performance` is a VM built for builds, compiles, and other sustained heavy CPU work, at 4x the default compute rate.
 
 `vm` and `performance` need a funded workspace and take longer to create, since they boot a kernel. See [Default and Performance instances](https://www.agent37.com/docs/agents-api/billing.md#default-and-performance-instances).
 
@@ -208,11 +208,11 @@ There is no fallback. If the region you asked for has no room for the shape you 
 
 **name** `string`
 
-A label for the instance.
+A label for the instance, up to 200 characters.
 
 **metadata** `object`
 
-Your own key/value pairs. Stored, never interpreted.
+Your own key/value pairs, up to 4 KB serialized. Stored, never interpreted.
 
 **env** `object`
 
@@ -275,7 +275,7 @@ A template name. `agent37-base` (a plain Linux sandbox with Node, Python, git, b
 | Error | When |
 | - | - |
 | `402 insufficient_balance` | Create when the wallet holds less than one day of the instance's running rate, or start of a past-due instance while the balance is negative. |
-| `409 instance_limit_reached` | Create when this instance's memory does not fit beside what the workspace already has awake under its [memory limit](https://www.agent37.com/docs/agents-api/billing.md#memory-limit): 40 GB at once once topped up, 200 GB once top-ups total \$50, 1,000 GB once they total \$250, 3,200 GB on the [\$500 a month plan](https://www.agent37.com/docs/agents-api/billing.md#monthly-plan), and 32 GB on the free credit, counting awake instances only. Use the chat bubble in the dashboard to raise it further. |
+| `409 instance_limit_reached` | Create when this instance's memory does not fit beside what the workspace already has awake under its [memory limit](https://www.agent37.com/docs/agents-api/billing.md#memory-limit): 40 GB at once once topped up, 200 GB once top-ups total \$50, 1,000 GB once they total \$250, 3,200 GB on the [\$500 a month plan](https://www.agent37.com/docs/agents-api/billing.md#monthly-plans), 8,000 GB on the \$2,000 one, and 32 GB on the free credit, counting awake instances only. Use the chat bubble in the dashboard to raise it further. |
 | `503 no_capacity` | Create when no host in the requested `region` has capacity for the requested shape and type right now. There is no fallback to another region. |
 | `409 capacity_unavailable` | Start or resize when no host in the fleet can fit the instance right now; the platform first tries to move it to a host with room. |
 

@@ -33,7 +33,7 @@ Two scripts in the instance's home run on their own as it boots, so you can put 
 | Script | When it runs |
 | - | - |
 | `~/.agent37/hooks/post-image-update.sh` | On a boot whose image differs from the one the script last completed on: the first boot, and the boot after an `update` that changes the image or moves the instance onto another template. It gets up to 15 minutes; if it fails or times out, it runs again on the next boot. |
-| `~/.agent37/hooks/post-restart.sh` | On every boot, including after `start`, `restart`, `update`, `resize`, `restore`, and a wake that boots fresh. A wake that restores a sleep checkpoint is not a boot, so it does not run. It gets up to 5 minutes; a failure is logged and the boot carries on. |
+| `~/.agent37/hooks/post-restart.sh` | On every boot, including after `start`, `restart`, `update`, a `resize` of CPU or memory, `restore`, and a wake that boots fresh. A wake that restores a sleep checkpoint is not a boot, so it does not run. It gets up to 5 minutes; a failure is logged and the boot carries on. |
 
 Both run as the image's default user (`node` on system templates), not root, with the instance's env vars; when both run, `post-image-update.sh` goes first. Their output lands in the instance's [logs](https://www.agent37.com/docs/agents-api/logs.md). The chat API is already up while they run, so a turn can arrive before a hook finishes. Saving a script does not run it: do the install once now over [exec](https://www.agent37.com/docs/agents-api/exec.md), and the hook repeats it after every image change. Anything that needs root, such as `apt-get`, cannot go in a hook; rerun it over exec as `root` after the update.
 

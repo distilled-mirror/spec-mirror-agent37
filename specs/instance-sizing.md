@@ -30,7 +30,7 @@ Pick the instance `type` (and template, if you need Docker or Android) based on 
 | - | - |
 | Light use: scripts, web services, coding sessions, mostly idle workloads | Omit `type` (`default`), the cheapest option. Turn on [auto-sleep](https://www.agent37.com/docs/agents-api/instance-auto-sleep.md) so idle time bills disk alone. |
 | Steady CPU use, browser or desktop automation for long stretches | `"type": "vm"`, at 2.5x the default compute rate. See [Instance types](https://www.agent37.com/docs/agents-api/billing.md#default-and-performance-instances). |
-| Builds, compiles, and sustained heavy CPU | `"type": "performance"`, at 4x the default compute rate: its cores are held for it alone, so speed stays consistent under load. |
+| Builds, compiles, and sustained heavy CPU | `"type": "performance"`, at 4x the default compute rate. |
 | Full Linux VM, Docker-in-Docker, or Compose | `"template": "agent37-ubuntu"` with `"type": "vm"`. Docker, Compose, buildx, and an XFCE desktop are preinstalled. See [VM instances](https://www.agent37.com/docs/agents-api/vm-instances.md). |
 | Android phone automation | `"template": "agent37-android"` with `"type": "vm"`. Includes Android 14, ADB, and a live screen on port `6901`. See [Host an Android phone](https://www.agent37.com/docs/agents-api/android.md). |
 

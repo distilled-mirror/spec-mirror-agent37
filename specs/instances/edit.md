@@ -121,7 +121,7 @@ The examples include every editable field. Send only the fields you want to chan
 
 **name** `string | null`
 
-A label for the instance, up to 60 characters. `null` or `""` clears it.
+A label for the instance, up to 200 characters. `null` or `""` clears it.
 
 **metadata** `object | null`
 
@@ -129,7 +129,7 @@ Your key/value pairs, up to 4 KB serialized. The keys you send are merged into t
 
 **env** `object`
 
-[Environment variables](https://www.agent37.com/docs/agents-api/instance-environment.md) for the container. The keys you send are set, a `null` value unsets that one variable, and the rest of the stored environment is left alone. Stored only: the new values reach the container on its next start, restart, update, or resize, never on a wake. Write-only, so `env` is never returned.
+[Environment variables](https://www.agent37.com/docs/agents-api/instance-environment.md) for the container. The keys you send are set, a `null` value unsets that one variable, and the rest of the stored environment is left alone. Stored only: the new values reach the container on its next start, restart, update, or resize of CPU or memory, never on a wake. Write-only, so `env` is never returned.
 
 **auto\_sleep** `boolean`
 

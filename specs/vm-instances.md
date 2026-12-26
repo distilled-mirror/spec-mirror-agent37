@@ -186,11 +186,12 @@ shape; pass `resources.disk` to choose a different size within that shape's rang
 ## Lifecycle
 
 `stop`, `start`, `restart`, `update`, and `resize` all work, and your billed disk survives every
-one of them. The machine cold-boots on `start` and on any `resize`, so in-memory state is lost:
+one of them. The machine cold-boots on `start` and on a `resize` of CPU or memory, so in-memory state is lost:
 anything that has to outlive a restart belongs in a file under `$HOME`.
 
-Growing the disk extends it in place and your filesystem grows into the new space on the next
-boot, so the data is kept. Disk only grows, as on every instance.
+Growing the disk alone normally leaves the machine running: your filesystem has the new space when
+the call returns. See [Resize](https://www.agent37.com/docs/agents-api/instances/resize.md#behavior-and-errors) for when it
+restarts. Disk only grows, as on every instance.
 
 ## Backups
 

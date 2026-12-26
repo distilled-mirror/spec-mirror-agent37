@@ -199,8 +199,9 @@ to run any other model.
 
 The same connection is open to any client: `wss://api.agent37.com/llm/v1/responses` speaks OpenAI's
 [WebSocket mode](https://developers.openai.com/api/docs/guides/websocket-mode) for the Responses
-API, with your key as the bearer token. A plain request carries up to 4.5 MB and answers `413` past
-that.
+API, with your key as the bearer token. A connection takes new turns for 20 minutes, then answers
+`websocket_connection_limit_reached`: open a new one and carry on, as Codex does by itself. A plain
+request carries up to 4.5 MB and answers `413` past that.
 
 ## Web search
 

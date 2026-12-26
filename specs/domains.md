@@ -108,7 +108,7 @@ Unix seconds when the domain was registered.
 
 Custom domains are a paid feature: they unlock once your workspace's top-ups total \$50, the same tier that raises the memory limit to 200 GB. Below it, registration returns `403 tier_limit`; email [support@agent37.com](mailto:support@agent37.com) to unlock them another way.
 
-Register the domain itself, `acme-agents.com`, not `*.acme-agents.com`: the wildcard is implied. The name must be a registrable domain you own; a subdomain of another domain returns `400 invalid_request`. A domain is claimable by exactly one workspace across the platform, first come, so a name another workspace holds returns `409 domain_exists`. A registration can only ever verify with control of the domain at its registrar, so squatting buys nothing; if a domain you own is already taken, email [support@agent37.com](mailto:support@agent37.com).
+Register the domain itself, `acme-agents.com`, not `*.acme-agents.com`: the wildcard is implied. The name must be a registrable domain you own; a subdomain of another domain returns `400 invalid_request`. A domain is claimable by exactly one workspace across the platform, first come, so a name another workspace holds returns `409 domain_exists`. A domain that was once active stays with its workspace after a delete, and only that workspace can register it again. A registration can only ever verify with control of the domain at its registrar, so squatting buys nothing; if a domain you own is already taken, or has to move to another workspace, email [support@agent37.com](mailto:support@agent37.com).
 
 ## Set the nameservers
 
@@ -316,7 +316,7 @@ console.log(await response.json());
 { "domain": "acme-agents.com", "deleted": true }
 ```
 
-Deleting stops routing under the domain within seconds and releases its DNS hosting; your `agent37.app` URLs are unaffected. The delete acts once; repeating it returns `404`.
+Deleting stops routing under the domain within seconds and releases its DNS hosting; your `agent37.app` URLs are unaffected. Change the domain's nameservers at your registrar too, so it no longer points at us. The delete acts once; repeating it returns `404`.
 
 ## Rules and limits
 
