@@ -116,10 +116,10 @@ Every instance is a **default** instance unless you ask for something else, and 
 | Workload | `type` | Compute rate |
 | - | - | - |
 | Light use: a harness that chats, small scripts, light computer use, mostly idle | `default` (omit `type`) | 1x |
-| Steady CPU use, such as heavier computer use (driving a browser or a desktop for long stretches) | `vm` | 2.5x |
+| Driving a browser or a desktop for long stretches, Docker, databases | `vm` | 2.5x |
 | Builds, compiles, and other sustained heavy CPU | `performance` | 4x |
 
-Start with the default. For most harnesses it is all you need: agents spend most of the day idle. Default instances share hardware, so sustained heavy CPU use may be limited when the hardware is busy. VM and Performance instances are not.
+Start with the default. For most harnesses it is all you need: agents spend most of the day idle. Default and VM instances share hardware, so sustained heavy CPU use may be limited when the hardware is busy. For builds, compiles, and other sustained heavy CPU work, use a Performance instance.
 
 A [VM instance](https://www.agent37.com/docs/agents-api/vm-instances.md) is a whole virtual machine with its own kernel, for heavier computer use, Docker, Kubernetes, databases, and Android emulators. Pass `"type": "vm"` on [create](https://www.agent37.com/docs/agents-api/instances/create.md); compute is 2.5x the default rate, and disk is unchanged.
 

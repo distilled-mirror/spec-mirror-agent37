@@ -188,7 +188,7 @@ The instance shape, for example `{ "cpu": 2, "memory": 4, "disk": 6 }`. Omitted,
 
 `default` is used when you omit `type`. It is the cheapest, and for light use, such as a harness that chats, runs small scripts, or does light computer use, it is all you need.
 
-`vm` is a whole virtual machine with its own kernel, for steady CPU use such as heavier computer use, and for Docker, Kubernetes, databases, and Android emulators, at 2.5x the default compute rate. See [VM instances](https://www.agent37.com/docs/agents-api/vm-instances.md).
+`vm` is a whole virtual machine with its own kernel, for heavier computer use, Docker, Kubernetes, databases, and Android emulators, at 2.5x the default compute rate. See [VM instances](https://www.agent37.com/docs/agents-api/vm-instances.md).
 
 `performance` is a VM built for builds, compiles, and other sustained heavy CPU work, at 4x the default compute rate.
 

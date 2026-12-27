@@ -162,9 +162,8 @@ workspace's keys, or a [public port](https://www.agent37.com/docs/agents-api/pub
 
 ## Sizing and price
 
-The same four [shapes](https://www.agent37.com/docs/agents-api/instance-sizing.md) plus 2 vCPU / 8 GB, 8 vCPU / 32 GB and 8 vCPU / 64 GB, and compute meters at 2.5x the default rate:
-a VM's RAM is reserved for it alone and its vCPUs are its own. Disk is unchanged at \$0.08 per GB
-per month.
+The same four [shapes](https://www.agent37.com/docs/agents-api/instance-sizing.md) plus 2 vCPU / 8 GB, 8 vCPU / 32 GB and 8 vCPU / 64 GB, and compute meters at 2.5x the default rate.
+Disk is unchanged at \$0.08 per GB per month.
 
 | cpu | memory | Allowed disk | Disk used for this price | Monthly price |
 | - | - | - | - | - |
