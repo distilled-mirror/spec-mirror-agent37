@@ -151,15 +151,19 @@ Delete the instance once it has stayed asleep or stopped for this many seconds: 
 
 Where the instance can connect: `"allow-all"`, `"deny-all"`, or `{ "allow": [...] }`. Applies to the running instance within seconds, with no restart. See [Network access](https://www.agent37.com/docs/agents-api/instance-network.md).
 
+**region** `string`
+
+`"us"`, on an instance created in `us-east` or `us-west`, lets it run on either US coast. A running instance stays where it is and keeps running; the change applies the next time it starts. Use it when a start returns `409 capacity_unavailable` because the coast is full. Any other region change returns `400 invalid_request`.
+
 ## Response
 
 The response contains the full [instance object](https://www.agent37.com/docs/agents-api/instances/object.md), including its resources, URLs, and timestamps. The example shows only the id and edited fields.
 
 ## Update behavior
 
-`PATCH /v1/instances/{id}` edits the instance's `name` and `metadata` after creation, plus its [auto-sleep](https://www.agent37.com/docs/agents-api/instance-auto-sleep.md) and [auto-delete](https://www.agent37.com/docs/agents-api/instance-auto-delete.md) settings and its [network access](https://www.agent37.com/docs/agents-api/instance-network.md). These are the same fields you can set at create, and they are the only things this call changes: it never touches the running container. It returns `200` with the full instance object, the same shape as `GET`.
+`PATCH /v1/instances/{id}` edits the instance's `name` and `metadata` after creation, plus its [auto-sleep](https://www.agent37.com/docs/agents-api/instance-auto-sleep.md) and [auto-delete](https://www.agent37.com/docs/agents-api/instance-auto-delete.md) settings, its [network access](https://www.agent37.com/docs/agents-api/instance-network.md), and its `region`. These are the same fields you can set at create, and they are the only things this call changes: it never touches the running container. It returns `200` with the full instance object, the same shape as `GET`.
 
-The patch is partial: only the keys you send change, the rest are left alone. Send a string to set a label field, or `null` (or `""`) to clear it. You must send at least one of `name`, `metadata`, `env`, `auto_sleep`, `auto_wake`, `idle_timeout_seconds`, `auto_delete_seconds`, or `network`; an empty body returns `400 invalid_request`.
+The patch is partial: only the keys you send change, the rest are left alone. Send a string to set a label field, or `null` (or `""`) to clear it. You must send at least one of `name`, `metadata`, `env`, `auto_sleep`, `auto_wake`, `idle_timeout_seconds`, `auto_delete_seconds`, `network`, or `region`; an empty body returns `400 invalid_request`.
 
 Edits never bill and never recreate the container, and they work in any state except `deleted`. Unknown, deleted, or other-workspace ids return `404 not_found`.
 

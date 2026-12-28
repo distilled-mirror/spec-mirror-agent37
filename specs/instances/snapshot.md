@@ -136,11 +136,11 @@ Each new instance holds the snapshot's files on a disk of its own, so nothing on
 | Field | Default | You can change it |
 | - | - | - |
 | `type` | the saved instance's | No. A sandbox's snapshot starts sandboxes, a VM's starts VMs |
-| `region` | the saved instance's | No |
+| `region` | the saved instance's | Within the US only: `us`, `us-east`, or `us-west` |
 | `resources.cpu`, `resources.memory` | the saved instance's | Yes, to any [shape](https://www.agent37.com/docs/agents-api/instance-sizing.md) |
 | `resources.disk` | the saved instance's | Only to a larger disk |
 
-A request that names a different `type` or `region`, or a smaller `disk`, returns `400`.
+A request that names a different `type`, a `region` outside the one it was saved in, or a smaller `disk`, returns `400`. `us-east` and `us-west` take VM and Performance snapshots only. An instance on the other coast from the one it was saved on starts once the template's `status` is `ready`; until then the create returns `409 try_again`.
 
 ### Keep running programs
 

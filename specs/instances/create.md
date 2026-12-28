@@ -196,15 +196,23 @@ The instance shape, for example `{ "cpu": 2, "memory": 4, "disk": 6 }`. Omitted,
 
 **region** `string` (default: us)
 
-Where the instance runs: `us`, `eu` (France or the UK), or `ap-south` (India, Mumbai). The price is the same in all three.
+Where the instance runs. The price is the same everywhere.
 
-The region is fixed for the life of the instance. Every later operation honours it: a stop and start, a wake, a resize that has to move the instance to another host, and a restore all keep it on the same continent. A `resize` body carrying `region` returns `400 invalid_request`. To move region, create a new instance there and copy the files over.
+* `us`: either US coast, whichever has room. This is the one least likely to be full.
+* `us-east`: Virginia only.
+* `us-west`: Oregon only.
+* `eu`: France or the UK.
+* `ap-south`: Mumbai, India.
+
+The [instance object](https://www.agent37.com/docs/agents-api/instances/object.md) returns the `region` you asked for, plus `subregion`, the US coast the instance is on now.
+
+Every later operation keeps the instance in its region: a stop and start, a wake, a resize that has to move it to another host, and a restore. An instance created in `us-east` or `us-west` never moves to the other coast by itself. The one change you can make is from a US coast to `us`, with [`PATCH`](https://www.agent37.com/docs/agents-api/instances/edit), which lets its next start use either coast. For any other move, create a new instance there and copy the files over. A `resize` body carrying `region` returns `400 invalid_request`.
 
 There is no fallback. If the region you asked for has no room for the shape you asked for, the create returns `503 no_capacity` rather than placing the instance somewhere else.
 
 `eu` and `ap-south` run the instance, its disk, and everything your code writes to that disk in that region. Backups of an `eu` instance are stored in the EU. Backups of an `ap-south` instance, and every instance's own control-plane record (its id, shape, and status), are stored in the US; if that matters for your use case, email [support@agent37.com](mailto:support@agent37.com) before you build on it.
 
-**`us` is the only region that runs every instance type.** `eu` and `ap-south` run [VM](https://www.agent37.com/docs/agents-api/vm-instances.md) and Performance instances, so a create in either should also send `"type": "vm"` or `"type": "performance"`. A `default` create there returns `400 invalid_request`, and the message says so. `default` instances are coming soon to both regions.
+**`us` is the only region that runs every instance type.** `us-east`, `us-west`, `eu` and `ap-south` run [VM](https://www.agent37.com/docs/agents-api/vm-instances.md) and Performance instances, so a create in any of them should also send `"type": "vm"` or `"type": "performance"`. A `default` create there returns `400 invalid_request`, and the message says so. `default` instances are coming soon to `eu` and `ap-south`.
 
 **name** `string`
 
@@ -276,8 +284,8 @@ A template name. `agent37-base` (a plain Linux sandbox with Node, Python, git, b
 | - | - |
 | `402 insufficient_balance` | Create when the wallet holds less than one day of the instance's running rate, or start of a past-due instance while the balance is negative. |
 | `409 instance_limit_reached` | Create when this instance's memory does not fit beside what the workspace already has awake under its [memory limit](https://www.agent37.com/docs/agents-api/billing.md#memory-limit): 40 GB at once once topped up, 200 GB once top-ups total \$50, 1,000 GB once they total \$250, 3,200 GB on the [\$500 a month plan](https://www.agent37.com/docs/agents-api/billing.md#monthly-plans), 8,000 GB on the \$2,000 one, and 32 GB on the free credit, counting awake instances only. Use the chat bubble in the dashboard to raise it further. |
-| `503 no_capacity` | Create when no host in the requested `region` has capacity for the requested shape and type right now. There is no fallback to another region. |
-| `409 capacity_unavailable` | Start or resize when no host in the fleet can fit the instance right now; the platform first tries to move it to a host with room. |
+| `503 no_capacity` | Create when no host in the requested `region` has capacity for the requested shape and type right now. There is no fallback to another region or to the other US coast. |
+| `409 capacity_unavailable` | Start or resize when no host in the instance's `region` can fit it right now; the platform first tries to move it to a host with room. |
 
 See [Errors](https://www.agent37.com/docs/agents-api/errors.md) for the full catalog and the error envelope.
 

@@ -43,9 +43,10 @@ Reach for it when your workload needs the kernel itself:
 
 A default instance is the right choice for everything else, and it starts faster.
 
-VM instances run in every [region](https://www.agent37.com/docs/agents-api/instances/create.md#request-body): `us`, `eu`
-(France or the UK), and `ap-south` (India, Mumbai). Outside the US they are the *only* type available, so
-a create in `eu` or `ap-south` has to send `"type": "vm"`.
+VM instances run in every [region](https://www.agent37.com/docs/agents-api/instances/create.md#request-body): `us` (either coast),
+`us-east` (Virginia), `us-west` (Oregon), `eu` (France or the UK), and `ap-south` (India, Mumbai).
+Every region but `us` runs VM and Performance instances only, so a create there has to send
+`"type": "vm"` or `"type": "performance"`.
 
 ## Create one
 

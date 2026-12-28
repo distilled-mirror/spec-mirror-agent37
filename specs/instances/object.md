@@ -34,6 +34,7 @@ Create, get, edit, and fork return an instance object. List wraps these objects 
   "image_digest": "sha256:d3f6f28fae8128274b15256a3f17ecf6b2cc5e209db886def17f0595900a1045",
   "type": "default",
   "region": "us",
+  "subregion": "us-west",
   "mount_path": "/home/node",
   "resources": { "cpu": 2, "memory": 4, "disk": 4 },
   "url": "https://ab12cd34ef.agent37.app",
@@ -89,7 +90,11 @@ The immutable `sha256:...` digest of the image the instance runs. Use this, not 
 
 **region** `string`
 
-Where the instance runs: `us`, `eu` (France or the UK), or `ap-south` (India, Mumbai). Set at create, fixed for the life of the instance. See [`region`](https://www.agent37.com/docs/agents-api/instances/create#request-body) on create.
+Where the instance is allowed to run, as you asked for it at create: `us` (either US coast), `us-east` (Virginia), `us-west` (Oregon), `eu` (France or the UK), or `ap-south` (India, Mumbai). See [`region`](https://www.agent37.com/docs/agents-api/instances/create#request-body) on create.
+
+**subregion** `string`
+
+The US coast the instance is on now: `us-east` or `us-west`. An instance whose `region` is `us` can come back on the other coast when it starts or wakes; one whose `region` names a coast stays on it. Absent outside the US, and on an older instance in cold storage until it next starts.
 
 **mount\_path** `string`
 
