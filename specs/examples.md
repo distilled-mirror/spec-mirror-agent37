@@ -69,6 +69,7 @@ Start with the sandbox capability or application you need. Agent hosting and cha
 | Run an agent we have no template for, in my own image, on the managed LLM and Composio | [Managed services in your image](https://www.agent37.com/docs/agents-api/managed-services.md) | [pi-agent-image](https://github.com/agent37-platform/pi-agent-image) |
 | Give Hermes a public URL for webhook deliveries | [Hermes webhooks](https://www.agent37.com/docs/agents-api/hermes-webhooks.md) | None |
 | Let each user **text their agent on iMessage**, with its own email address and phone calls | [Text your agent on iMessage](https://www.agent37.com/docs/agents-api/imessage.md) | [instinct](https://github.com/agent37-platform/examples/tree/main/instinct) |
+| Give an agent a **phone number** that people can text, with **Dial** | [Give your agent a phone number with Dial](https://www.agent37.com/docs/agents-api/dial.md) | None |
 | Watch my agent's desktop **live**: a browser view of it clicking and typing, embeddable in my own app, and takeover when a site needs me | [Browser and desktop](https://www.agent37.com/docs/agents-api/desktop.md) | [hermes-vnc-desktop](https://github.com/agent37-platform/examples/tree/main/custom-images/hermes-vnc-desktop) |
 
 All the runnable folders above live in the [Agent37 Cookbook](https://github.com/agent37-platform/examples): example apps, ready-to-build custom images, and pointers to the full apps. New examples land there as they ship.

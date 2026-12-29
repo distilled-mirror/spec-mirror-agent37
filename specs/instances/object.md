@@ -90,7 +90,7 @@ The immutable `sha256:...` digest of the image the instance runs. Use this, not 
 
 **region** `string`
 
-Where the instance is allowed to run, as you asked for it at create: `us` (either US coast), `us-east` (Virginia), `us-west` (Oregon), `eu` (France or the UK), or `ap-south` (India, Mumbai). See [`region`](https://www.agent37.com/docs/agents-api/instances/create#request-body) on create.
+Where the instance is allowed to run, as you asked for it at create: `us` (either US coast), `us-east` (Virginia), `us-west` (Oregon), `eu` (France or the UK), or `ap-south` (India or Singapore). See [`region`](https://www.agent37.com/docs/agents-api/instances/create#request-body) on create.
 
 **subregion** `string`
 

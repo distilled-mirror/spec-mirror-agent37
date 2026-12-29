@@ -54,6 +54,7 @@
 - [Messaging channels](https://www.agent37.com/docs/agents-api/messaging.md): Connect an instance to Telegram, WhatsApp, Slack, Discord and two dozen more chat apps from your own backend, so your users message their agent from their phone.
 - [Hermes webhooks](https://www.agent37.com/docs/agents-api/hermes-webhooks.md): Give Hermes a secure public webhook URL without exposing its Agent API.
 - [Text your agent on iMessage](https://www.agent37.com/docs/agents-api/imessage.md): Give each user's agent its own iMessage line, email address, and phone calls through Inkbox, with signed webhooks that wake a sleeping instance.
+- [Give your agent a phone number with Dial](https://www.agent37.com/docs/agents-api/dial.md): Connect a Dial phone number to a Hermes agent on Agent37. A text to the number wakes the agent, and the agent answers with Dial.
 - [Build a chat app](https://www.agent37.com/docs/agents-api/chat-app.md): Give every user their own always-on agent. The simplest thing to build on the Agent API, and where most teams start.
 - [Agent37 White-Label Dashboard](https://www.agent37.com/docs/agents-api/white-label.md): A white-label, multi-tenant agent dashboard built on the Agent37 API. Fork it, point it at your key, rebrand it, and ship the fastest way to put Agent37 in front of your users.
 - [Build a proactive agent like Dots](https://www.agent37.com/docs/agents-api/dots.md): Give each user a named agent with its own computer that owns ongoing responsibilities, keeps its own schedule, and messages them first.

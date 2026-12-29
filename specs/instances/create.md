@@ -202,7 +202,7 @@ Where the instance runs. The price is the same everywhere.
 * `us-east`: Virginia only.
 * `us-west`: Oregon only.
 * `eu`: France or the UK.
-* `ap-south`: Mumbai, India.
+* `ap-south`: India or Singapore.
 
 The [instance object](https://www.agent37.com/docs/agents-api/instances/object.md) returns the `region` you asked for, plus `subregion`, the US coast the instance is on now.
 
