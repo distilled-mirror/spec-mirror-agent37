@@ -350,7 +350,7 @@ console.log(await response.json());
 
 ## Run one now
 
-`POST /v1/instances/{id}/crons/{cronId}/run` fires the cron immediately, whether or not it is enabled, without touching its schedule. It answers `202` with the run record as soon as the run is recorded, before the turn is sent, so a run that reads `triggered` here can still end up `skipped` with `wake_failed`.
+`POST /v1/instances/{id}/crons/{cronId}/run` fires the cron immediately, whether or not it is enabled, without touching its schedule. It answers `202` with the run record as soon as the run is recorded, before the turn is sent, so a run that reads `triggered` here can still end up `skipped` with `instance_limit_reached` or `wake_failed`.
 
 ```bash curl wrap theme={null}
 curl -X POST \
@@ -453,11 +453,11 @@ console.log(await response.json());
 
 **session\_id** `string | null`
 
-The session the firing ran on. Read what the agent actually did with [`GET /v1/sessions/{session_id}`](https://www.agent37.com/docs/agents-api/sessions#retrieve-a-session-with-history) on the instance URL, adding `?profile=` when the cron names one. When the firing goes to `hermes`, `openclaw` or `claude-code` (the cron's `agent`, or else the template's own), it is set when the run is recorded, so the `202` from [running it now](#run-one-now) already carries it. For `codex`, `grok`, `opencode` and `pi`, whose harnesses issue their own session ids, and on a workspace template when the cron sets no `agent`, it is `null` at first and filled in once the turn finishes. It stays `null` on a turn still running about 13 minutes after the firing (the turn itself carries on). On a skip it is `null`, except a `wake_failed` run that was already given an id: that session never started.
+The session the firing ran on. Read what the agent actually did with [`GET /v1/sessions/{session_id}`](https://www.agent37.com/docs/agents-api/sessions#retrieve-a-session-with-history) on the instance URL, adding `?profile=` when the cron names one. When the firing goes to `hermes`, `openclaw` or `claude-code` (the cron's `agent`, or else the template's own), it is set when the run is recorded, so the `202` from [running it now](#run-one-now) already carries it. For `codex`, `grok`, `opencode` and `pi`, whose harnesses issue their own session ids, and on a workspace template when the cron sets no `agent`, it is `null` at first and filled in once the turn finishes. It stays `null` on a turn still running about 13 minutes after the firing (the turn itself carries on). On a skip it is `null`, except an `instance_limit_reached` or `wake_failed` run that was already given an id: that session never started.
 
 **reason** `string | null`
 
-Why it was skipped: `instance_stopped`, `past_due`, `free_hours_exhausted`, or `wake_failed`.
+Why it was skipped: `instance_stopped`, `past_due`, `free_hours_exhausted`, `instance_limit_reached` (waking the instance would have taken the workspace past its [memory limit](https://www.agent37.com/docs/agents-api/billing.md#memory-limit)), or `wake_failed`.
 
 > [!NOTE]
 >
