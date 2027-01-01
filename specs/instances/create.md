@@ -212,7 +212,7 @@ There is no fallback. If the region you asked for has no room for the shape you 
 
 `eu` and `ap-south` run the instance, its disk, and everything your code writes to that disk in that region. Backups of an `eu` instance are stored in the EU. Backups of an `ap-south` instance, and every instance's own control-plane record (its id, shape, and status), are stored in the US; if that matters for your use case, email [support@agent37.com](mailto:support@agent37.com) before you build on it.
 
-**`us` is the only region that runs every instance type.** `us-east`, `us-west`, `eu` and `ap-south` run [VM](https://www.agent37.com/docs/agents-api/vm-instances.md) and Performance instances, so a create in any of them should also send `"type": "vm"` or `"type": "performance"`. A `default` create there returns `400 invalid_request`, and the message says so. `default` instances are coming soon to `eu` and `ap-south`.
+**`us` and `ap-south` run every instance type.** `us-east`, `us-west` and `eu` run [VM](https://www.agent37.com/docs/agents-api/vm-instances.md) and Performance instances only, so a create in any of them should also send `"type": "vm"` or `"type": "performance"`. A `default` create there returns `400 invalid_request`, and the message says so. `default` instances are coming soon to `eu`.
 
 **name** `string`
 

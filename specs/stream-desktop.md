@@ -86,7 +86,7 @@ Whoever has the link controls the desktop, including a terminal with `sudo`.
 
 ## Put it close to the viewer
 
-Delay follows distance, so create the instance in the [region](https://www.agent37.com/docs/agents-api/instances/create.md#request-body) nearest the person using it. `eu` and `ap-south` run VMs, so add the type:
+Delay follows distance, so create the instance in the [region](https://www.agent37.com/docs/agents-api/instances/create.md#request-body) nearest the person using it. `eu` runs VMs, so add the type there:
 
 ```json theme={null}
 { "template": "linux-desktop", "type": "vm", "region": "eu" }

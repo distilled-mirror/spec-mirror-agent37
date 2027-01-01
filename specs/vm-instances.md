@@ -40,12 +40,14 @@ Reach for it when your workload needs the kernel itself:
   running already; see [Host an Android phone](https://www.agent37.com/docs/agents-api/android.md).
 * **Mounted storage.** Mount an S3 bucket as a folder; see
   [Mount an S3 bucket](https://www.agent37.com/docs/agents-api/mount-s3.md).
+* **Your private network.** Join your Tailscale network at launch; see
+  [Tailscale](https://www.agent37.com/docs/agents-api/tailscale.md).
 
 A default instance is the right choice for everything else, and it starts faster.
 
 VM instances run in every [region](https://www.agent37.com/docs/agents-api/instances/create.md#request-body): `us` (either coast),
 `us-east` (Virginia), `us-west` (Oregon), `eu` (France or the UK), and `ap-south` (India or Singapore).
-Every region but `us` runs VM and Performance instances only, so a create there has to send
+`us-east`, `us-west` and `eu` run VM and Performance instances only, so a create there has to send
 `"type": "vm"` or `"type": "performance"`.
 
 ## Create one

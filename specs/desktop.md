@@ -163,7 +163,7 @@ You and the agent share one browser, so the page you leave open is the one it se
 ### About the token
 
 * **It grants full control.** `viewOnly` is a setting in your page, not a permission: anyone holding the token can connect a VNC client that clicks and types. Mint it only for the instance's owner.
-* **It cannot be revoked.** Keep `ttl_seconds` at `60`, the minimum. The token only has to be valid when the socket opens, an open socket keeps working after it expires, and every reconnect mints a fresh one.
+* **It is checked only when the socket opens.** Keep `ttl_seconds` at `60`, the minimum: every reconnect mints a fresh one. An open socket keeps working after the token expires or is [revoked](https://www.agent37.com/docs/agents-api/urls.md#revoke-a-signed-url), until the instance restarts.
 * **Opening it wakes a sleeping instance.** The edge holds the connection while the instance restores, and the screen comes back as the agent left it.
 
 ## Worth knowing

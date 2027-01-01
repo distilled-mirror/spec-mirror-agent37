@@ -16,6 +16,7 @@
 - [Mount an S3 bucket](https://www.agent37.com/docs/agents-api/mount-s3.md): Share files across instances, and keep them after an instance is deleted, by mounting your own S3 bucket as a folder.
 - [Network access](https://www.agent37.com/docs/agents-api/instance-network.md): Cut an instance off from the internet, or let it reach only the domains and addresses you list.
 - [Static outbound IP](https://www.agent37.com/docs/agents-api/static-ip.md): Give an instance a fixed outbound IP address, so a database, API or firewall that only accepts known addresses lets it in.
+- [Tailscale](https://www.agent37.com/docs/agents-api/tailscale.md): Put a VM on your Tailscale network, so it can open your private machines and they can open it.
 - [CLI](https://www.agent37.com/docs/cli.md): Build custom sandbox templates from a Dockerfile and open SSH sessions to any instance with npx agent37.
 - [Python SDK](https://www.agent37.com/docs/python-sdk.md): A one-file Python client that creates sandboxes and runs commands in them.
 - [Node.js SDK](https://www.agent37.com/docs/node-sdk.md): A one-file TypeScript client that creates sandboxes and runs commands in them from Node.js.

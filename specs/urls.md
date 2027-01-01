@@ -235,7 +235,7 @@ The instance must be running, sleeping, or waking (opening the link is exactly t
 
 The token rides in the `a37_token` query param. The edge consumes it (promoting it to the cookie) and strips it before forwarding, so it never reaches the instance and never collides with a query param your own app uses.
 
-For user-facing browser access, mint the signed URL on demand and hand the link to the browser. The link is the only credential it carries, and it expires. A minted link cannot be revoked before it expires, so pick the shortest TTL your flow tolerates: a long-lived tab is worth seven days, a link in an email is not.
+For user-facing browser access, mint the signed URL on demand and hand the link to the browser. The link is the only credential it carries, and it expires. Pick the shortest TTL your flow tolerates: a long-lived tab is worth seven days, a link in an email is not. If a link reaches the wrong person, [revoke it](#revoke-a-signed-url).
 
 ### Embed a preview in your own app
 
@@ -266,7 +266,71 @@ Set `url` as the frame's `src`, with any path and query you need after the hostn
 
 A default signed URL keeps its token in a cookie after the first request, and a browser does not send that cookie from a page framed by another site: the first page loads and every request after it gets `401`. Open a default link in its own tab, and frame an embed link.
 
-Each embed link has its own hostname, so a browser treats each one as a separate site, and what the app saved in the browser under one link (its own cookies, local storage) is not there under the next. Mint one link per session with a `ttl_seconds` that covers it and no longer: the hostname is the credential, the framed page's own scripts can read it, and any other site the page calls with `fetch` is sent it as the request's origin. Images, scripts and links to other sites carry no `Referer`. Everything else matches the default link: any port except `22022`, the same `ttl_seconds` range, no revoking before expiry, and a mirror on each custom domain in `domain_urls`. An `embed` that is not a boolean returns `400`.
+Each embed link has its own hostname, so a browser treats each one as a separate site, and what the app saved in the browser under one link (its own cookies, local storage) is not there under the next. Mint one link per session with a `ttl_seconds` that covers it and no longer: the hostname is the credential, the framed page's own scripts can read it, and any other site the page calls with `fetch` is sent it as the request's origin. Images, scripts and links to other sites carry no `Referer`. Everything else matches the default link: any port except `22022`, the same `ttl_seconds` range, the same [revoke call](#revoke-a-signed-url), and a mirror on each custom domain in `domain_urls`. An `embed` that is not a boolean returns `400`.
+
+### Revoke a signed URL
+
+Stop a link before it expires by sending it back:
+
+```bash curl wrap theme={null}
+curl -X POST \
+  https://api.agent37.com/v1/instances/ab12cd34ef/signed-url/revoke \
+  -H "Authorization: Bearer sk_live_..." \
+  -H "Content-Type: application/json" \
+  -d '{
+    "url": "https://ab12cd34ef-9119.agent37.app/?a37_token=6a2b...e1f0"
+  }'
+```
+
+```python Python wrap theme={null}
+import requests
+
+response = requests.post(
+    "https://api.agent37.com/v1/instances/ab12cd34ef/signed-url/revoke",
+    headers={"Authorization": "Bearer sk_live_..."},
+    json={"url": "https://ab12cd34ef-9119.agent37.app/?a37_token=6a2b...e1f0"},
+)
+response.raise_for_status()
+print(response.json())
+```
+
+```javascript Node wrap theme={null}
+const response = await fetch(
+  "https://api.agent37.com/v1/instances/ab12cd34ef/signed-url/revoke",
+  {
+    method: "POST",
+    headers: {
+      "Authorization": "Bearer sk_live_...",
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      "url": "https://ab12cd34ef-9119.agent37.app/?a37_token=6a2b...e1f0"
+    }),
+  },
+);
+if (!response.ok) {
+  throw new Error(await response.text());
+}
+console.log(await response.json());
+```
+
+```json response wrap theme={null}
+{ "revoked": true }
+```
+
+**url** `string` *required*
+
+The signed URL to stop, default or embed. Send either `url` or any entry of `domain_urls`: they are the same link, and revoking one stops them all.
+
+Revoking blocks new connections only. Within about a minute, every new request with the link gets `401`. Other links to the same port keep working. Two links minted in the same second for the same port, with the same `ttl_seconds` and `embed`, are the same URL, so revoking one stops both.
+
+Closing the connections that are already open is up to you. A terminal, a desktop, or any other WebSocket or stream opened before the revoke keeps working until one side closes it. To cut everyone off:
+
+1. Revoke the link.
+2. Wait a minute, so a page that reconnects by itself cannot get back in.
+3. [Restart](https://www.agent37.com/docs/agents-api/instances/restart.md) the instance. This closes every open connection, not only the ones from that link, and stops the programs running in it. Files on its disk are kept.
+
+A `url` that is missing or is not a signed URL of this instance returns `400`; an unknown or cross-workspace instance returns `404`.
 
 ### Migrating from `Authorization: Bearer`
 

@@ -129,7 +129,7 @@ export default defineSandbox(() =>
 | - | - |
 | `resources` | CPU, memory, and disk, from the [available shapes](https://www.agent37.com/docs/agents-api/instance-sizing.md). 2 vCPU and 4 GB by default |
 | `type` | `default`, or `vm` for a [full virtual machine](https://www.agent37.com/docs/agents-api/vm-instances.md) that can run Docker, or `performance` |
-| `region` | `us`, `eu`, or `ap-south`. The last two need `type` `vm` or `performance` |
+| `region` | `us`, `eu`, or `ap-south`. `eu` needs `type` `vm` or `performance` |
 | `template` | The [template](https://www.agent37.com/docs/agents-api/templates.md) to start from. One of your own needs Bash and GNU coreutils |
 | `env` | Environment variables for every command |
 | `idleTimeoutMs` | How long after a session goes idle its instance sleeps. 5 minutes by default |
