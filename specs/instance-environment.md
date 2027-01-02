@@ -42,7 +42,9 @@ Your variables layer over the [managed services](https://www.agent37.com/docs/ag
 
 Six names are set by the platform and rejected with `400 invalid_request` rather than silently ignored, because they tell the image which instance it is: `AGENT37_INSTANCE_ID`, `AGENT37_RUNTIME_IMAGE_REF`, `AGENT37_AGENT_TYPE`, `AGENT37_GATEWAY_PORT`, `OPENCLAW_GATEWAY_PORT`, and `OPENCLAW_CONTROL_UI_INSTANCE_ORIGIN`.
 
-`env` is write-only: it is not returned by `GET /v1/instances/{id}`, so a token you put here lives in the container alone and nothing reads it back out of the API.
+`env` is write-only: it is not returned by `GET /v1/instances/{id}`, so a token you put here lives in the container alone and nothing reads it back out of the API. Code in the instance can read it, though. For an API key that code should use and never see, see [Keep keys out of the sandbox](https://www.agent37.com/docs/agents-api/secret-injection.md).
+
+To send a key's name in place of its value, save it in your workspace and write `{ "secret": "NAME" }` as the variable's value. See [Saved keys](https://www.agent37.com/docs/agents-api/saved-keys.md).
 
 ## Changing a variable later
 

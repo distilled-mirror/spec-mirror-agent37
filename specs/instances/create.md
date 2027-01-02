@@ -224,7 +224,7 @@ Your own key/value pairs, up to 4 KB serialized. Stored, never interpreted.
 
 **env** `object`
 
-Environment variables for the container, as string key/value pairs. Set once at create and replayed on every restart, update, and wake. Any number of entries, each under 128 KB and 256 KB in total; keys are uppercase letters, digits, and underscores starting with a letter; values are strings. See [Environment variables](https://www.agent37.com/docs/agents-api/instance-environment.md).
+Environment variables for the container, as string key/value pairs. Set once at create and replayed on every restart, update, and wake. Any number of entries, each under 128 KB and 256 KB in total; keys are uppercase letters, digits, and underscores starting with a letter; values are strings, or `{ "secret": "NAME" }` for a [saved key](https://www.agent37.com/docs/agents-api/saved-keys.md). See [Environment variables](https://www.agent37.com/docs/agents-api/instance-environment.md).
 
 **budget** `object`
 
@@ -252,7 +252,7 @@ Ports to expose at permanent unauthenticated URLs, each `{ port, prefix?, label?
 
 **network** `string | object` (default: allow-all)
 
-Where the instance can connect: `"allow-all"` (the public internet), `"deny-all"` (nothing, DNS included), or `{ "allow": [...] }` with up to 100 domains and IPv4 addresses and ranges. See [Network access](https://www.agent37.com/docs/agents-api/instance-network.md).
+Where the instance can connect: `"allow-all"` (the public internet), `"deny-all"` (nothing, DNS included), or an object with any of `allow`, a list of up to 100 domains and IPv4 addresses and ranges; `proxy`, the URL of [your own proxy](https://www.agent37.com/docs/agents-api/instance-network.md#your-own-proxy) (`socks5://`, `http://` or `https://`) that every connection then goes through; and `rules`, an object of sites, each with `headers` to add to its calls outside the instance, a `forward_to` URL to send them to, or neither (see [Keep keys out of the sandbox](https://www.agent37.com/docs/agents-api/secret-injection.md)). See [Network access](https://www.agent37.com/docs/agents-api/instance-network.md).
 
 **mount\_path** `string`
 

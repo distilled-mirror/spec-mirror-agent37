@@ -135,7 +135,7 @@ export default defineSandbox(() =>
 | `idleTimeoutMs` | How long after a session goes idle its instance sleeps. 5 minutes by default |
 | `auto_delete_seconds` | [Deletes](https://www.agent37.com/docs/agents-api/instance-auto-delete.md) an instance that has stayed asleep this long |
 
-`networkPolicy` takes `"allow-all"`, `"deny-all"`, or a list of domains and address ranges, and [Network access](https://www.agent37.com/docs/agents-api/instance-network.md) covers what each one allows. A tool can change it during a session with `sandbox.setNetworkPolicy()`. Eve's request rules (`transform`, `forwardURL`) and `subnets.deny` are not supported, and a policy that uses them throws an error.
+`networkPolicy` takes `"allow-all"`, `"deny-all"`, or a list of domains and address ranges, and [Network access](https://www.agent37.com/docs/agents-api/instance-network.md) covers what each one allows. A tool can change it during a session with `sandbox.setNetworkPolicy()`. A `transform` that adds headers to a domain's requests [keeps the key out of the sandbox](https://www.agent37.com/docs/agents-api/secret-injection.md). `match`, `forwardURL`, `response`, and `subnets.deny` are not supported, and a policy that uses them throws an error.
 
 ## Deploy
 

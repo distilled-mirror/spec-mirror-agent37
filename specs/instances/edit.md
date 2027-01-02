@@ -149,7 +149,7 @@ Delete the instance once it has stayed asleep or stopped for this many seconds: 
 
 **network** `string | object`
 
-Where the instance can connect: `"allow-all"`, `"deny-all"`, or `{ "allow": [...] }`. Applies to the running instance within seconds, with no restart. See [Network access](https://www.agent37.com/docs/agents-api/instance-network.md).
+Where the instance can connect: `"allow-all"`, `"deny-all"`, or an object with any of `allow`, `proxy` and [`rules`](https://www.agent37.com/docs/agents-api/secret-injection). The value you send replaces the whole policy, so leaving `proxy` or `rules` out removes it. Applies to the running instance within seconds. Only its [first rules need a restart](https://www.agent37.com/docs/agents-api/secret-injection.md#on-an-instance-you-already-have). See [Network access](https://www.agent37.com/docs/agents-api/instance-network.md).
 
 **region** `string`
 

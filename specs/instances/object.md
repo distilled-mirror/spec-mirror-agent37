@@ -142,7 +142,7 @@ How long the instance may stay asleep or stopped before it is deleted, in second
 
 **network** `string | object`
 
-Where the instance can connect: `"allow-all"`, `"deny-all"`, or `{ "allow": [...] }` with the stored domains and IPv4 networks. See [Network access](https://www.agent37.com/docs/agents-api/instance-network.md).
+Where the instance can connect: `"allow-all"`, `"deny-all"`, or an object with the stored domains and IPv4 networks in `allow`, [your own proxy](https://www.agent37.com/docs/agents-api/instance-network.md#your-own-proxy) in `proxy`, whose login always reads `***`, and the [rules for sites](https://www.agent37.com/docs/agents-api/secret-injection.md) in `rules`, where every header's value reads `***`. A key that is not set is left out. See [Network access](https://www.agent37.com/docs/agents-api/instance-network.md).
 
 **slept\_at** `integer | null`
 

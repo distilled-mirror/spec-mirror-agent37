@@ -142,6 +142,8 @@ Each new instance holds the snapshot's files on a disk of its own, so nothing on
 
 A request that names a different `type`, a `region` outside the one it was saved in, or a smaller `disk`, returns `400`. `us-east` and `us-west` take VM and Performance snapshots only. An instance on the other coast from the one it was saved on starts once the template's `status` is `ready`; until then the create returns `409 try_again`.
 
+The instance's [network access](https://www.agent37.com/docs/agents-api/instance-network.md) is not taken over. A new instance has the open internet unless the create sends `network`, its allow list, proxy and [rules](https://www.agent37.com/docs/agents-api/secret-injection.md) included. One started from a `full` snapshot is already running its programs, so its first rules need a [restart](https://www.agent37.com/docs/agents-api/secret-injection.md#on-an-instance-you-already-have).
+
 ### Keep running programs
 
 A snapshot of a [VM instance](https://www.agent37.com/docs/agents-api/vm-instances.md) (`type` `vm` or `performance`) can hold the programs it is running beside its files. Send `"mode": "full"`:
@@ -202,7 +204,7 @@ Storage is billed at the [disk rate](https://www.agent37.com/docs/agents-api/bil
 | You get | A template | A second instance |
 | Use it to | Start many instances from one setup, now and later | Copy one instance once |
 | The source afterwards | Can be deleted | Can be deleted once the fork is `running` |
-| Keeps the source's `env`, name, and metadata | No, set them on create | Yes |
+| Keeps the source's `env`, `network`, name, and metadata | No, set them on create | Yes |
 | Can keep running programs (`"mode": "full"`, VM instances) | Yes, in every instance started from it | Yes |
 
 ## What cannot be snapshotted

@@ -14,7 +14,9 @@
 - [Build a custom image](https://www.agent37.com/docs/agents-api/custom-image.md): Write a Dockerfile, build the image on Agent37's infrastructure or import it from a registry, and run instances from the pinned template.
 - [Files and storage](https://www.agent37.com/docs/agents-api/sandbox-files.md): Read, write, upload, download, and share files on any Agent37 sandbox using exec, SSH/scp, or S3 mounts.
 - [Mount an S3 bucket](https://www.agent37.com/docs/agents-api/mount-s3.md): Share files across instances, and keep them after an instance is deleted, by mounting your own S3 bucket as a folder.
-- [Network access](https://www.agent37.com/docs/agents-api/instance-network.md): Cut an instance off from the internet, or let it reach only the domains and addresses you list.
+- [Network access](https://www.agent37.com/docs/agents-api/instance-network.md): Cut an instance off from the internet, let it reach only what you list, or send everything it does through your own proxy.
+- [Keep keys out of the sandbox](https://www.agent37.com/docs/agents-api/secret-injection.md): Let code in an instance call an API with your key and never see the key.
+- [Saved keys](https://www.agent37.com/docs/agents-api/saved-keys.md): Save a key once in your workspace and use it by name on any instance. Change it in one place.
 - [Static outbound IP](https://www.agent37.com/docs/agents-api/static-ip.md): Give an instance a fixed outbound IP address, so a database, API or firewall that only accepts known addresses lets it in.
 - [Tailscale](https://www.agent37.com/docs/agents-api/tailscale.md): Put a VM on your Tailscale network, so it can open your private machines and they can open it.
 - [CLI](https://www.agent37.com/docs/cli.md): Build custom sandbox templates from a Dockerfile and open SSH sessions to any instance with npx agent37.
